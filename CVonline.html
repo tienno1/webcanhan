@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <!DOCTYPE html>
 <html lang="vi">
 
@@ -630,4 +631,638 @@
     </script>
 </body>
 
+=======
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile Cá Nhân - Phạm Viết Tiến</title>
+    <!-- Tải Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tải Font Awesome (cho các icon) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" xintegrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />    
+    <!-- Google Fonts từ Index để đồng bộ font logo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Gộp CSS profile vào trong file HTML -->
+    <style>
+        :root {
+            --accent-color: #ccff00; /* Neon Lime từ index */
+            --cv-primary: #4db6ac; /* Màu xanh ngọc của CV */
+            --cv-primary-dark: #38b2ac;
+            --transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            line-height: 1.6;
+            padding-bottom: 0px; /* Bỏ padding bottom cũ */
+            padding-top: 100px; /* Thêm padding top để không bị header fixed che mất nội dung */
+            overflow-x: hidden;
+            background: #f4f7f6; /* Nền xám nhạt làm nổi bật CV */
+        }
+
+        /* =========================================
+           CSS CHO NAV TỪ INDEX.HTML (GIỮ NGUYÊN)
+           ========================================= */
+        header#header {
+            background-color: rgba(1, 4, 17, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .font-syne { font-family: 'Syne', sans-serif; }
+
+        .menu-toggle {
+            background: none; border: none; cursor: pointer; display: none; 
+            flex-direction: column; gap: 15px; z-index: 1000002; padding: 10px;
+        }
+
+        .menu-toggle i { color: #ffffff; font-size: 1.5rem; transition: var(--transition); transform-origin: center center; }
+        .menu-toggle.nav-open i { color: var(--accent-color) !important; }
+        .menu-toggle.rotated i { transform: rotate(90deg); }
+
+        nav.main-nav ul { list-style: none; padding: 0; margin: 0; }
+        .dropdown { position: relative; display: inline-block; }
+        .dropdown-toggle { cursor: pointer; display: flex; align-items: center; }
+        .dropdown-menu {
+            opacity: 0; visibility: hidden; position: absolute; top: 100%; left: 0;
+            background-color: rgba(15, 15, 15, 0.9); border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px); min-width: 200px; z-index: 1000;
+            transform: translateY(10px); transition: all 0.3s ease; border-radius: 8px;
+            overflow: hidden; text-align: left;
+        }
+
+        @media (min-width: 768px) {
+            .dropdown:hover .dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+            .dropdown:hover .dropdown-toggle { color: var(--accent-color); }
+        }
+
+        @media (max-width: 767px) {
+            .menu-toggle { display: flex !important; align-items: center; justify-content: center; }
+            nav.main-nav {
+                display: block !important; position: fixed; top: 0; right: 0; transform: translateX(100%);
+                width: 70%; height: 100vh; background-color: #010411; border-left: 1px solid rgba(255, 255, 255, 0.08); 
+                z-index: 1000000; padding-top: 80px; overflow-y: auto; box-shadow: -10px 0 30px rgba(0,0,0,0.9);
+                transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+            nav.main-nav.open { transform: translateX(0); }
+            nav.main-nav ul { flex-direction: column; align-items: flex-start; padding: 0 20px; width: 100%; }
+            nav.main-nav ul li { width: 100%; margin-bottom: 15px; }
+            nav.main-nav ul li a, nav.main-nav ul li .dropdown-toggle {
+                font-size: 1.1rem; display: block; width: 100%; padding: 12px 15px; border-radius: 4px;
+                color: #fff; transition: all 0.3s; background-color: rgba(255, 255, 255, 0.03);
+            }
+            nav.main-nav ul li a.active { background-color: rgba(204, 255, 0, 0.15); color: var(--accent-color); border-left: 3px solid var(--accent-color); }
+            nav.main-nav ul li .dropdown-menu {
+                position: static; visibility: visible; opacity: 1; transform: none; background: rgba(30, 30, 30, 0.5); 
+                border: none; max-height: 0; overflow: hidden; transition: max-height 0.4s ease, margin-top 0.3s ease;
+                width: 100%; margin-top: 0; border-radius: 4px;
+            }
+            nav.main-nav ul li.dropdown.open .dropdown-menu { max-height: 500px; padding-bottom: 10px; margin-top: 5px; }
+            .arrow { transition: transform 0.3s; float: right; }
+            nav.main-nav ul li.dropdown.open .arrow { transform: rotate(180deg); color: var(--accent-color); }
+        }
+
+        /* =========================================
+           CSS MỚI CHO GIAO DIỆN CV ONLINE
+           ========================================= */
+        .cv-wrapper {
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        }
+
+        /* Tiêu đề dạng Pill (viên thuốc) của các phần */
+        .cv-heading {
+            background-color: var(--cv-primary);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 25px;
+            display: inline-block;
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            position: relative;
+        }
+
+        /* Thanh kỹ năng (Progress Bar) */
+        .cv-progress-container {
+            width: 100%;
+            background-color: #e0e0e0;
+            height: 6px;
+            border-radius: 3px;
+            margin-top: 8px;
+            overflow: hidden;
+        }
+        
+        .cv-progress-bar {
+            height: 100%;
+            background-color: var(--cv-primary-dark);
+            border-radius: 3px;
+            transition: width 1.5s ease-out;
+        }
+
+        /* Box mềm bên sidebar */
+        .sidebar-section {
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(77, 182, 172, 0.3);
+        }
+        .sidebar-section:last-child { border-bottom: none; }
+
+        .contact-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+        .contact-row span.label { color: var(--cv-primary-dark); font-weight: 600; }
+
+        /* Icon phần mềm */
+        .software-icon {
+            width: 50px; height: 50px;
+            object-fit: contain;
+            border-radius: 8px;
+            transition: transform 0.3s;
+        }
+        .software-icon:hover { transform: scale(1.1); }
+
+        /* =========================================
+           CSS TIMELINE CŨ (Đã tinh chỉnh cho CV mới)
+           ========================================= */
+        .timeline { position: relative; padding: 20px 0; border-left: 2px solid var(--cv-primary); margin-left: 10px; }
+        .timeline-item { padding: 0 0 25px 25px; position: relative; opacity: 0; transform: translateY(20px); transition: all 0.6s ease-out; }
+        .timeline-item.visible { opacity: 1; transform: translateY(0); }
+        .timeline-dot {
+            position: absolute; width: 14px; height: 14px; background-color: var(--cv-primary);
+            border-radius: 50%; left: -8px; top: 5px; box-shadow: 0 0 0 3px rgba(77, 182, 172, 0.3);
+        }
+        .timeline-content h3 { color: var(--cv-primary-dark); margin-top: 0; font-size: 1.1rem; font-weight: 700; margin-bottom: 5px; }
+        .timeline-date { font-size: 0.9rem; color: #666; font-weight: 600; display: block; margin-bottom: 10px; }
+        .timeline-content p { margin: 0; color: #444; font-size: 0.95rem; }
+
+        /* Hiệu ứng chung */
+        .fade-in-element { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease-out, transform 0.6s ease-out; }
+        .fade-in-element.is-visible { opacity: 1; transform: translateY(0); }
+        .lift-on-hover { display: inline-block; transition: transform 0.3s ease; }
+        .lift-on-hover:hover { transform: translateY(-3px); color: var(--cv-primary-dark); }
+
+        /* Buttons góc phải dưới */
+        #back-to-top { bottom: 140px; right: 10px; opacity: 0; visibility: hidden; }
+        #go-to-bottom { bottom: 80px; right: 10px; }
+        #back-to-top.show { opacity: 1; visibility: visible; }
+        #enable-advanced-view-button {
+            position: fixed; bottom: 20px; right: 20px; background-color: var(--cv-primary-dark); color: white;
+            padding: 12px 20px; border: none; border-radius: 8px; font-size: 1em; cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); transition: all 0.3s ease; z-index: 100;
+        }
+        #enable-advanced-view-button:hover { background-color: #2b8a85; transform: translateY(-3px); }
+
+        /* Modal */
+        .modal { display: none; position: fixed; z-index: 10000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.4); justify-content: center; align-items: center; backdrop-filter: blur(5px); }
+        .modal.active { display: flex; }
+        .modal-content { background-color: #fefefe; padding: 30px; width: 90%; max-width: 500px; border-radius: 10px; text-align: center; position: relative; }
+        .close-button { position: absolute; top: 10px; right: 20px; font-size: 28px; cursor: pointer; color: #aaa; }
+        .modal-buttons button { padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; margin: 5px; }
+        #enable-advanced-view { background-color: var(--cv-primary); color: white; }
+        #later-advanced-view { background-color: #6c757d; color: white; }
+    </style>
+
+    <!-- Font Awesome -->
+    <script src="https://kit.fontawesome.com/64dda980b3.js" crossorigin="anonymous"></script>
+    <!-- EmailJS -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+
+<body>
+    <!-- ĐÃ BỎ LỚP PHỦ LOADING Ở ĐÂY ĐỂ TRANG WEB HIỂN THỊ TRỰC TIẾP -->
+    
+    <!-- HEADER ĐÃ ĐƯỢC ĐỒNG BỘ TỪ INDEX.HTML (GIỮ NGUYÊN) -->
+    <header id="header" class="fixed top-0 left-0 w-full z-50 px-8 py-6 flex justify-between items-center text-white">
+        <div class="logo-container z-[1000002]">
+            <a href="index.html">
+                <img src="img/logo.png" alt="Logo" class="h-12 w-auto object-contain hover:-translate-y-1 transition-transform" onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'font-syne text-2xl font-bold tracking-tighter\'>PORTFOLIO.</span>'">
+            </a>
+        </div>
+
+        <button class="menu-toggle" aria-label="Toggle Menu">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <nav class="main-nav hidden md:block">
+            <ul class="flex md:flex-row flex-col gap-6 text-sm uppercase tracking-widest items-center">
+                <li><a href="index.html" class="hover:text-[#ccff00] transition-colors">Giới thiệu</a></li>
+                <li><a href="profile.html" class="active hover:text-[#ccff00] transition-colors text-[#ccff00]">Profile</a></li>
+                <li><a href="designer.html" class="hover:text-[#ccff00] transition-colors">Design</a></li>
+                <li><a href="scores.html" class="hover:text-[#ccff00] transition-colors">Điểm Số</a></li>
+                <li><a href="drawings.html" class="hover:text-[#ccff00] transition-colors">Ảnh Sưu Tầm</a></li>
+                <li><a href="Portfolio.html" class="hover:text-[#ccff00] transition-colors">Portfolio</a></li>
+                <li><a href="contact.html" class=" hover:text-[#ccff00] transition-colors">Liên hệ</a></li>
+                
+                <li class="relative dropdown group">
+                    <div class="dropdown-toggle hover:text-[#ccff00] transition-colors py-2 flex justify-between md:justify-start w-full">
+                        <span>Web học tiếng anh</span> <span class="arrow ml-1 text-[10px]">&#9662;</span>
+                    </div>
+                    <ul class="dropdown-menu">
+                        <li class="border-b border-gray-800 last:border-none"><a href="web-tieng-anh/de1.html" class="block px-4 py-3 hover:bg-[#ccff00] hover:text-black transition-colors">Đề 1</a></li>
+                        <li class="border-b border-gray-800 last:border-none"><a href="web-tieng-anh/de2.html" class="block px-4 py-3 hover:bg-[#ccff00] hover:text-black transition-colors">Đề 2</a></li>
+                        <li class="border-b border-gray-800 last:border-none"><a href="web-tieng-anh/DE2tienganh/De2.html" class="block px-4 py-3 hover:bg-[#ccff00] hover:text-black transition-colors">TA Cao Đẳng Đề 2</a></li>
+                        <li><a href="web-tieng-anh/DE1tienganh/De1.html" class="block px-4 py-3 hover:bg-[#ccff00] hover:text-black transition-colors">TA Cao Đẳng Đề 1</a></li>
+                    </ul>
+                </li>
+
+                <li class="relative dropdown group">
+                    <div class="dropdown-toggle hover:text-[#ccff00] transition-colors py-2 flex justify-between md:justify-start w-full">
+                        <span>Code Website</span> <span class="arrow ml-1 text-[10px]">&#9662;</span>
+                    </div>
+                    <ul class="dropdown-menu md:right-0 md:left-auto">
+                        <li class="border-b border-gray-800 last:border-none"><a href="jalan/View.html" class="block px-4 py-3 hover:bg-[#ccff00] hover:text-black transition-colors">View</a></li>
+                        <li class="border-b border-gray-800 last:border-none"><a href="web-old/Bai-tap-ket-thuc-mon/trang chu.html" class="block px-4 py-3 hover:bg-[#ccff00] hover:text-black transition-colors">Web học tại lớp</a></li>
+                        <li class="border-b border-gray-800 last:border-none"><a href="web-old/bai-tap-ket-thuc-mon-hoc/Home.html" class="block px-4 py-3 hover:bg-[#ccff00] hover:text-black transition-colors">Web kết thúc môn</a></li>
+                        <li><a href="web-tieng-anh/trinhtri.html" class="block px-4 py-3 hover:bg-[#ccff00] hover:text-black transition-colors">Web làm bài Chính Trị</a></li>
+                    </ul>
+                </li> 
+            </ul>
+        </nav>
+    </header>
+
+    <div id="page-content" class="px-4 md:px-8">
+        
+        <!-- WRAPPER CHÍNH CỦA CV -->
+        <div class="cv-wrapper max-w-6xl mx-auto mt-4 mb-16 bg-white rounded-xl flex flex-col md:flex-row overflow-hidden">
+            
+            <!-- CỘT TRÁI (SIDEBAR) -->
+            <aside class="md:w-1/3 bg-white border-r border-gray-200 relative pt-10">
+                <!-- Viền trang trí bên trái -->
+                <div class="absolute top-0 left-0 w-2 h-full bg-[#4db6ac]"></div>
+                
+                <div class="px-8 pb-8">
+                    <!-- Ảnh Avatar -->
+                    <div class="flex justify-center mb-8 fade-in-element">
+                        <div class="w-48 h-48 rounded-full p-2 border-2 border-[#4db6ac] relative">
+                            <!-- THAY ĐƯỜNG DẪN ẢNH CỦA BẠN VÀO ĐÂY -->
+                            <img src="img/avatar.jpg" alt="Phạm Viết Tiến" class="w-full h-full object-cover rounded-full" onerror="this.src='https://via.placeholder.com/200x200.png?text=Avatar'">
+                            <!-- Viền xanh bao ngoài ảnh (trang trí) -->
+                            <div class="absolute inset-0 rounded-full border-4 border-transparent border-t-[#4db6ac] border-b-[#4db6ac] opacity-50 -rotate-45"></div>
+                        </div>
+                    </div>
+
+                    <!-- Thông tin liên hệ -->
+                    <div class="sidebar-section fade-in-element">
+                        <div class="grid grid-cols-2 gap-4 mb-4 text-center">
+                            <div>
+                                <span class="label block text-sm mb-1 text-[#4db6ac]">Năm Sinh</span>
+                                <span class="text-gray-700">21/07/2008</span>
+                            </div>
+                            <div>
+                                <span class="label block text-sm mb-1 text-[#4db6ac]">Số Điện Thoại</span>
+                                <span class="text-gray-700">0329240391</span>
+                            </div>
+                        </div>
+                        <div class="text-center mb-4">
+                            <span class="label block text-sm mb-1 text-[#4db6ac]">Số CCCD :</span>
+                            <span class="text-gray-700">036208002181</span>
+                        </div>
+                        <div class="text-center mb-4">
+                            <span class="label block text-sm mb-1 text-[#4db6ac]">Gmail :</span>
+                            <a href="mailto:phamviettien0329@gmail.com" class="text-gray-700 hover:text-[#4db6ac]">Phamviettien0329@gmail.com</a>
+                        </div>
+                        <div class="text-center mb-4">
+                            <span class="label block text-sm mb-1 text-[#4db6ac]">Website cá nhân</span>
+                            <a href="http://tienno1.github.io/webcanhan/" target="_blank" class="text-gray-700 text-sm hover:text-[#4db6ac] break-all">http://tienno1.github.io/webcanhan/</a>
+                        </div>
+                        <div class="text-center">
+                            <span class="label block text-sm mb-1 text-[#4db6ac]">Website Portfolio (Online)</span>
+                            <a href="https://tienno1.github.io/webcanhan/Portfolio" target="_blank" class="text-gray-700 text-sm hover:text-[#4db6ac] break-all">https://tienno1.github.io/webcanhan/Portfolio</a>
+                        </div>
+                    </div>
+
+                    <!-- Kỹ năng mềm -->
+                    <div class="sidebar-section fade-in-element">
+                        <h3 class="cv-heading text-sm px-4 py-1 mb-4">Kỹ Năng Mềm:</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <div class="flex justify-between text-sm font-medium text-gray-700"><span>Giao tiếp :</span><span>90%</span></div>
+                                <div class="cv-progress-container"><div class="cv-progress-bar" style="width: 90%;"></div></div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-sm font-medium text-gray-700"><span>Sáng tạo :</span><span>90%</span></div>
+                                <div class="cv-progress-container"><div class="cv-progress-bar" style="width: 90%;"></div></div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-sm font-medium text-gray-700"><span>Học hỏi :</span><span>80%</span></div>
+                                <div class="cv-progress-container"><div class="cv-progress-bar" style="width: 80%;"></div></div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-sm font-medium text-gray-700"><span>Thuyết trình :</span><span>70%</span></div>
+                                <div class="cv-progress-container"><div class="cv-progress-bar" style="width: 70%;"></div></div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-sm font-medium text-gray-700"><span>Xử lí tình huống :</span><span>80%</span></div>
+                                <div class="cv-progress-container"><div class="cv-progress-bar" style="width: 80%;"></div></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Phần Mềm Văn Phòng -->
+                    <div class="sidebar-section fade-in-element">
+                        <h3 class="cv-heading text-sm px-4 py-1 mb-4">Phần Mềm Văn Phòng:</h3>
+                        <div class="flex justify-between px-2">
+                            <div class="text-center">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/f/fd/Microsoft_Office_Word_%282019%E2%80%93present%29.svg" class="w-10 h-10 mx-auto mb-1" alt="Word">
+                                <span class="text-xs text-[#4db6ac] font-medium">Word</span>
+                            </div>
+                            <div class="text-center">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/3/34/Microsoft_Office_Excel_%282019%E2%80%93present%29.svg" class="w-10 h-10 mx-auto mb-1" alt="Excel">
+                                <span class="text-xs text-[#4db6ac] font-medium">Excel</span>
+                            </div>
+                            <div class="text-center">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/0/0d/Microsoft_Office_PowerPoint_%282019%E2%80%93present%29.svg" class="w-10 h-10 mx-auto mb-1" alt="PowerPoint">
+                                <span class="text-xs text-[#4db6ac] font-medium">PowerPoint</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sở Thích -->
+                    <div class="sidebar-section border-none pb-0 fade-in-element">
+                        <h3 class="cv-heading text-sm px-4 py-1 mb-4">Sở Thích:</h3>
+                        <div class="flex justify-around">
+                            <div class="text-center">
+                                <i class="fa-solid fa-palette text-4xl text-orange-400 mb-2"></i>
+                                <span class="block text-sm font-medium text-gray-700">Vẽ Tranh</span>
+                            </div>
+                            <div class="text-center">
+                                <i class="fa-solid fa-headphones text-4xl text-blue-400 mb-2"></i>
+                                <span class="block text-sm font-medium text-gray-700">Nghe Nhạc</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- CỘT PHẢI (MAIN CONTENT) -->
+            <main class="md:w-2/3 flex flex-col relative bg-white">
+                
+                <!-- HEADER CV (Phần tên và chuyên ngành nền xanh) -->
+                <div class="bg-[#4db6ac] text-white pt-12 pb-8 px-8 md:px-12 text-center md:text-left fade-in-element">
+                    <h1 class="font-syne text-5xl md:text-6xl font-extrabold uppercase tracking-widest mb-2" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.2);">
+                        Phạm Viết Tiến
+                    </h1>
+                    <div class="w-full h-0.5 bg-white opacity-50 my-3"></div>
+                    <h2 class="text-xl md:text-2xl font-light uppercase tracking-widest">
+                        Chuyên Ngành Thiết Kế Đồ Họa
+                    </h2>
+                    <!-- Social icons mini -->
+                    <div class="mt-4 flex gap-3 justify-center md:justify-start">
+                        <a href="https://www.facebook.com/hai.trinhthi.3110" target="_blank" class="w-8 h-8 rounded-full bg-white text-[#4db6ac] flex items-center justify-center hover:scale-110 transition-transform"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="w-8 h-8 rounded-full bg-white text-[#4db6ac] flex items-center justify-center hover:scale-110 transition-transform"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#" class="w-8 h-8 rounded-full bg-white text-[#4db6ac] flex items-center justify-center hover:scale-110 transition-transform"><i class="fa-solid fa-camera"></i></a>
+                    </div>
+                </div>
+
+                <!-- NỘI DUNG CHI TIẾT -->
+                <div class="p-8 md:p-12">
+                    
+                    <!-- Giới thiệu bản thân -->
+                    <section class="mb-10 fade-in-element">
+                        <h3 class="cv-heading">Giới Thiệu Về Bản Thân</h3>
+                        <p class="text-gray-700 text-justify leading-relaxed ml-4">
+                            Xin chào, tôi là một designer sáng tạo và có tư duy thẩm mỹ. Tôi rất yêu thích hội họa và ham học hỏi những điều mới mẻ để phát triển bản thân. Tôi rất mong có được đồng hành lâu dài cùng quý công ty, doanh nghiệp, tổ chức sẽ hợp tác và cùng phát triển. Tôi sẽ không phụ sự kì vọng và làm việc để đóng góp tốt nhất cho đội ngũ và quý công ty, doanh nghiệp sẽ hợp tác với tôi trong tương lai.
+                        </p>
+                    </section>
+
+                    <!-- Học Vấn -->
+                    <section class="mb-10 fade-in-element">
+                        <h3 class="cv-heading">Học Vấn</h3>
+                        <div class="ml-4 border-l-2 border-[#4db6ac] pl-4 py-2">
+                            <h4 class="text-lg font-bold text-[#38b2ac]">2023 - 2026 : TRƯỜNG CAO ĐẲNG KỸ THUẬT CÔNG NGHỆ BR-VT</h4>
+                            <div class="mt-2 text-gray-700">
+                                <p class="font-semibold"><span class="text-[#4db6ac] mr-2">●</span> Học Trung Cấp hệ chính quy.</p>
+                                <p class="ml-6 italic">- (2023-2025) Đã hoàn thành xong chương trình đào tạo trung cấp và có chứng nhận hoàn thành chương trình THPT.</p>
+                            </div>
+                            <div class="mt-3 text-gray-700">
+                                <p class="font-semibold"><span class="text-[#4db6ac] mr-2">●</span> Học Cao Đẳng hệ chính quy.</p>
+                                <p class="ml-6 italic">- (2025-2026) Đang học chương trình đào tạo Cao Đẳng</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Phần Mềm Thiết Kế -->
+                    <section class="mb-10 fade-in-element">
+                        <h3 class="cv-heading">Phần Mềm Thiết Kế</h3>
+                        
+                        <div class="ml-4">
+                            <p class="font-semibold text-gray-700 mb-3"><span class="text-[#4db6ac] mr-2">●</span> Phần Mềm Thiết Kế 2D</p>
+                            <div class="flex flex-wrap gap-4 md:gap-6 pl-6 mb-6">
+                                <div class="text-center"><img src="https://upload.wikimedia.org/wikipedia/commons/a/af/Adobe_Photoshop_CC_icon.svg" alt="Ps" class="software-icon shadow-sm"><span class="block text-xs mt-1 text-gray-600">Photoshop</span></div>
+                                <div class="text-center"><img src="https://upload.wikimedia.org/wikipedia/commons/f/fb/Adobe_Illustrator_CC_icon.svg" alt="Ai" class="software-icon shadow-sm"><span class="block text-xs mt-1 text-gray-600">Illustrator</span></div>
+                                <div class="text-center"><img src="https://upload.wikimedia.org/wikipedia/commons/4/48/Adobe_InDesign_CC_icon.svg" alt="Id" class="software-icon shadow-sm"><span class="block text-xs mt-1 text-gray-600">Indesign</span></div>
+                                <div class="text-center"><img src="https://upload.wikimedia.org/wikipedia/commons/4/40/Adobe_Premiere_Pro_CC_icon.svg" alt="Pr" class="software-icon shadow-sm"><span class="block text-xs mt-1 text-gray-600">Premiere</span></div>
+                                <div class="text-center"><img src="https://upload.wikimedia.org/wikipedia/commons/c/cb/Adobe_After_Effects_CC_icon.svg" alt="Ae" class="software-icon shadow-sm"><span class="block text-xs mt-1 text-gray-600">After Effect</span></div>
+                                <div class="text-center"><img src="https://www.liblogo.com/img-logo/co3280ce23-corel-logo-coreldraw-gs2019-download-logo-icon-png-svg.png" alt="Corel" class="software-icon shadow-sm p-1 bg-white border"><span class="block text-xs mt-1 text-gray-600">CorelDRAW</span></div>
+                            </div>
+
+                            <p class="font-semibold text-gray-700 mb-3"><span class="text-[#4db6ac] mr-2">●</span> Phần Mềm Thiết Kế 3D</p>
+                            <div class="flex flex-wrap gap-6 pl-6">
+                                <div class="text-center"><img src="https://cdn.worldvectorlogo.com/logos/maya-2017.svg" alt="Maya" class="software-icon shadow-sm"><span class="block text-xs mt-1 text-gray-600">Maya</span></div>
+                                <div class="text-center"><img src="https://cdn.freelogovectors.net/wp-content/uploads/2023/05/3ds-max-logo-freelogovectors.net_.png" alt="3ds Max" class="software-icon shadow-sm bg-white p-1 border"><span class="block text-xs mt-1 text-gray-600">3DS MAX</span></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Kinh Nghiệm Làm Việc -->
+                    <section class="fade-in-element">
+                        <h3 class="cv-heading">Kinh Nghiệm Làm Việc</h3>
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <div class="timeline-dot"></div>
+                                <div class="timeline-content">
+                                    <h3 class="lift-on-hover">Thực Tập Tại Công Ty TNHH Quảng Cáo Đạt Phát</h3>
+                                    <span class="timeline-date text-[#4db6ac]">2024-2025 (3 Tháng)</span>
+                                    <p>Chuyên thiết kế thi công bảng hiệu quảng cáo, in ấn kỹ thuật số trên mọi vật liệu, gia công CNC cho các cửa hàng và doanh nghiệp tại Vũng Tàu.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="timeline-item">
+                                <div class="timeline-dot"></div>
+                                <div class="timeline-content">
+                                    <h3 class="lift-on-hover">Thử Việc Tại Công Ty TNHH Quảng Cáo Đăng Long</h3>
+                                    <span class="timeline-date text-[#4db6ac]">2025-2026 (1 Tháng)</span>
+                                    <p>Chuyên thiết kế cắt CNC, làm bảng hiệu chữ nổi, làm biển alu quảng cáo, đèn nháy quảng cáo.</p>
+                                </div>
+                            </div>
+
+                            <div class="timeline-item">
+                                <div class="timeline-dot"></div>
+                                <div class="timeline-content">
+                                    <h3 class="lift-on-hover">Thực tập tại Công ty TNHH In Ấn Quảng Cáo Thành Hưng</h3>
+                                    <span class="timeline-date text-[#4db6ac]">2026-2027 (1 Tháng)</span>
+                                    <p>Chuyên thiết kế in ấn chất lượng cao, in bạt, Menu, Poster, Standee, Banner các loại.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                </div>
+            </main>
+        </div>
+
+        <!-- SECTION CTA (Giữ nguyên từ bản cũ) -->
+        <section class="py-20 px-6 text-center bg-white rounded-xl mb-10 max-w-6xl mx-auto shadow-sm">
+            <h2 class="text-3xl md:text-5xl font-bold uppercase mb-6 leading-tight tracking-tight">
+                Sẵn sàng tạo ra <br>sự khác biệt?
+            </h2>
+            <p class="text-gray-600 mb-8 max-w-2xl mx-auto">
+                Hãy cùng nhau biến ý tưởng của bạn thành một tác phẩm nghệ thuật kỹ thuật số.
+            </p>
+            <a href="contact.html" class="inline-block border-2 border-[#4db6ac] text-[#4db6ac] px-8 py-3 font-bold uppercase tracking-widest hover:bg-[#4db6ac] hover:text-white transition-all rounded">
+                Liên hệ ngay
+            </a>
+        </section>
+
+    </div>
+
+    <!-- FOOTER ĐỒNG BỘ TỪ BẢN GỐC (GIỮ NGUYÊN) -->
+    <footer class="py-20 bg-gray-900 text-white px-8">
+        <div class="max-w-4xl mx-auto text-center font-inter">
+            <p class="text-gray-500 uppercase tracking-widest mb-4 text-sm">Thông tin liên hệ</p>
+            <h3 class="font-syne text-2xl md:text-3xl font-bold text-white hover:text-[#ccff00] transition-colors cursor-pointer">Phamviettien0329@gmail.com / SĐT: 0329240391</h3>
+            <p class="mt-12 text-gray-600 text-xs tracking-widest uppercase">&copy; 2026 Phạm Viết Tiến. Sáng tạo không giới hạn giữa ngàn sao.</p>
+        </div>
+    </footer>
+
+    <!-- Các nút chức năng (Giữ nguyên) -->
+    <button id="enable-advanced-view-button">Chế độ xem nâng cao</button>
+
+    <div id="welcome-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2 class="text-2xl font-bold text-[#4db6ac] mb-4">Chào mừng bạn!</h2>
+            <p class="mb-4">Bạn có muốn bật chế độ xem nâng cao để khám phá Profile đầy đủ của tôi không?<br><b style="color: red;">! Lưu Ý !</b><br> xem ở điện thoại thì sẽ không được tối ưu tốt như ở máy tính</p>
+            <div class="modal-buttons">
+                <button id="enable-advanced-view">Đồng ý</button>
+                <button id="later-advanced-view">Không phải bây giờ</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="form-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" id="form-modal-close">&times;</span>
+            <p id="form-modal-message"></p>
+        </div>
+    </div>
+
+    <button id="back-to-top" title="Lên đầu trang" class="fixed bottom-28 right-5 w-12 h-12 bg-slate-700 text-white rounded-full shadow-lg opacity-0 invisible transition-all duration-300 hover:bg-[#4db6ac] z-50 flex justify-center items-center">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+    <button id="go-to-bottom" title="Xuống cuối trang" class="fixed bottom-14 right-5 w-12 h-12 bg-slate-700 text-white rounded-full shadow-lg transition-all duration-300 hover:bg-[#4db6ac] z-50 flex justify-center items-center">
+        <i class="fa-solid fa-arrow-down"></i>
+    </button>
+
+    <!-- JS TỪ BẢN GỐC -->
+    <script src="js/js-code-navbar.js"></script>
+    <script src="js/profile_animation.js"></script>
+    <script src="js/mail.js"></script>
+
+    <!-- SCRIPT Tích hợp Menu Mobile (Giữ nguyên) -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const dropdowns = document.querySelectorAll('.dropdown');
+            const menuToggleOld = document.querySelector('.menu-toggle');
+            
+            const menuToggle = menuToggleOld.cloneNode(true);
+            menuToggleOld.parentNode.replaceChild(menuToggle, menuToggleOld);
+            
+            const nav = document.querySelector('nav.main-nav');
+            const getMenuIcon = () => menuToggle.querySelector('i');
+
+            dropdowns.forEach(dropdown => {
+                const toggleBtn = dropdown.querySelector('.dropdown-toggle');
+                
+                if(toggleBtn) {
+                    toggleBtn.addEventListener('click', function (e) {
+                        if (window.innerWidth < 768) {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            dropdown.classList.toggle('open');
+                            
+                            dropdowns.forEach(other => {
+                                if (other !== dropdown && other.classList.contains('open')) {
+                                    other.classList.remove('open');
+                                }
+                            });
+                        }
+                    });
+                }
+            });
+
+            document.addEventListener('click', function (e) {
+                if (nav && !nav.contains(e.target)) {
+                    dropdowns.forEach(d => d.classList.remove('open'));
+                    if(nav.classList.contains('open') && !menuToggle.contains(e.target)) {
+                         nav.classList.remove('open');
+                         menuToggle.classList.remove('nav-open');
+                         menuToggle.classList.remove('rotated');
+                         const menuIcon = getMenuIcon();
+                         if(menuIcon) {
+                             menuIcon.classList.remove('fa-times');
+                             menuIcon.classList.add('fa-bars');
+                         }
+                    }
+                }
+            });
+
+            if (menuToggle && nav) {
+                menuToggle.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    nav.classList.toggle('open');
+                    menuToggle.classList.toggle('nav-open');
+                    menuToggle.classList.toggle('rotated');
+                    
+                    const menuIcon = getMenuIcon();
+                    if(menuIcon) {
+                        if (nav.classList.contains('open')) {
+                             menuIcon.classList.remove('fa-bars');
+                             menuIcon.classList.add('fa-times');
+                        } else {
+                             menuIcon.classList.remove('fa-times');
+                             menuIcon.classList.add('fa-bars');
+                        }
+                    }
+                });
+            }
+
+            // Mới: Script chạy animation cho các class fade-in-element và timeline-item
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible', 'visible');
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.fade-in-element, .timeline-item').forEach((el) => {
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+
+>>>>>>> fafda6632a98a74595590d539661771d8eff08fb
 </html>
