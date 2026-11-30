@@ -1,0 +1,1623 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wedding Gate Studio — Thiết kế Ảnh Cổng Cưới</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Allura&family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Bebas+Neue&family=Bodoni+Moda:ital,wght@0,400..700;1,400..700&family=Caveat:wght@400..700&family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400..700&family=Cormorant+Garamond:ital,wght@0,400..700;1,400..700&family=Cormorant+Infant:ital,wght@0,400..700;1,400..700&family=Cormorant+Upright:wght@400;600;700&family=DM+Serif+Display:ital@0;1&family=Dancing+Script:wght@400..700&family=Great+Vibes&family=Inter:wght@400;500;600;700&family=Italiana&family=Lora:ital,wght@0,400..700;1,400..700&family=Mali:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:ital,wght@0,300..700;1,300..700&family=Parisienne&family=Philosopher:ital,wght@0,400;0,700;1,400&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400..800;1,400..800&family=Plus+Jakarta+Sans:ital,wght@0,400..700;1,400..700&family=Prata&family=Quicksand:wght@400..700&family=Yeseva+One&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#121215;--panel:#18181c;--panel2:#222228;--line:#2d2d35;
+  --text:#eeeef2;--muted:#93939f;--accent:#d97706;--accent-h:#f59e0b;--danger:#ef6b63;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{
+  background:var(--bg);color:var(--text);
+  font:12.5px/1.45 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  overflow:hidden;-webkit-font-smoothing:antialiased;
+}
+[hidden]{display:none!important}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.38;cursor:default}
+
+/* Bố cục chuyên biệt cho Thiết kế Ảnh Cổng Cưới */
+#app{
+  display:grid;height:100vh;
+  grid-template-columns:320px minmax(0,1fr) 298px;
+  grid-template-rows:48px 42px minmax(0,1fr) 136px;
+  grid-template-areas:"hd hd hd" "lb tb pr" "lb st pr" "tr tr tr";
+}
+
+/* ---------- Header ---------- */
+header{
+  grid-area:hd;display:flex;align-items:center;gap:8px;padding:0 14px;
+  background:var(--bg);border-bottom:1px solid var(--line);min-width:0;
+}
+.logo{font:700 14.5px Inter,system-ui,sans-serif;color:var(--text);white-space:nowrap;display:flex;align-items:center;gap:7px}
+.logo .tag{font:600 10.5px Inter,sans-serif;color:#fef3c7;background:#d9770633;border:1px solid #d9770666;padding:2px 8px;border-radius:10px}
+.suite-nav{display:inline-flex;align-items:center;gap:3px;background:var(--panel2);padding:3px;border-radius:8px;border:1px solid var(--line);flex:none}
+.nav-btn{text-decoration:none;color:var(--muted);font:600 11.5px/1 Inter,system-ui,sans-serif;padding:5px 9px;border-radius:6px;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;transition:background .15s,color .15s}
+.nav-btn:hover{color:var(--text);background:#ffffff10}
+.nav-btn.on{background:var(--accent);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.sep{width:1px;height:22px;background:var(--line);margin:0 3px;flex:none}
+.grow{flex:1;min-width:4px}
+.mut{color:var(--muted);font-size:12px}
+.in{background:var(--panel2);border:1px solid var(--line);border-radius:7px;padding:6px 9px;outline:none;min-width:0;transition:border-color .15s}
+.in:focus{border-color:var(--accent)}
+.in.num{width:58px;padding:5px 6px;text-align:center}
+.dim{display:flex;align-items:center;gap:4px;color:var(--muted);white-space:nowrap}
+.btn{background:var(--panel2);border:1px solid var(--line);border-radius:7px;padding:6px 11px;transition:background .15s,border-color .15s;display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap}
+.btn:hover:not(:disabled){background:#2c2c34;border-color:#454552}
+.btn.sm{padding:5px 8px;font-size:11.5px}
+.btn.ic{width:32px;height:32px;padding:0;font-size:15px;line-height:1}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.btn.primary:hover:not(:disabled){background:var(--accent-h);border-color:var(--accent-h)}
+.btn.danger{color:var(--danger)}
+.wide{width:100%}
+.lnk{background:none;border:0;color:var(--muted);padding:2px 5px;font-size:11.5px;border-radius:4px}
+.lnk:hover{color:var(--text);background:#ffffff0d}
+.lnk.danger:hover{color:var(--danger)}
+.chk{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:12px;cursor:pointer;user-select:none}
+.chk input{accent-color:var(--accent);margin:0}
+
+/* ---------- Cột trái: Mẫu Ảnh Cổng / Khung PNG / Text Cổng / Chữ (T) ---------- */
+#lib{grid-area:lb;background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+#lib .tabs{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line);background:#141418}
+#lib .tabs button{padding:10px 2px;border:0;border-bottom:2px solid transparent;background:none;color:var(--muted);font-size:11.5px;font-weight:500;white-space:nowrap}
+#lib .tabs button:hover{color:var(--text)}
+#lib .tabs button.on{color:#fff;border-bottom-color:var(--accent);background:var(--panel);font-weight:600}
+#lib .pane{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:12px}
+#lib h4{margin:0 0 8px;font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.4px;display:flex;align-items:center;justify-content:space-between}
+
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+.tg1{position:relative;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 8px 26px;cursor:pointer;display:flex;justify-content:center;transition:border-color .15s,transform .12s;user-select:none}
+.tg1:hover{border-color:var(--accent);background:#2a2a32}
+.tg1.on{border-color:var(--accent);box-shadow:0 0 0 1.5px var(--accent)}
+.tg1 .badge{position:absolute;left:7px;bottom:5px;font-size:10.5px;color:var(--muted);max-width:124px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tg1:hover .badge,.tg1.on .badge{color:var(--text)}
+.mini{position:relative;overflow:hidden;box-shadow:0 3px 10px rgba(0,0,0,.45)}
+.mini .cell{position:absolute;overflow:hidden;background:#8883}
+.mini .cell img{position:absolute;display:block;max-width:none}
+
+/* Khung xem trước trực quan Text Cổng Cưới */
+.tx-live-preview{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:9px;margin-bottom:10px}
+.tx-live-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;font-size:11px;color:var(--muted)}
+.tx-live-modes{display:flex;gap:3px}
+.tx-live-modes button{border:1px solid var(--line);background:#16161a;color:var(--muted);border-radius:4px;padding:2px 6px;font-size:10px}
+.tx-live-modes button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.tx-live-canvas{position:relative;width:100%;aspect-ratio:16/9;border-radius:6px;overflow:hidden;display:grid;place-items:center;border:1px solid #35353d}
+.tx-live-canvas.bg-light{background:#f7f4ed}
+.tx-live-canvas.bg-dark{background:#18181c}
+.tx-live-canvas.bg-photo{background:linear-gradient(135deg,#3e352f 0%,#6c5b4f 48%,#2b2623 100%)}
+.tx-live-render{position:relative;z-index:1;padding:8px 12px;max-width:94%;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.tx-live-ft{display:flex;align-items:center;justify-content:space-between;margin-top:7px;gap:6px}
+.tx-live-ft span{font-size:10.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.tx-presets{display:flex;flex-direction:column;gap:8px}
+.tx-pre{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:10px;text-align:center;cursor:pointer;transition:border-color .15s,background .15s;user-select:none}
+.tx-pre:hover{border-color:var(--accent);background:#2a2a32}
+.tx-pre.light-paper{background:#f6f3ec;border-color:#3a3a40}
+.tx-pre.light-paper:hover{background:#ffffff;border-color:var(--accent)}
+.tx-pre.light-paper .tx-tag{color:#78736a}
+.tx-pre .tx-tag{display:block;font:600 9.5px/1.2 Inter,sans-serif;color:var(--muted);letter-spacing:.5px;text-transform:uppercase;margin-bottom:5px}
+.tx-combo-lines{display:flex;flex-direction:column;gap:2px;width:100%;align-items:center}
+
+/* Kho Đồ họa PNG / Khung cổng */
+.gfx-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.gfx-card{
+  position:relative;border:1px solid var(--line);border-radius:8px;padding:8px;min-height:84px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;user-select:none;
+  background-image:linear-gradient(45deg,#242429 25%,transparent 25%),linear-gradient(-45deg,#242429 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#242429 75%),linear-gradient(-45deg,transparent 75%,#242429 75%);
+  background-size:14px 14px;background-position:0 0,0 7px,7px -7px,-7px 0;background-color:#1c1c20;
+}
+.gfx-card:hover{border-color:var(--accent)}
+.gfx-card img{max-width:100%;max-height:58px;object-fit:contain;pointer-events:none}
+.gfx-card .gfx-lbl{font-size:10px;color:#d4d4d8;background:rgba(15,15,18,.82);padding:1px 6px;border-radius:4px;margin-top:5px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gfx-card .gfx-crop{position:absolute;top:4px;left:4px;height:18px;padding:0 5px;border:0;border-radius:4px;background:rgba(217,119,6,.92);color:#fff;font-size:10px;font-weight:600;opacity:0;transition:opacity .15s}
+.gfx-card:hover .gfx-crop{opacity:1}
+.gfx-card .gfx-del{position:absolute;top:4px;right:4px;width:18px;height:18px;border:0;border-radius:50%;background:rgba(0,0,0,.75);color:#fff;font-size:10px;display:grid;place-items:center;opacity:0;transition:opacity .15s}
+.gfx-card:hover .gfx-del{opacity:1}
+.gfx-card .gfx-del:hover{background:var(--danger)}
+
+/* ---------- Thanh công cụ ---------- */
+#tb{grid-area:tb;display:flex;align-items:center;gap:6px;padding:0 12px;background:var(--bg);border-bottom:1px solid var(--line);min-width:0;overflow-x:auto}
+#stat{font-size:12px;color:var(--text);white-space:nowrap}
+
+/* ---------- Vùng thiết kế Ảnh Cổng (Stage) + Mockup Khung Cổng ---------- */
+#stage{
+  grid-area:st;position:relative;display:grid;place-items:center;overflow:hidden;min-width:0;min-height:0;
+  background:radial-gradient(circle at 50% 45%,#1d1c21 0%,#0e0e11 100%);
+}
+.gate-easel{
+  position:relative;display:grid;place-items:center;transition:all .25s ease;
+}
+/* Các kiểu khung cổng xem thử (Mockup) */
+.gate-easel.mk-gold{
+  padding:14px;background:linear-gradient(135deg,#e6c87a 0%,#a88234 50%,#ebd18d 100%);
+  border-radius:4px;box-shadow:0 28px 70px rgba(0,0,0,.75),inset 0 0 0 2px #fff6d688;
+}
+.gate-easel.mk-wood{
+  padding:16px;background:linear-gradient(135deg,#7c5438 0%,#523522 50%,#6d482f 100%);
+  border-radius:4px;box-shadow:0 28px 70px rgba(0,0,0,.75),inset 0 0 0 2px #a67b5b55;
+}
+.gate-easel.mk-white{
+  padding:16px;background:#f4f4f6;
+  border-radius:3px;box-shadow:0 28px 70px rgba(0,0,0,.75),inset 0 0 0 1px #d4d4d8;
+}
+.gate-easel.mk-black{
+  padding:14px;background:#18181b;
+  border-radius:3px;box-shadow:0 28px 70px rgba(0,0,0,.8),inset 0 0 0 1px #3f3f46;
+}
+
+.page{position:relative;box-shadow:0 16px 48px rgba(0,0,0,.55);user-select:none;touch-action:none}
+.page.over{box-shadow:0 0 0 3px var(--accent),0 16px 48px rgba(0,0,0,.55)}
+.cell{position:absolute;overflow:hidden;border-radius:calc(var(--mm) * var(--rad,0));background:#00000018;cursor:grab;z-index:1}
+.cell.ph{background:rgba(128,132,145,.16);outline:1px dashed rgba(128,132,145,.55);outline-offset:-1px}
+.cell .ph-lbl{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:8px;font-size:12px;color:#7a7d87;pointer-events:none}
+.cell img{position:absolute;display:block;max-width:none;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.page .cell.sel{outline:2px solid var(--accent)!important;outline-offset:-2px;z-index:4!important}
+.page .cell.pan-mode{cursor:move;outline:2px solid #22d3ee!important;outline-offset:-2px;z-index:5!important}
+
+.bar{position:absolute;top:6px;left:50%;transform:translateX(-50%);display:flex;gap:2px;background:rgba(18,19,22,.92);padding:3px 4px;border-radius:9px;z-index:8;box-shadow:0 4px 16px rgba(0,0,0,.5);border:1px solid #ffffff1a}
+.bar button{width:25px;height:25px;border:0;border-radius:6px;background:transparent;color:#fff;font-size:13px;padding:0;display:grid;place-items:center}
+.bar button:hover{background:#ffffff24}
+
+.hint{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:#8d8678;line-height:1.8;padding:24px;pointer-events:none}
+.hint b{display:block;font:italic 600 20px Georgia,serif;color:#a79c88;margin-bottom:6px}
+
+/* Đối tượng chữ & đồ họa PNG tự do */
+.dc{position:absolute;z-index:9;pointer-events:none;overflow:visible;line-height:1.25;white-space:pre;touch-action:none}
+.dc.tx{display:inline-flex;flex-direction:column;justify-content:center;padding:3px 6px;border-radius:4px}
+.dc.gfx{display:block;padding:0}
+.dc.gfx img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;user-select:none;-webkit-user-drag:none}
+#page .dc{pointer-events:auto;cursor:move;user-select:none}
+#page .dc:hover{outline:1.5px dashed rgba(217,119,6,.85);background:rgba(217,119,6,.04)}
+#page .dc.on{outline:2px solid var(--accent)!important;z-index:13;background:rgba(217,119,6,.07)}
+.dc.hid-ly{opacity:0!important;pointer-events:none!important}
+.dc.lock-ly{cursor:default!important}
+
+.dc.tx .tx-in{width:100%;white-space:pre;outline:none;pointer-events:none}
+.dc.tx.tx-multi .tx-in{display:flex;flex-direction:column;align-items:inherit;gap:calc(var(--mm)*0.6);white-space:normal}
+.dc.tx.tx-multi .tx-run{display:block;white-space:pre}
+.dc.tx.ed{cursor:text!important;background:rgba(255,255,255,.26);user-select:text}
+.dc.tx.ed .tx-in{pointer-events:auto}
+.dc.tx.preview-ghost{pointer-events:none!important;outline:1.5px dashed var(--accent);background:rgba(217,119,6,.06);z-index:15}
+
+.tx-qbar{position:absolute;left:50%;top:calc(100% + 8px);transform:translateX(-50%);display:none;align-items:center;gap:5px;background:rgba(20,20,24,.96);border:1px solid #383842;padding:5px 8px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.55);z-index:20;pointer-events:auto;white-space:nowrap}
+.dc.on .tx-qbar{display:flex}
+.dc.qbar-top .tx-qbar{top:auto;bottom:calc(100% + 32px)}
+.tx-qbar i{width:15px;height:15px;border-radius:50%;border:1.5px solid rgba(255,255,255,.35);cursor:pointer;display:inline-block}
+.tx-qbar label{width:17px;height:17px;border-radius:50%;background:conic-gradient(#f43f5e,#f59e0b,#10b981,#3b82f6,#a855f7,#f43f5e);border:1.5px solid #fff;cursor:pointer;display:inline-block;position:relative;overflow:hidden}
+.tx-qbar label input[type=color]{position:absolute;inset:-4px;width:28px;height:28px;opacity:0;cursor:pointer}
+.tx-qbar .q-sep{width:1px;height:14px;background:#3a3a42;margin:0 1px}
+.tx-qbar button{border:0;background:transparent;color:#e8e8ea;font:600 11px/1 system-ui;padding:3px 5px;border-radius:4px}
+.tx-qbar button:hover{background:#ffffff22}
+
+.tx-hd{position:absolute;inset:0;pointer-events:none;display:none}
+.dc.on .tx-hd{display:block}
+.tx-hd i{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;background:var(--accent);border:2px solid #fef3c7;border-radius:50%;pointer-events:auto}
+.tx-hd [data-th=nw]{left:0;top:0;cursor:nwse-resize}
+.tx-hd [data-th=ne]{left:100%;top:0;cursor:nesw-resize}
+.tx-hd [data-th=se]{left:100%;top:100%;cursor:nwse-resize}
+.tx-hd [data-th=sw]{left:0;top:100%;cursor:nesw-resize}
+.tx-hd .rot{left:calc(50% - 14px);top:-24px;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:var(--accent);border:2px solid #fff;color:#fff;font:700 11px/1 system-ui;display:grid;place-items:center;cursor:grab}
+.tx-hd .mov{left:calc(50% + 14px);top:-24px;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:#18181b;border:2px solid #fff;color:#fff;font:700 12px/1 system-ui;display:grid;place-items:center;cursor:move}
+
+.hbox{position:absolute;pointer-events:none;z-index:8}
+.hbox i{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;background:var(--accent);border:2px solid #fef3c7;border-radius:50%;pointer-events:auto}
+.hbox [data-h=nw]{left:0;top:0;cursor:nwse-resize}
+.hbox [data-h=n]{left:50%;top:0;cursor:ns-resize}
+.hbox [data-h=ne]{left:100%;top:0;cursor:nesw-resize}
+.hbox [data-h=e]{left:100%;top:50%;cursor:ew-resize}
+.hbox [data-h=se]{left:100%;top:100%;cursor:nwse-resize}
+.hbox [data-h=s]{left:50%;top:100%;cursor:ns-resize}
+.hbox [data-h=sw]{left:0;top:100%;cursor:nesw-resize}
+.hbox [data-h=w]{left:0;top:50%;cursor:ew-resize}
+.hbox .gr{left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:#141414d9;border:2px solid #fff;color:#fff;display:grid;place-items:center;font:normal 16px/1 system-ui;cursor:grab}
+.hbox.sm .gr{display:none}
+
+/* ---------- Cột phải: Thuộc tính Ảnh Cổng ---------- */
+#props{grid-area:pr;background:var(--panel);border-left:1px solid var(--line);overflow:auto;min-height:0;display:flex;flex-direction:column}
+#props section{flex:none;padding:12px 14px;border-bottom:1px solid var(--line)}
+#gfxSec{order:-4}#txtSec{order:-3}#selSec{order:-2}#lySec{order:-1}
+#props h4{margin:0 0 9px;font-size:11px;letter-spacing:.7px;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;justify-content:space-between}
+.btns{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
+.btns.g2{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.rg{display:grid;grid-template-columns:72px 1fr 44px;align-items:center;gap:7px;margin-bottom:6px;font-size:12px}
+.rg span:last-child{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.sw{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.sw i{width:20px;height:20px;border-radius:50%;border:2px solid #0006;cursor:pointer;box-shadow:0 0 0 1px #ffffff22}
+.sw i.on{box-shadow:0 0 0 2px var(--accent)}
+.sw input[type=color]{width:24px;height:24px;padding:0;border:0;background:none;cursor:pointer}
+.sw .hex-in{width:72px;padding:3px 6px;font:500 11px ui-monospace,monospace;text-transform:uppercase;margin-left:auto}
+
+.mockup-pills{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:8px}
+.mockup-pills button{border:1px solid var(--line);background:var(--panel2);color:var(--muted);border-radius:6px;padding:5px 4px;font-size:11px}
+.mockup-pills button.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+
+.fmt-bar{display:flex;gap:4px;margin-bottom:8px}
+.fmt-bar button{flex:1;height:28px;border:1px solid var(--line);background:var(--panel2);border-radius:6px;font-size:12px;color:var(--muted)}
+.fmt-bar button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+
+.ly{display:flex;align-items:center;gap:6px;padding:4px 6px;border-radius:6px;cursor:pointer;border:1px solid transparent}
+.ly:hover{background:#ffffff0a}.ly.on{background:#d9770624;border-color:#d9770666}
+.ly img{width:24px;height:24px;object-fit:cover;border-radius:4px;flex:none}
+.ly .ly-ic{width:24px;height:24px;border-radius:4px;background:var(--panel2);display:grid;place-items:center;font-weight:700;font-size:11px;flex:none}
+.ly .ly-nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}
+.ly .ly-act{display:flex;gap:1px;flex:none}
+.ly button{background:none;border:0;color:var(--muted);padding:2px 4px;border-radius:4px;font-size:11px}
+.ly button:hover{color:var(--text);background:#ffffff14}
+.ly button.del:hover{color:var(--danger)}
+
+/* ---------- Khay ảnh tuyển chọn Ảnh Cổng ---------- */
+#tray{grid-area:tr;background:var(--panel);border-top:1px solid var(--line);display:grid;grid-template-columns:270px minmax(0,1fr);min-height:0}
+.tctl{padding:10px 12px;display:flex;flex-direction:column;justify-content:center;gap:7px;border-right:1px solid var(--line)}
+.tmain{display:flex;flex-direction:column;min-width:0;min-height:0}
+.thead{display:flex;align-items:center;gap:8px;padding:7px 14px 4px;font-size:12px}
+.tlist{flex:1;display:flex;gap:9px;overflow-x:auto;overflow-y:hidden;padding:4px 14px 10px;align-items:center}
+.th{position:relative;flex:none;border-radius:6px;overflow:hidden;cursor:pointer;border:2px solid transparent;background:#0003}
+.th img{display:block;height:86px;width:auto;max-width:220px;object-fit:cover}
+.th.on{border-color:var(--accent)}
+.tempty{margin:auto;color:var(--muted);text-align:center;line-height:1.7;width:100%}
+
+#toast{position:fixed;left:50%;bottom:154px;transform:translate(-50%,10px);background:#000e;color:#fff;padding:9px 18px;border-radius:20px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:60;border:1px solid #ffffff1a}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:14px;padding:20px 22px;width:470px;box-shadow:0 30px 80px #000b}
+dialog::backdrop{background:#000a}
+dialog h3{margin:0 0 12px;font:600 16.5px Inter,sans-serif}
+dialog .row{display:grid;grid-template-columns:110px 1fr;gap:10px;align-items:center;margin-bottom:10px}
+dialog .row .in{width:100%}
+dialog .act{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+
+/* Cropper */
+#cropDlg{width:740px;max-width:95vw}
+.crop-wrap{position:relative;width:100%;height:400px;background:#0c0c0e;border:1px solid var(--line);border-radius:10px;overflow:hidden;display:grid;place-items:center;user-select:none;touch-action:none}
+.crop-stage{position:relative;display:inline-block;line-height:0}
+.crop-stage img{display:block;max-width:100%;max-height:380px;pointer-events:none}
+.crop-box{position:absolute;border:2px solid #fff;box-shadow:0 0 0 9999px rgba(0,0,0,.56);cursor:move}
+.crop-box i{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;background:var(--accent);border:2px solid #fff;border-radius:50%}
+.crop-box [data-ch=nw]{left:0;top:0;cursor:nwse-resize}.crop-box [data-ch=ne]{left:100%;top:0;cursor:nesw-resize}
+.crop-box [data-ch=se]{left:100%;top:100%;cursor:nwse-resize}.crop-box [data-ch=sw]{left:0;top:100%;cursor:nesw-resize}
+.crop-tools{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:12px}
+.crop-ratios{display:flex;gap:4px;flex-wrap:wrap}
+.crop-ratios button{border:1px solid var(--line);background:var(--panel2);color:var(--muted);border-radius:6px;padding:4px 9px;font-size:11.5px}
+.crop-ratios button.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="logo">Wedding Gate Studio</div>
+    <nav class="suite-nav" aria-label="Chuyển đổi công cụ">
+      <a class="nav-btn" href="Album Studio.html" title="Chuyển sang Dàn trang Album Cưới">📖 Dàn Album</a>
+      <a class="nav-btn" href="Thiet_Ke_Bia_Album.html" title="Chuyển sang Thiết kế Bìa Album">📕 Bìa Album</a>
+      <a class="nav-btn on" href="Thiet_Ke_Anh_Cong.html" title="Trang Thiết kế Ảnh Cổng">🖼 Ảnh Cổng</a>
+    </nav>
+    <input id="pName" class="in" style="width:140px" value="Ảnh cổng cưới" spellcheck="false" title="Tên dự án ảnh cổng">
+    <button class="btn sm" id="bOpenProj" title="Mở tệp thiết kế ảnh cổng từ PC">📂 Mở file</button>
+    <button class="btn sm" id="bSaveProj" title="Lưu toàn bộ thiết kế ảnh cổng về PC">💾 Lưu file</button>
+    <span class="grow"></span>
+    <select id="sSize" class="in" title="Khổ ảnh cổng chuẩn"></select>
+    <span class="dim"><input id="iW" class="in num" type="number" min="10" max="300" step="1" title="Rộng (cm)"> × <input id="iH" class="in num" type="number" min="10" max="300" step="1" title="Cao (cm)"> cm <button type="button" class="btn sm" id="bApplySize" title="Áp dụng kích thước ảnh cổng mới">✓</button></span>
+    <span class="sep"></span>
+    <span id="saveSt" class="mut"></span>
+    <button class="btn ic" id="bUndo" title="Hoàn tác (Ctrl+Z)">↶</button>
+    <button class="btn ic" id="bRedo" title="Làm lại (Ctrl+Y)">↷</button>
+    <button class="btn primary" id="bExport">⤓ Xuất ảnh cổng</button>
+    <input type="file" id="projIn" accept=".gateproject,.json" hidden>
+  </header>
+
+  <aside id="lib">
+    <div class="tabs">
+      <button class="on" data-t="tpl">Mẫu Cổng</button>
+      <button data-t="gfx">Khung &amp; PNG</button>
+      <button data-t="stock">Text Cổng</button>
+      <button data-t="txt">Chữ (T)</button>
+    </div>
+
+    <!-- 1. MẪU BỐ CỤC ẢNH CỔNG CƯỚI -->
+    <div class="pane" id="tplPane">
+      <h4><span>Chọn kiểu bố cục Ảnh Cổng</span><span id="tplCnt"></span></h4>
+      <div class="tgrid" id="tplGrid"></div>
+    </div>
+
+    <!-- 2. KHO ĐỒ HỌA PNG / KHUNG VIỀN ẢNH CỔNG -->
+    <div class="pane" id="gfxPane" hidden>
+      <button class="btn primary wide" id="bAddGfx">＋ Tải file thiết kế PNG / JPG từ máy</button>
+      <input type="file" id="gfxIn" multiple accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden>
+      <div class="mut" style="margin-top:8px;font-size:11.5px">Nhấn vào hình thiết kế để đưa lên ảnh cổng, nắm kéo &amp; xoay tự do hoặc bấm <b>✂ Crop</b> để cắt.</div>
+      <h4 style="margin-top:12px"><span>Thiết kế PNG/JPG của bạn</span><span id="uGfxCnt">0</span></h4>
+      <div class="gfx-grid" id="uGfxGrid"></div>
+      <h4 style="margin-top:14px"><span>Khung &amp; Hoa văn Ảnh Cổng có sẵn</span></h4>
+      <div class="gfx-grid" id="bGfxGrid"></div>
+    </div>
+
+    <!-- 3. TEXT CỔNG CƯỚI CÓ XEM TRƯỚC TRỰC TIẾP -->
+    <div class="pane" id="stockPane" hidden>
+      <div class="tx-live-preview">
+        <div class="tx-live-hd">
+          <span>Xem trước chính xác trên ảnh cổng</span>
+          <div class="tx-live-modes" id="txPrevBgBar">
+            <button type="button" class="on" data-pbg="light">Nền sáng</button>
+            <button type="button" data-pbg="dark">Nền tối</button>
+            <button type="button" data-pbg="photo">Nền ảnh</button>
+          </div>
+        </div>
+        <div class="tx-live-canvas bg-light" id="txLiveCanvas">
+          <div class="tx-live-render" id="txLiveRender"></div>
+        </div>
+        <div class="tx-live-ft">
+          <span id="txLiveName">Chọn mẫu chữ cổng cưới</span>
+          <button type="button" class="btn primary sm" id="bApplyPreviewTxt">＋ Chèn vào cổng</button>
+        </div>
+      </div>
+      <div class="tx-presets" id="txStockList"></div>
+    </div>
+
+    <!-- 4. CHỮ TỰ DO -->
+    <div class="pane" id="txtPane" hidden>
+      <button class="btn primary wide" id="bAddTxt">＋ Thêm khung chữ tùy chỉnh</button>
+      <div class="mut" style="margin-top:10px;line-height:1.6">
+        • Nhấp đúp vào khung chữ trên ảnh cổng để gõ tên <b>Cô Dâu &amp; Chú Rể</b>, <b>Ngày Cưới</b> hoặc lời chúc.<br>
+        • Kéo 4 góc để phóng to/thu nhỏ đồng bộ toàn bộ cụm chữ.
+      </div>
+    </div>
+  </aside>
+
+  <div id="tb">
+    <b id="stat">Ảnh cổng 60 × 90 cm</b>
+    <span class="sep"></span>
+    <button class="btn sm" id="tbCropBtn" disabled>✂ Crop hình</button>
+    <button class="btn sm" id="tbCenterObj" disabled>⌖ Căn giữa</button>
+    <button class="btn sm" id="tbResetAll">↶ Làm mới mẫu</button>
+    <span class="grow"></span>
+    <span class="mut" id="mockupBadge">Xem thử: Khung Vàng Gold</span>
+  </div>
+
+  <main id="stage">
+    <div class="gate-easel mk-gold" id="gateEasel">
+      <div class="page" id="page">
+        <div class="hint"><div><b>Thiết kế Ảnh Cổng Cưới</b>Kéo ảnh cưới từ khay bên dưới thả vào đây,<br>hoặc chọn mẫu bố cục ảnh cổng ở cột bên trái.</div></div>
+      </div>
+    </div>
+  </main>
+
+  <aside id="props">
+    <section>
+      <h4><span>Xem thử Khung Ảnh Cổng</span></h4>
+      <div class="mockup-pills" id="mockupBar">
+        <button type="button" data-mk="none">Không khung</button>
+        <button type="button" class="on" data-mk="mk-gold">Viền Gold</button>
+        <button type="button" data-mk="mk-wood">Gỗ tự nhiên</button>
+        <button type="button" data-mk="mk-white">Khung Trắng</button>
+        <button type="button" data-mk="mk-black">Khung Đen</button>
+      </div>
+      <div class="rg"><span>Lề ảnh cổng</span><input type="range" id="rMargin" min="0" max="60" step="1"><span id="vMargin"></span></div>
+      <div class="rg"><span>Giữa các khung</span><input type="range" id="rGap" min="0" max="30" step="1"><span id="vGap"></span></div>
+      <div class="sw" id="sw"></div>
+    </section>
+
+    <section>
+      <h4><span>Chỉnh sáng &amp; màu Ảnh Cổng</span><button class="lnk" id="bResetTone">Đặt lại</button></h4>
+      <div class="rg"><span>Độ sáng</span><input type="range" id="rBright" min="70" max="135" step="1"><span id="vBright">100%</span></div>
+      <div class="rg"><span>Tương phản</span><input type="range" id="rContrast" min="75" max="135" step="1"><span id="vContrast">100%</span></div>
+      <div class="rg"><span>Độ ấm màu</span><input type="range" id="rWarm" min="-25" max="35" step="1"><span id="vWarm">0</span></div>
+    </section>
+
+    <section id="lySec">
+      <h4><span>Layer (<b id="lyN">0</b>)</span></h4>
+      <div id="layers"></div>
+    </section>
+
+    <!-- Thuộc tính Hình thiết kế PNG/JPG -->
+    <section id="gfxSec" hidden>
+      <h4><span>Hình thiết kế PNG/JPG</span><button class="lnk danger" id="bDelGfxObj">Xóa</button></h4>
+      <div class="btns"><button class="btn sm primary wide" id="bCropGfxObj">✂ Crop hình thiết kế</button></div>
+      <div class="btns g2">
+        <button class="btn sm" id="bGfxCenter">⌖ Căn giữa</button>
+        <button class="btn sm" id="bGfxFlipH">⇄ Lật ngang</button>
+      </div>
+      <div class="rg"><span>Kích thước</span><input type="range" id="rGSize" min="4" max="120" step="0.5"><span id="vGSize"></span></div>
+      <div class="rg"><span>Độ mờ</span><input type="range" id="rGOp" min="5" max="100" step="1"><span id="vGOp"></span></div>
+      <div class="rg"><span>Xoay</span><input type="range" id="rGRot" min="-180" max="180" step="1"><span id="vGRot"></span></div>
+    </section>
+
+    <!-- Thuộc tính Chữ đang chọn -->
+    <section id="txtSec" hidden>
+      <h4><span>Chữ Ảnh Cổng đang chọn</span><button class="lnk danger" id="bDelTxt">Xóa chữ</button></h4>
+      <textarea id="tVal" class="in wide" rows="2" placeholder="Nhập tên Cô Dâu & Chú Rể, ngày cưới…" style="margin-bottom:8px;resize:vertical"></textarea>
+      <div class="btns"><select id="tFont" class="in" style="flex:1;min-width:0"></select></div>
+      <div class="sw" id="tSw"></div>
+      <div class="fmt-bar" id="tStyleBar">
+        <button type="button" data-st="b"><b>B</b></button>
+        <button type="button" data-st="i"><i>I</i></button>
+        <button type="button" data-st="u"><u>U</u></button>
+        <button type="button" data-st="up">AA</button>
+      </div>
+      <div class="rg"><span>Cỡ chữ</span><input type="range" id="rTSize" min="6" max="90" step="0.5"><span id="vTSize"></span></div>
+      <div class="rg"><span>Giãn chữ</span><input type="range" id="rTLs" min="-2" max="15" step="0.2"><span id="vTLs"></span></div>
+      <div class="rg"><span>Độ mờ</span><input type="range" id="rTOp" min="5" max="100" step="1"><span id="vTOp"></span></div>
+      <div class="rg"><span>Xoay</span><input type="range" id="rTRot" min="-180" max="180" step="1"><span id="vTRot"></span></div>
+    </section>
+
+    <!-- Thuộc tính Khung ảnh chính -->
+    <section id="selSec" style="display:none">
+      <h4><span>Khung ảnh cổng đang chọn</span></h4>
+      <div id="selInfo" class="mut" style="margin-bottom:8px"></div>
+      <div class="rg"><span>Thu phóng</span><input type="range" id="rZoom" min="100" max="400" step="1"><span id="vZoom">100%</span></div>
+      <div class="btns g2">
+        <button class="btn sm primary" id="bCropCell">✂ Crop hình</button>
+        <button class="btn sm" id="bRs">↺ Đặt lại</button>
+      </div>
+    </section>
+  </aside>
+
+  <!-- Khay ảnh tuyển chọn cho Ảnh Cổng -->
+  <div id="tray">
+    <div class="tctl">
+      <button class="btn primary" id="bAddPh">＋ Nạp ảnh cổng từ PC</button>
+      <div class="mut" style="font-size:11.5px;line-height:1.45">Nhấn đúp hoặc kéo ảnh từ khay thả vào khung ảnh cổng bên trên.</div>
+      <input type="file" id="fileIn" multiple accept="image/*" hidden>
+    </div>
+    <div class="tmain">
+      <div class="thead">
+        <b id="tCount">Kho ảnh cổng · 0 ảnh</b>
+        <span class="grow"></span>
+        <button class="lnk danger" id="bClearPhotos">Xóa hết khay</button>
+      </div>
+      <div class="tlist" id="trayList"></div>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<!-- HỘP THOẠI CROP HÌNH -->
+<dialog id="cropDlg">
+  <h3>✂ Cắt (Crop) vùng hình ảnh</h3>
+  <div class="crop-wrap">
+    <div class="crop-stage" id="cropStage">
+      <img id="cropPreviewImg" alt="">
+      <div class="crop-box" id="cropBox">
+        <i data-ch="nw"></i><i data-ch="ne"></i><i data-ch="se"></i><i data-ch="sw"></i>
+      </div>
+    </div>
+  </div>
+  <div class="crop-tools">
+    <div class="crop-ratios" id="cropRatioBar">
+      <button type="button" class="on" data-cr="free">Tự do</button>
+      <button type="button" data-cr="frame">Theo khung cổng</button>
+      <button type="button" data-cr="0.6667">2:3 (60×90)</button>
+      <button type="button" data-cr="0.75">3:4</button>
+      <button type="button" data-cr="1">1:1</button>
+    </div>
+    <div class="btns" style="margin:0">
+      <button type="button" class="btn sm" id="bCropRotL">↺ Xoay 90°</button>
+      <button type="button" class="btn sm" id="bCropFlipH">⇄ Lật</button>
+    </div>
+  </div>
+  <div class="act">
+    <button type="button" class="btn" id="cropCancel">Hủy</button>
+    <button type="button" class="btn primary" id="cropApply">✓ Áp dụng Crop</button>
+  </div>
+</dialog>
+
+<!-- HỘP THOẠI XUẤT ẢNH CỔNG -->
+<dialog id="dlg">
+  <h3>Xuất file in Ảnh Cổng Cưới</h3>
+  <div class="row"><span>Định dạng</span><select id="exFmt" class="in"><option value="jpg">JPEG in Lab (.jpg)</option><option value="png">PNG chất lượng cao (.png)</option><option value="pdf">PDF in ấn (.pdf)</option></select></div>
+  <div class="row"><span>Độ phân giải</span><select id="exDpi" class="in"><option value="300" selected>300 DPI (In ảnh cổng sắc nét)</option><option value="200">200 DPI (Khổ lớn trên 80×120)</option><option value="150">150 DPI (Gửi khách duyệt)</option></select></div>
+  <div class="row"><span>Chất lượng</span><input type="range" id="exQ" min="80" max="100" value="95"></div>
+  <div id="exInfo" class="mut" style="margin-top:6px"></div>
+  <div class="act"><button type="button" class="btn" id="exClose">Đóng</button><button type="button" class="btn primary" id="exGo">⤓ Tải file in Ảnh Cổng</button></div>
+</dialog>
+
+<script>
+const $ = (s, r = document) => r.querySelector(s);
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const esc = s => String(s).replace(/[&<>"]/g, c => '&#' + c.charCodeAt(0) + ';');
+const DF = '"Playfair Display", Georgia, serif';
+
+const GATE_PRESETS = [
+  ['600,900', 'Ảnh cổng chuẩn 60 × 90 cm'],
+  ['700,1050', 'Ảnh cổng lớn 70 × 105 cm'],
+  ['800,1200', 'Ảnh cổng đại sảnh 80 × 120 cm'],
+  ['500,750', 'Ảnh cổng vừa 50 × 75 cm'],
+  ['600,1200', 'Standee đứng 60 × 120 cm'],
+  ['900,600', 'Ảnh cổng ngang 90 × 60 cm']
+];
+
+const SWATCH = ['#ffffff', '#f8f4ec', '#ede4d5', '#1c1c1f', '#2d241e', '#111111'];
+const TXT_SWATCH = ['#ffffff', '#1a1a1a', '#e5c17b', '#b8893a', '#6e5233', '#5c2424', '#d97706', '#e06c88'];
+const QUICK_TXT_COLORS = ['#ffffff', '#1a1a1a', '#e5c17b', '#b8893a', '#5c2424'];
+
+const GATE_FONTS = [
+  { n: 'Playfair Display (Cổ điển)', f: '"Playfair Display", serif' },
+  { n: 'Cinzel (Hoàng gia)', f: '"Cinzel", serif' },
+  { n: 'Cinzel Decorative (Hoa văn)', f: '"Cinzel Decorative", serif' },
+  { n: 'Cormorant Garamond (Thanh lịch)', f: '"Cormorant Garamond", serif' },
+  { n: 'Bodoni Moda (Tạp chí Vogue)', f: '"Bodoni Moda", serif' },
+  { n: 'Great Vibes (Thư pháp lượn)', f: '"Great Vibes", cursive' },
+  { n: 'Alex Brush (Cọ mềm)', f: '"Alex Brush", cursive' },
+  { n: 'Dancing Script (Việt hóa uyển chuyển)', f: '"Dancing Script", cursive' },
+  { n: 'Philosopher (Việt hóa quý phái)', f: '"Philosopher", serif' },
+  { n: 'Yeseva One (Việt hóa đậm nét)', f: '"Yeseva One", serif' },
+  { n: 'Lora (Việt hóa mềm)', f: '"Lora", serif' },
+  { n: 'Montserrat (Hiện đại tối giản)', f: '"Montserrat", sans-serif' },
+  { n: 'Be Vietnam Pro (Hiện đại Việt hóa)', f: '"Be Vietnam Pro", sans-serif' },
+  { n: 'Caveat (Viết tay tự nhiên)', f: '"Caveat", cursive' },
+  { n: 'Mali (Trẻ trung Việt hóa)', f: '"Mali", cursive' }
+];
+
+const GATE_TEMPLATES = [
+  { id: 'gt1', name: 'Cổng 01: Toàn cảnh tràn viền (Full Bleed)', m: 0, bg: '#ffffff', fr: [[0, 0, 1, 1]], deco: [] },
+  {
+    id: 'gt2', name: 'Cổng 02: Chân dung tràn viền + Chữ chân trang', m: 0, bg: '#ffffff', fr: [[0, 0, 1, 1]],
+    deco: [{
+      t: 't', x: 0.15, y: 0.78, w: 0.7, h: 0.16, a: 'center', op: 1, rot: 0, runGap: 2.2,
+      runs: [
+        { s: 'SAVE THE DATE', f: '"Montserrat", sans-serif', fs: 11, ls: 4.5, lh: 1.2, c: '#ffffff', up: true },
+        { s: 'Minh Anh  &  Hoàng Nam', f: '"Great Vibes", cursive', fs: 34, ls: 0.6, lh: 1.15, c: '#ffffff' },
+        { s: '28  .  11  .  2026', f: '"Cinzel", serif', fs: 13, ls: 4.0, lh: 1.2, c: '#f5e6c8' }
+      ]
+    }]
+  },
+  {
+    id: 'gt3', name: 'Cổng 03: Khung có lề trắng + Tiêu đề đáy', m: 24, bg: '#f8f4ec', fr: [[0, 0, 1, 0.80]],
+    deco: [{
+      t: 't', x: 0.12, y: 0.82, w: 0.76, h: 0.16, a: 'center', op: 1, rot: 0, runGap: 2.0,
+      runs: [
+        { s: 'TRĂM NĂM HẠNH PHÚC', f: '"Philosopher", serif', fs: 16, ls: 3.2, lh: 1.2, c: '#7a5c38', b: true, up: true },
+        { s: 'Minh Anh  &  Hoàng Nam  ·  28.11.2026', f: '"Cormorant Garamond", serif', fs: 15, ls: 1.2, lh: 1.2, c: '#2b2620', it: true }
+      ]
+    }]
+  },
+  {
+    id: 'gt4', name: 'Cổng 04: Bìa Tạp Chí Vogue / Luxury', m: 0, bg: '#ffffff', fr: [[0, 0, 1, 1]],
+    deco: [
+      {
+        t: 't', x: 0.1, y: 0.05, w: 0.8, h: 0.14, a: 'center', op: 1, rot: 0, runGap: 1.5,
+        runs: [
+          { s: 'THE WEDDING EDITION', f: '"Bodoni Moda", serif', fs: 24, ls: 3.0, lh: 1.1, c: '#ffffff', up: true },
+          { s: 'FOREVER BEGINS TODAY · VOL. 2026', f: '"Montserrat", sans-serif', fs: 9.5, ls: 3.5, lh: 1.2, c: '#f3ebd9', up: true }
+        ]
+      },
+      {
+        t: 't', x: 0.15, y: 0.84, w: 0.7, h: 0.11, a: 'center', op: 1, rot: 0, runGap: 1.2,
+        runs: [
+          { s: 'MINH ANH & HOÀNG NAM', f: '"Cinzel", serif', fs: 15, ls: 3.0, lh: 1.2, c: '#ffffff', up: true }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'gt5', name: 'Cổng 05: Ảnh lớn trên + 2 khung phụ dưới', m: 18, bg: '#ffffff',
+    fr: [[0, 0, 1, 0.66], [0, 0.68, 0.488, 0.32], [0.512, 0.68, 0.488, 0.32]],
+    deco: []
+  },
+  {
+    id: 'gt6', name: 'Cổng 06: 1 ảnh lớn + 3 ảnh kỷ niệm bên dưới', m: 18, bg: '#f8f4ec',
+    fr: [[0, 0, 1, 0.68], [0, 0.70, 0.32, 0.30], [0.34, 0.70, 0.32, 0.30], [0.68, 0.70, 0.32, 0.30]],
+    deco: []
+  },
+  {
+    id: 'gt7', name: 'Cổng 07: Khung giữa tinh tế (Chừa nền sang trọng)', m: 35, bg: '#f7f2ea',
+    fr: [[0.08, 0.08, 0.84, 0.70]],
+    deco: [{
+      t: 't', x: 0.15, y: 0.81, w: 0.7, h: 0.15, a: 'center', op: 1, rot: 0, runGap: 1.8,
+      runs: [
+        { s: 'OUR LOVE STORY', f: '"Cinzel", serif', fs: 14, ls: 3.6, lh: 1.2, c: '#8c6d46', up: true },
+        { s: '28 . 11 . 2026', f: '"Playfair Display", serif', fs: 15, ls: 2.8, lh: 1.2, c: '#2c2c2e' }
+      ]
+    }]
+  },
+  {
+    id: 'gt8', name: 'Cổng 08: Nền tối sang trọng (Black Tie)', m: 28, bg: '#161619',
+    fr: [[0.05, 0.04, 0.90, 0.76]],
+    deco: [{
+      t: 't', x: 0.12, y: 0.82, w: 0.76, h: 0.15, a: 'center', op: 1, rot: 0, runGap: 1.8,
+      runs: [
+        { s: 'ETERNAL LOVE', f: '"Cinzel", serif', fs: 18, ls: 4.0, lh: 1.2, c: '#e5c17b', up: true },
+        { s: 'Minh Anh & Hoàng Nam', f: '"Great Vibes", cursive', fs: 26, ls: 0.5, lh: 1.15, c: '#ffffff' }
+      ]
+    }]
+  }
+];
+
+const GATE_STOCK_TEXTS = [
+  {
+    paper: 'dark', cat: 'Cổng Cưới · Thư pháp Gold', lb: 'Save the Date · Tên Cô Dâu Chú Rể',
+    s: 'SAVE THE DATE\nMinh Anh & Hoàng Nam\n28 . 11 . 2026', runGap: 2.0,
+    runs: [
+      { s: 'SAVE THE DATE', f: '"Montserrat", sans-serif', fs: 10, ls: 4.0, lh: 1.2, c: '#f3ebd9', up: true },
+      { s: 'Minh Anh  &  Hoàng Nam', f: '"Great Vibes", cursive', fs: 30, ls: 0.5, lh: 1.15, c: '#e5c17b' },
+      { s: '28  .  11  .  2026', f: '"Cinzel", serif', fs: 12, ls: 3.6, lh: 1.2, c: '#ffffff' }
+    ]
+  },
+  {
+    paper: 'light', cat: 'Cổng Cưới · Việt hóa Trang Trọng', lb: 'LỄ THÀNH HÔN · Trăm Năm Hạnh Phúc',
+    s: 'LỄ THÀNH HÔN\nTrăm Năm Hạnh Phúc\n28 . 11 . 2026', runGap: 1.8,
+    runs: [
+      { s: 'LỄ THÀNH HÔN', f: '"Philosopher", serif', fs: 16, ls: 3.4, lh: 1.2, c: '#7a5c38', b: true, up: true },
+      { s: 'Trăm Năm Hạnh Phúc', f: '"Dancing Script", cursive', fs: 24, ls: 0.4, lh: 1.15, c: '#2c2c2e' },
+      { s: '28  .  11  .  2026', f: '"Playfair Display", serif', fs: 12, ls: 3.0, lh: 1.2, c: '#8c6d46' }
+    ]
+  },
+  {
+    paper: 'light', cat: 'Cổng Cưới · Lễ Vu Quy', lb: 'LỄ VU QUY · Ngày Chung Đôi',
+    s: 'LỄ VU QUY\nNgày Chung Đôi', runGap: 1.8,
+    runs: [
+      { s: 'LỄ VU QUY', f: '"Yeseva One", serif', fs: 17, ls: 3.2, lh: 1.2, c: '#5c2424', up: true },
+      { s: 'Ngày Chung Đôi · 28.11.2026', f: '"Lora", serif', fs: 13, ls: 1.2, lh: 1.2, c: '#3f3f46', it: true }
+    ]
+  },
+  {
+    paper: 'dark', cat: 'Cổng Cưới · Bìa Tạp Chí Vogue', lb: 'THE WEDDING ISSUE · VOL. 2026',
+    s: 'THE WEDDING ISSUE\nTIMELESS ROMANCE', runGap: 1.8,
+    runs: [
+      { s: 'THE WEDDING ISSUE', f: '"Bodoni Moda", serif', fs: 22, ls: 2.6, lh: 1.1, c: '#ffffff', up: true },
+      { s: 'TIMELESS ROMANCE · 2026', f: '"Montserrat", sans-serif', fs: 9.5, ls: 3.2, lh: 1.2, c: '#e5c17b', up: true }
+    ]
+  },
+  {
+    paper: 'light', cat: 'Cổng Cưới · Chữ lồng Monogram', lb: 'M & N · FOREVER & ALWAYS',
+    s: 'M  &  N\nFOREVER & ALWAYS', runGap: 2.0,
+    runs: [
+      { s: 'M  &  N', f: '"Cinzel Decorative", serif', fs: 28, ls: 3.0, lh: 1.1, c: '#8c6d46', up: true },
+      { s: 'FOREVER & ALWAYS · 2026', f: '"Montserrat", sans-serif', fs: 9.5, ls: 3.4, lh: 1.2, c: '#27272a', up: true }
+    ]
+  },
+  {
+    paper: 'light', cat: 'Cổng Cưới · Hàn Quốc Nhẹ Nhàng', lb: 'you & me · my favorite person',
+    s: 'you & me\nMY FAVORITE PERSON · 2026', runGap: 1.5,
+    runs: [
+      { s: 'you & me', f: '"Caveat", cursive', fs: 28, ls: 0.4, lh: 1.1, c: '#e06c88', b: true },
+      { s: 'MY FAVORITE PERSON · 2026', f: '"Plus Jakarta Sans", sans-serif', fs: 9.5, ls: 2.6, lh: 1.2, c: '#475569', up: true }
+    ]
+  }
+];
+
+const svgUrl = s => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s);
+const BUILTIN_GATE_GFX = [
+  { id: 'bg_gold_border', name: 'Khung viền đôi Gold', w: 600, h: 900, url: svgUrl('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900"><rect x="18" y="18" width="564" height="864" fill="none" stroke="#d4af37" stroke-width="4"/><rect x="32" y="32" width="536" height="836" fill="none" stroke="#d4af37" stroke-width="1.5"/></svg>') },
+  { id: 'bg_white_border', name: 'Khung nét mảnh Trắng', w: 600, h: 900, url: svgUrl('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900"><rect x="24" y="24" width="552" height="852" fill="none" stroke="#ffffff" stroke-width="3" opacity="0.88"/></svg>') },
+  { id: 'bg_floral_top', name: 'Hoa văn đỉnh vòm Gold', w: 500, h: 160, url: svgUrl('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 160"><path d="M40 130 Q250 15 460 130" fill="none" stroke="#c5a059" stroke-width="3"/><circle cx="250" cy="48" r="8" fill="#c5a059"/><line x1="110" y1="130" x2="390" y2="130" stroke="#c5a059" stroke-width="1.2"/></svg>') },
+  { id: 'bg_divider', name: 'Đường kẻ tên Cô Dâu Chú Rể', w: 520, h: 70, url: svgUrl('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 70"><line x1="20" y1="35" x2="225" y2="35" stroke="#d4af37" stroke-width="2"/><polygon points="260,20 275,35 260,50 245,35" fill="none" stroke="#d4af37" stroke-width="2"/><line x1="295" y1="35" x2="500" y2="35" stroke="#d4af37" stroke-width="2"/></svg>') }
+];
+
+const S = {
+  name: 'Ảnh cổng cưới',
+  size: { w: 600, h: 900 },
+  bg: '#ffffff',
+  margin: 0,
+  gap: 8,
+  tplId: 'gt2',
+  mockup: 'mk-gold',
+  tone: { bright: 100, contrast: 100, warm: 0 },
+  frames: [],
+  deco: [],
+  photos: {},
+  urls: {},
+  order: [],
+  userGfx: [],
+  gfxUrls: {},
+  selFrame: null,
+  selDeco: null,
+  previewDeco: null,
+  panIdx: null,
+  rects: {},
+  sc: 1,
+  mem: new Map()
+};
+
+const H = { u: [], r: [] };
+const snap = () => JSON.stringify({ name: S.name, size: S.size, bg: S.bg, margin: S.margin, gap: S.gap, tone: S.tone, frames: S.frames, deco: S.deco });
+function pushHistory() {
+  const s = snap(); if (H.u[H.u.length - 1] === s) return;
+  H.u.push(s); if (H.u.length > 50) H.u.shift(); H.r.length = 0; updUR();
+}
+function updUR() { $('#bUndo').disabled = !H.u.length; $('#bRedo').disabled = !H.r.length; }
+function undo() {
+  if (!H.u.length) return;
+  H.r.push(snap());
+  Object.assign(S, JSON.parse(H.u.pop()));
+  S.selFrame = null; S.selDeco = null; syncHeader(); renderAll(); updUR();
+}
+function redo() {
+  if (!H.r.length) return;
+  H.u.push(snap());
+  Object.assign(S, JSON.parse(H.r.pop()));
+  S.selFrame = null; S.selDeco = null; syncHeader(); renderAll(); updUR();
+}
+
+let toastT = 0;
+function toast(m, ms = 2600) {
+  const t = $('#toast'); t.textContent = m; t.classList.add('on');
+  clearTimeout(toastT); if (ms) toastT = setTimeout(() => t.classList.remove('on'), ms);
+}
+
+function imgBox(w, h, pa, z, ox, oy) {
+  let dw, dh;
+  if (w / h >= pa) { dw = w; dh = w / pa; } else { dh = h; dw = h * pa; }
+  dw *= z; dh *= z;
+  return { l: -(dw - w) * ox / w, t: -(dh - h) * oy / h, w: dw / w, h: dh / h, ex: dw - w, ey: dh - h, dw, dh };
+}
+
+function getGfxSrc(gid) {
+  if (S.gfxUrls[gid]) return S.gfxUrls[gid];
+  const b = BUILTIN_GATE_GFX.find(x => x.id === gid);
+  return b ? b.url : '';
+}
+function getGfxMeta(gid) {
+  return S.userGfx.find(x => x.id === gid) || BUILTIN_GATE_GFX.find(x => x.id === gid) || null;
+}
+
+function fitTextBox(d) {
+  if (!d || d.t !== 't') return;
+  const W = Math.max(20, S.size.w - 2 * S.margin);
+  const H2 = Math.max(20, S.size.h - 2 * S.margin);
+  if (Array.isArray(d.runs) && d.runs.length) {
+    let maxW = 0, totH = 0;
+    const gapMm = d.runGap !== undefined ? d.runGap : 1.8;
+    d.runs.forEach((r, idx) => {
+      const fs = r.fs || d.fs || 16;
+      const lh = r.lh || d.lh || 1.2;
+      const ls = r.ls || 0;
+      const raw = r.up ? String(r.s || '').toUpperCase() : String(r.s || '');
+      const charFactor = /cursive/i.test(r.f || '') ? 0.54 : 0.62;
+      const lw = raw.length * (fs * charFactor + ls * 0.55) + fs * 1.2;
+      const lhh = fs * lh + fs * 0.25;
+      if (lw > maxW) maxW = lw;
+      totH += lhh + (idx > 0 ? gapMm : 0);
+    });
+    d.w = clamp(maxW / W, 0.1, 0.96);
+    d.h = clamp(totH / H2, 0.05, 0.92);
+    return;
+  }
+  const fs = d.fs || 18, lh = d.lh || 1.25, ls = d.ls || 0;
+  const raw = d.up ? String(d.s || '').toUpperCase() : String(d.s || '');
+  const lines = (raw || ' ').split('\n');
+  let maxChars = 1;
+  for (const ln of lines) maxChars = Math.max(maxChars, ln.length);
+  const wMm = clamp(maxChars * (fs * 0.58 + ls * 0.65) + fs, fs * 2.5, W * 0.95);
+  const hMm = clamp(lines.length * fs * lh + fs * 0.45, fs * lh * 1.15, H2 * 0.9);
+  d.w = clamp(wMm / W, 0.08, 0.96);
+  d.h = clamp(hMm / H2, 0.04, 0.92);
+}
+
+function applyGateTemplate(tpl, keepPhotos = true) {
+  if (!tpl) return;
+  pushHistory();
+  const prevIds = keepPhotos ? S.frames.map(f => f.id).filter(id => id && S.photos[id]) : [];
+  if (!prevIds.length && S.order.length) prevIds.push(S.order[0]);
+  S.tplId = tpl.id;
+  S.margin = tpl.m;
+  S.bg = tpl.bg;
+  S.frames = tpl.fr.map((f, i) => ({
+    id: prevIds[i] || null,
+    fx: f[0], fy: f[1], fw: f[2], fh: f[3],
+    z: 1, x: 0.5, y: 0.5
+  }));
+  S.deco = JSON.parse(JSON.stringify(tpl.deco || []));
+  S.deco.forEach(d => { if (d.t === 't') fitTextBox(d); });
+  S.selFrame = S.frames.length ? 0 : null;
+  S.selDeco = null;
+  renderAll();
+  toast('Đã áp dụng mẫu: ' + tpl.name);
+}
+
+/* Đổi kích thước ảnh cổng & tự động match hình + khung chữ + đồ họa PNG */
+function setSize(w, h) {
+  if (!(w >= 100 && h >= 100 && w <= 3000 && h <= 3000)) {
+    toast('Kích thước ảnh cổng hợp lệ từ 10 × 10 cm đến 300 × 300 cm.');
+    syncHeader();
+    return;
+  }
+  const oldW = Math.max(10, S.size.w), oldH = Math.max(10, S.size.h);
+  if (w === oldW && h === oldH) { syncHeader(); return; }
+  pushHistory();
+  const rx = w / oldW, ry = h / oldH, rScale = Math.sqrt(rx * ry);
+  S.size = { w, h };
+  if (S.margin > 0) S.margin = Math.round(clamp(S.margin * rScale, 0, Math.min(w, h) * 0.2));
+
+  for (const fr of S.frames) { fr.z = 1; fr.x = 0.5; fr.y = 0.5; }
+
+  const WNew = Math.max(10, w - 2 * S.margin), HNew = Math.max(10, h - 2 * S.margin);
+  for (const d of S.deco) {
+    if (!d) continue;
+    const cx = d.x + (d.w || 0.2) / 2, cy = d.y + (d.h || 0.2) / 2;
+    if (d.t === 't') {
+      d.fs = clamp(+((d.fs || 18) * rScale).toFixed(1), 4, 160);
+      if (d.ls) d.ls = +((d.ls) * rScale).toFixed(2);
+      if (d.runGap !== undefined) d.runGap = +((d.runGap) * rScale).toFixed(2);
+      if (Array.isArray(d.runs)) {
+        d.runs.forEach(r => {
+          r.fs = clamp(+((r.fs || d.fs || 14) * rScale).toFixed(1), 4, 160);
+          if (r.ls) r.ls = +((r.ls) * rScale).toFixed(2);
+        });
+      }
+      fitTextBox(d);
+      d.x = clamp(cx - d.w / 2, 0.01, Math.max(0.01, 0.99 - d.w));
+      d.y = clamp(cy - d.h / 2, 0.01, Math.max(0.01, 0.99 - d.h));
+    } else if (d.t === 'g') {
+      const meta = getGfxMeta(d.gid);
+      const asp = (meta && meta.w && meta.h) ? (meta.w / meta.h) : (((d.w || 0.2) * oldW) / Math.max(1, (d.h || 0.2) * oldH));
+      const wPhys = (d.w || 0.2) * WNew;
+      const hPhys = wPhys / Math.max(0.05, asp);
+      d.w = clamp(wPhys / WNew, 0.02, 1.4);
+      d.h = clamp(hPhys / HNew, 0.02, 1.4);
+      d.x = clamp(cx - d.w / 2, -0.2, 1.1);
+      d.y = clamp(cy - d.h / 2, -0.2, 1.1);
+    }
+  }
+  syncHeader(); renderAll();
+  toast('Đã đổi khổ ảnh cổng sang ' + +(w / 10).toFixed(1) + ' × ' + +(h / 10).toFixed(1) + ' cm và tự động match hình & chữ.');
+}
+
+function syncHeader() {
+  $('#pName').value = S.name;
+  const key = S.size.w + ',' + S.size.h, sel = $('#sSize');
+  sel.value = GATE_PRESETS.some(p => p[0] === key) ? key : 'custom';
+  $('#iW').value = +(S.size.w / 10).toFixed(1);
+  $('#iH').value = +(S.size.h / 10).toFixed(1);
+  $('#stat').textContent = 'Ảnh cổng ' + +(S.size.w / 10).toFixed(1) + ' × ' + +(S.size.h / 10).toFixed(1) + ' cm';
+}
+
+function renderStage() {
+  const st = $('#stage'), el = $('#page'), easel = $('#gateEasel');
+  const pad = S.mockup === 'none' ? 56 : 92;
+  const sc = Math.max(0.05, Math.min((st.clientWidth - pad) / S.size.w, (st.clientHeight - pad) / S.size.h));
+  S.sc = sc;
+  el.style.width = S.size.w * sc + 'px';
+  el.style.height = S.size.h * sc + 'px';
+  el.style.setProperty('--mm', sc + 'px');
+  el.style.background = S.bg;
+
+  easel.className = 'gate-easel ' + (S.mockup === 'none' ? '' : S.mockup);
+
+  el.querySelectorAll('.cell,.dc,.hbox').forEach(x => x.remove());
+  S.rects = {};
+
+  const m = S.margin, W = Math.max(10, S.size.w - 2 * m), H2 = Math.max(10, S.size.h - 2 * m);
+  const filterCss = `brightness(${S.tone.bright}%) contrast(${S.tone.contrast}%) sepia(${Math.max(0, S.tone.warm)}%)`;
+
+  S.frames.forEach((fr, idx) => {
+    const x = m + fr.fx * W, y = m + fr.fy * H2, w = fr.fw * W, h = fr.fh * H2;
+    S.rects[idx] = { x, y, w, h };
+    const c = document.createElement('div');
+    c.className = 'cell' + (S.selFrame === idx ? ' sel' : '') + (S.panIdx === idx ? ' pan-mode' : '');
+    c.dataset.fi = idx;
+    c.style.left = (x / S.size.w * 100) + '%';
+    c.style.top = (y / S.size.h * 100) + '%';
+    c.style.width = (w / S.size.w * 100) + '%';
+    c.style.height = (h / S.size.h * 100) + '%';
+
+    const ph = fr.id ? S.photos[fr.id] : null;
+    if (ph && S.urls[fr.id]) {
+      const im = new Image();
+      im.draggable = false;
+      im.src = S.urls[fr.id].p || S.urls[fr.id].t;
+      im.style.filter = filterCss;
+      const b = imgBox(w, h, ph.w / ph.h, fr.z || 1, fr.x ?? 0.5, fr.y ?? 0.5);
+      im.style.left = (b.l * 100) + '%'; im.style.top = (b.t * 100) + '%';
+      im.style.width = (b.w * 100) + '%'; im.style.height = (b.h * 100) + '%';
+      c.appendChild(im);
+    } else {
+      c.classList.add('ph');
+      c.innerHTML = '<div class="ph-lbl">＋ Kéo ảnh cưới vào khung cổng</div>';
+    }
+
+    if (S.selFrame === idx) {
+      const bar = document.createElement('div');
+      bar.className = 'bar';
+      bar.innerHTML = '<button data-act="crop" title="Crop hình">✂</button><button data-act="zi" title="Phóng to">+</button><button data-act="zo" title="Thu nhỏ">−</button><button data-act="rs" title="Đặt lại">↺</button>';
+      c.appendChild(bar);
+    }
+    el.appendChild(c);
+  });
+
+  S.deco.forEach((d, idx) => {
+    if (!d) return;
+    const e = document.createElement('div');
+    e.className = 'dc ' + (d.t === 'g' ? 'gfx' : 'tx') + (S.selDeco === idx ? ' on' : '');
+    e.dataset.i = idx;
+    e.style.left = ((m + d.x * W) / S.size.w * 100) + '%';
+    e.style.top = ((m + d.y * H2) / S.size.h * 100) + '%';
+    e.style.width = (d.w * W / S.size.w * 100) + '%';
+    e.style.height = (d.h * H2 / S.size.h * 100) + '%';
+    e.style.opacity = d.op !== undefined ? d.op : 1;
+    e.classList.toggle('hid-ly', !!d.hid);
+    e.classList.toggle('lock-ly', !!d.lock);
+    e.classList.toggle('qbar-top', (d.y + d.h) > 0.82);
+
+    if (d.t === 'g') {
+      const tr = [];
+      if (d.rot) tr.push('rotate(' + d.rot + 'deg)');
+      if (d.fh) tr.push('scaleX(-1)');
+      e.style.transform = tr.join(' ');
+      const im = new Image(); im.draggable = false; im.src = getGfxSrc(d.gid);
+      e.appendChild(im);
+      e.insertAdjacentHTML('beforeend', '<div class="tx-hd"><i data-th="nw"></i><i data-th="ne"></i><i data-th="se"></i><i data-th="sw"></i><i class="rot" data-th="rot">↻</i><i class="mov" data-th="mv">✥</i></div><div class="tx-qbar"><button type="button" data-gqact="crop">✂ Crop hình</button><span class="q-sep"></span><button type="button" data-gqact="flip">⇄ Lật</button></div>');
+    } else {
+      e.style.transform = d.rot ? 'rotate(' + d.rot + 'deg)' : '';
+      const inner = document.createElement('div');
+      inner.className = 'tx-in';
+      if (Array.isArray(d.runs) && d.runs.length) {
+        e.classList.add('tx-multi');
+        inner.style.gap = 'calc(var(--mm)*' + (d.runGap ?? 1.8) + ')';
+        inner.style.alignItems = (d.a || 'center') === 'left' ? 'flex-start' : (d.a || 'center') === 'right' ? 'flex-end' : 'center';
+        inner.innerHTML = d.runs.map(r => {
+          const st = [
+            'font-family:' + String(r.f || d.f || DF).replace(/"/g, "'"),
+            'font-size:calc(var(--mm)*' + (r.fs || 16) + ')',
+            'color:' + (r.c || '#1a1a1a'),
+            'letter-spacing:calc(var(--mm)*' + (r.ls || 0) + ')',
+            'line-height:' + (r.lh || 1.2),
+            'font-weight:' + (r.b ? '700' : '400'),
+            'font-style:' + (r.it ? 'italic' : 'normal'),
+            'text-transform:' + (r.up ? 'uppercase' : 'none')
+          ].join(';');
+          return '<span class="tx-run" style="' + esc(st) + '">' + esc(r.s || '') + '</span>';
+        }).join('');
+      } else {
+        inner.textContent = d.s || '';
+        inner.style.fontFamily = d.f || DF;
+        inner.style.fontSize = 'calc(var(--mm)*' + (d.fs || 18) + ')';
+        inner.style.color = d.c || '#1a1a1a';
+        inner.style.letterSpacing = 'calc(var(--mm)*' + (d.ls || 0) + ')';
+        inner.style.textAlign = d.a || 'center';
+        inner.style.fontWeight = d.b ? '700' : '400';
+        inner.style.fontStyle = d.it ? 'italic' : 'normal';
+        inner.style.textDecoration = d.u ? 'underline' : 'none';
+        inner.style.textTransform = d.up ? 'uppercase' : 'none';
+      }
+      e.appendChild(inner);
+      e.insertAdjacentHTML('beforeend', '<div class="tx-hd"><i data-th="nw"></i><i data-th="ne"></i><i data-th="se"></i><i data-th="sw"></i><i class="rot" data-th="rot">↻</i><i class="mov" data-th="mv">✥</i></div><div class="tx-qbar">' + QUICK_TXT_COLORS.map(c => '<i data-qc="' + c + '" style="background:' + c + '"></i>').join('') + '<span class="q-sep"></span><button type="button" data-qact="sm">A−</button><button type="button" data-qact="lg">A+</button></div>');
+    }
+    el.appendChild(e);
+  });
+
+  if (S.previewDeco) {
+    const p = S.previewDeco;
+    const ghost = {
+      t: 't', s: p.s || p.lb || '', f: p.f || DF, fs: p.fs || 18, ls: p.ls || 0.4, c: p.c || '#1a1a1a', a: 'center',
+      b: !!p.b, it: !!p.it, up: !!p.up, runGap: p.runGap ?? 1.8,
+      runs: Array.isArray(p.runs) ? p.runs.map(r => Object.assign({}, r)) : null,
+      x: 0.2, y: 0.4, w: 0.6, h: 0.16
+    };
+    fitTextBox(ghost);
+    ghost.x = 0.5 - ghost.w / 2; ghost.y = 0.5 - ghost.h / 2;
+    const ge = document.createElement('div');
+    ge.className = 'dc tx preview-ghost';
+    ge.style.left = ((m + ghost.x * W) / S.size.w * 100) + '%';
+    ge.style.top = ((m + ghost.y * H2) / S.size.h * 100) + '%';
+    ge.style.width = (ghost.w * W / S.size.w * 100) + '%';
+    ge.style.height = (ghost.h * H2 / S.size.h * 100) + '%';
+    const gIn = document.createElement('div');
+    gIn.className = 'tx-in';
+    if (ghost.runs) {
+      ge.classList.add('tx-multi');
+      gIn.style.gap = 'calc(var(--mm)*' + ghost.runGap + ')';
+      gIn.style.alignItems = 'center';
+      gIn.innerHTML = ghost.runs.map(r => {
+        const st = 'font-family:' + String(r.f || DF).replace(/"/g, "'") + ';font-size:calc(var(--mm)*' + (r.fs || 16) + ');color:' + (r.c || '#1a1a1a') + ';letter-spacing:calc(var(--mm)*' + (r.ls || 0) + ');font-weight:' + (r.b ? '700' : '400') + ';text-transform:' + (r.up ? 'uppercase' : 'none');
+        return '<span class="tx-run" style="' + esc(st) + '">' + esc(r.s || '') + '</span>';
+      }).join('');
+    } else {
+      gIn.textContent = ghost.s;
+      gIn.style.fontFamily = ghost.f; gIn.style.fontSize = 'calc(var(--mm)*' + ghost.fs + ')'; gIn.style.color = ghost.c;
+    }
+    ge.appendChild(gIn);
+    el.appendChild(ge);
+  }
+
+  $('.hint', el).style.display = (S.frames.length || S.deco.length || S.previewDeco) ? 'none' : '';
+}
+
+function renderProps() {
+  $('#rMargin').value = S.margin; $('#vMargin').textContent = S.margin + ' mm';
+  $('#rGap').value = S.gap; $('#vGap').textContent = S.gap + ' mm';
+  $('#rBright').value = S.tone.bright; $('#vBright').textContent = S.tone.bright + '%';
+  $('#rContrast').value = S.tone.contrast; $('#vContrast').textContent = S.tone.contrast + '%';
+  $('#rWarm').value = S.tone.warm; $('#vWarm').textContent = S.tone.warm;
+  $('#sw').querySelectorAll('i').forEach(i => i.classList.toggle('on', i.dataset.c === S.bg));
+
+  const fr = S.selFrame !== null ? S.frames[S.selFrame] : null;
+  const dc = S.selDeco !== null ? S.deco[S.selDeco] : null;
+  $('#tbCropBtn').disabled = !((fr && fr.id && S.photos[fr.id]) || (dc && dc.t === 'g'));
+  $('#tbCenterObj').disabled = !dc;
+
+  if (fr && fr.id && S.photos[fr.id]) {
+    $('#selSec').style.display = '';
+    const ph = S.photos[fr.id];
+    $('#selInfo').textContent = ph.name + ' · ' + ph.w + '×' + ph.h + ' px';
+    const zp = Math.round((fr.z || 1) * 100);
+    $('#rZoom').value = zp; $('#vZoom').textContent = zp + '%';
+  } else {
+    $('#selSec').style.display = 'none';
+  }
+
+  if (dc && dc.t === 'g') {
+    $('#gfxSec').hidden = false; $('#txtSec').hidden = true;
+    $('#rGSize').value = Math.round(dc.w * 100); $('#vGSize').textContent = Math.round(dc.w * 100) + '%';
+    $('#rGOp').value = Math.round((dc.op ?? 1) * 100); $('#vGOp').textContent = Math.round((dc.op ?? 1) * 100) + '%';
+    $('#rGRot').value = dc.rot || 0; $('#vGRot').textContent = (dc.rot || 0) + '°';
+  } else if (dc && dc.t === 't') {
+    $('#gfxSec').hidden = true; $('#txtSec').hidden = false;
+    const t0 = Array.isArray(dc.runs) && dc.runs.length ? dc.runs[0] : dc;
+    $('#tVal').value = Array.isArray(dc.runs) ? dc.runs.map(r => r.s).join('\n') : (dc.s || '');
+    $('#tFont').value = t0.f || dc.f || DF;
+    $('#rTSize').value = t0.fs || dc.fs || 18; $('#vTSize').textContent = (t0.fs || dc.fs || 18) + ' mm';
+    $('#rTLs').value = t0.ls || dc.ls || 0; $('#vTLs').textContent = t0.ls || dc.ls || 0;
+    $('#rTOp').value = Math.round((dc.op ?? 1) * 100); $('#vTOp').textContent = Math.round((dc.op ?? 1) * 100) + '%';
+    $('#rTRot').value = dc.rot || 0; $('#vTRot').textContent = (dc.rot || 0) + '°';
+  } else {
+    $('#gfxSec').hidden = true; $('#txtSec').hidden = true;
+  }
+
+  // Layers
+  const box = $('#layers');
+  $('#lyN').textContent = S.frames.length + S.deco.length;
+  box.innerHTML = '';
+  for (let i = S.deco.length - 1; i >= 0; i--) {
+    const d = S.deco[i];
+    const row = document.createElement('div');
+    row.className = 'ly' + (S.selDeco === i ? ' on' : '');
+    row.dataset.ti = i;
+    if (d.t === 'g') {
+      row.innerHTML = '<img src="' + esc(getGfxSrc(d.gid)) + '" alt=""><span class="ly-nm">' + esc(d.name || 'Thiết kế PNG') + '</span><span class="ly-act"><button data-vis="1">' + (d.hid ? '🙈' : '👁') + '</button><button class="del" data-rmt="1">✕</button></span>';
+    } else {
+      row.innerHTML = '<span class="ly-ic">T</span><span class="ly-nm">' + esc(String(d.s || 'Chữ').replace(/\n+/g, ' ')) + '</span><span class="ly-act"><button data-vis="1">' + (d.hid ? '🙈' : '👁') + '</button><button class="del" data-rmt="1">✕</button></span>';
+    }
+    box.appendChild(row);
+  }
+  S.frames.forEach((fr, idx) => {
+    const ph = fr.id ? S.photos[fr.id] : null;
+    const row = document.createElement('div');
+    row.className = 'ly' + (S.selFrame === idx ? ' on' : '');
+    row.dataset.fi = idx;
+    row.innerHTML = (ph ? '<img src="' + esc(S.urls[fr.id].t) + '" alt="">' : '<span class="ly-ic">□</span>') +
+      '<span class="ly-nm">' + esc(ph ? ph.name : ('Khung cổng ' + (idx + 1))) + '</span>';
+    box.appendChild(row);
+  });
+}
+
+function renderTplGrid() {
+  const box = $('#tplGrid');
+  $('#tplCnt').textContent = GATE_TEMPLATES.length + ' mẫu';
+  box.innerHTML = '';
+  const sampleId = S.order[0] || null;
+  GATE_TEMPLATES.forEach(t => {
+    const d = document.createElement('div');
+    d.className = 'tg1' + (S.tplId === t.id ? ' on' : '');
+    const m = document.createElement('div');
+    m.className = 'mini';
+    m.style.width = '112px'; m.style.height = '168px'; m.style.background = t.bg;
+    t.fr.forEach((f, idx) => {
+      const c = document.createElement('div');
+      c.className = 'cell';
+      c.style.left = (f[0] * 100) + '%'; c.style.top = (f[1] * 100) + '%';
+      c.style.width = (f[2] * 100) + '%'; c.style.height = (f[3] * 100) + '%';
+      const pid = S.order[idx] || sampleId;
+      if (pid && S.urls[pid]) {
+        const im = new Image(); im.src = S.urls[pid].t; im.style.width = '100%'; im.style.height = '100%'; im.style.objectFit = 'cover';
+        c.appendChild(im);
+      }
+      m.appendChild(c);
+    });
+    d.appendChild(m);
+    d.insertAdjacentHTML('beforeend', '<span class="badge">' + esc(t.name) + '</span>');
+    d.onclick = () => applyGateTemplate(t, true);
+    box.appendChild(d);
+  });
+}
+
+function renderGfxLib() {
+  $('#uGfxCnt').textContent = S.userGfx.length;
+  $('#uGfxGrid').innerHTML = S.userGfx.length
+    ? S.userGfx.map(g => '<div class="gfx-card" data-gid="' + esc(g.id) + '"><button type="button" class="gfx-crop" data-cropgfx="' + esc(g.id) + '">✂ Crop</button><button type="button" class="gfx-del" data-delgfx="' + esc(g.id) + '">✕</button><img src="' + esc(S.gfxUrls[g.id]) + '" alt=""><span class="gfx-lbl">' + esc(g.name) + '</span></div>').join('')
+    : '<div class="mut" style="grid-column:1/-1;text-align:center;padding:10px;border:1px dashed var(--line);border-radius:8px">Chưa có thiết kế PNG/JPG tải lên</div>';
+  $('#bGfxGrid').innerHTML = BUILTIN_GATE_GFX.map(g => '<div class="gfx-card" data-gid="' + esc(g.id) + '"><button type="button" class="gfx-crop" data-cropgfx="' + esc(g.id) + '">✂ Crop</button><img src="' + esc(g.url) + '" alt=""><span class="gfx-lbl">' + esc(g.name) + '</span></div>').join('');
+}
+
+let activePrevStock = GATE_STOCK_TEXTS[0];
+function renderLiveStockPreview(preset) {
+  if (!preset) return;
+  activePrevStock = preset;
+  $('#txLiveName').textContent = preset.lb;
+  const box = $('#txLiveRender');
+  const sc = 0.65;
+  box.style.gap = ((preset.runGap ?? 1.8) * sc) + 'px';
+  box.innerHTML = (preset.runs || []).map(r => {
+    const st = 'font-family:' + String(r.f || DF).replace(/"/g, "'") + ';font-size:' + Math.max(10, (r.fs || 14) * sc) + 'px;color:' + (r.c || '#1a1a1a') + ';letter-spacing:' + ((r.ls || 0) * sc) + 'px;font-weight:' + (r.b ? '700' : '400') + ';font-style:' + (r.it ? 'italic' : 'normal') + ';text-transform:' + (r.up ? 'uppercase' : 'none');
+    return '<div style="' + esc(st) + '">' + esc(r.s) + '</div>';
+  }).join('');
+}
+
+function renderStockTexts() {
+  const box = $('#txStockList');
+  box.innerHTML = GATE_STOCK_TEXTS.map((p, i) => {
+    const cls = p.paper === 'light' ? ' light-paper' : '';
+    const lines = p.runs.map(r => {
+      const st = 'font-family:' + String(r.f || DF).replace(/"/g, "'") + ';font-size:' + Math.min(20, Math.max(10, Math.round(r.fs * 0.72))) + 'px;color:' + r.c + ';letter-spacing:' + Math.min(3, (r.ls || 0) * 0.5) + 'px;font-weight:' + (r.b ? '700' : '400') + ';text-transform:' + (r.up ? 'uppercase' : 'none');
+      return '<span style="' + esc(st) + '">' + esc(r.s) + '</span>';
+    }).join('');
+    return '<div class="tx-pre' + cls + '" data-si="' + i + '"><span class="tx-tag">' + esc(p.cat) + '</span><span class="tx-combo-lines">' + lines + '</span></div>';
+  }).join('');
+  box.onmouseover = e => {
+    const c = e.target.closest('[data-si]'); if (!c) return;
+    const p = GATE_STOCK_TEXTS[+c.dataset.si];
+    renderLiveStockPreview(p);
+    if (S.previewDeco !== p) { S.previewDeco = p; renderStage(); }
+  };
+  box.onmouseleave = () => { if (S.previewDeco) { S.previewDeco = null; renderStage(); } };
+  box.onclick = e => {
+    const c = e.target.closest('[data-si]'); if (!c) return;
+    S.previewDeco = null;
+    addTextObj(GATE_STOCK_TEXTS[+c.dataset.si]);
+  };
+}
+
+function addTextObj(preset) {
+  pushHistory();
+  const p = preset || {};
+  const d = {
+    t: 't', s: p.s || 'Minh Anh & Hoàng Nam', f: p.f || DF, fs: p.fs || 24, ls: p.ls || 0.6, c: p.c || '#1a1a1a', a: 'center',
+    op: 1, rot: 0, runGap: p.runGap ?? 1.8,
+    runs: Array.isArray(p.runs) ? p.runs.map(r => Object.assign({}, r)) : null,
+    x: 0.2, y: 0.78, w: 0.6, h: 0.14
+  };
+  fitTextBox(d);
+  d.x = 0.5 - d.w / 2;
+  S.deco.push(d);
+  S.selDeco = S.deco.length - 1; S.selFrame = null;
+  renderAll();
+  toast('Đã thêm chữ lên ảnh cổng — kéo để di chuyển hoặc nhấp đúp để sửa.');
+}
+
+function addGfxObj(gid) {
+  const meta = getGfxMeta(gid);
+  if (!meta) return;
+  pushHistory();
+  const W = Math.max(10, S.size.w - 2 * S.margin), H2 = Math.max(10, S.size.h - 2 * S.margin);
+  const asp = (meta.w || 300) / Math.max(1, meta.h || 300);
+  const wNorm = 0.35, hNorm = clamp((wNorm * W / asp) / H2, 0.05, 0.95);
+  S.deco.push({ t: 'g', gid, name: meta.name, x: 0.5 - wNorm / 2, y: 0.5 - hNorm / 2, w: wNorm, h: hNorm, op: 1, rot: 0, fh: false });
+  S.selDeco = S.deco.length - 1; S.selFrame = null;
+  renderAll();
+}
+
+function renderTray() {
+  const box = $('#trayList');
+  $('#tCount').textContent = 'Kho ảnh cổng · ' + S.order.length + ' ảnh';
+  if (!S.order.length) {
+    box.innerHTML = '<div class="tempty">Chưa có ảnh — bấm <b>“＋ Nạp ảnh cổng từ PC”</b> ở bên trái.</div>';
+    return;
+  }
+  box.innerHTML = '';
+  for (const id of S.order) {
+    const ph = S.photos[id]; if (!ph) continue;
+    const d = document.createElement('div');
+    d.className = 'th'; d.draggable = true; d.dataset.id = id;
+    const im = new Image(); im.src = S.urls[id].t; im.draggable = false;
+    d.appendChild(im);
+    d.ondblclick = () => placePhotoToGate(id);
+    d.ondragstart = e => e.dataTransfer.setData('text/plain', id);
+    box.appendChild(d);
+  }
+}
+
+function placePhotoToGate(id) {
+  if (!S.photos[id]) return;
+  pushHistory();
+  if (!S.frames.length) S.frames.push({ id, fx: 0, fy: 0, fw: 1, fh: 1, z: 1, x: 0.5, y: 0.5 });
+  else {
+    const idx = S.selFrame !== null ? S.selFrame : 0;
+    S.frames[idx].id = id; S.frames[idx].z = 1; S.frames[idx].x = 0.5; S.frames[idx].y = 0.5;
+  }
+  renderAll();
+}
+
+function renderAll() { renderStage(); renderProps(); renderTplGrid(); renderTray(); }
+
+/* Cropper hỗ trợ cả khung ảnh cổng & file đồ họa JPG/PNG */
+const Crop = { type: 'cell', fIdx: 0, gid: null, decoIdx: null, img: null, rot: 0, fh: false, ratio: 'free', box: { x: 0.08, y: 0.08, w: 0.84, h: 0.84 } };
+function drawCropPrev() {
+  const im = Crop.img; if (!im) return;
+  const sw = im.naturalWidth || im.width, sh = im.naturalHeight || im.height;
+  const swap = Crop.rot === 90 || Crop.rot === 270;
+  const cv = document.createElement('canvas'); cv.width = swap ? sh : sw; cv.height = swap ? sw : sh;
+  const g = cv.getContext('2d'); g.translate(cv.width / 2, cv.height / 2); g.rotate(Crop.rot * Math.PI / 180);
+  if (Crop.fh) g.scale(-1, 1);
+  g.drawImage(im, -sw / 2, -sh / 2);
+  const p = $('#cropPreviewImg');
+  p.onload = () => {
+    const b = $('#cropBox');
+    b.style.left = (Crop.box.x * 100) + '%'; b.style.top = (Crop.box.y * 100) + '%';
+    b.style.width = (Crop.box.w * 100) + '%'; b.style.height = (Crop.box.h * 100) + '%';
+  };
+  p.src = cv.toDataURL('image/png');
+}
+async function openCropCell(idx) {
+  const fr = S.frames[idx]; if (!fr || !fr.id) return;
+  const blob = S.mem.get(fr.id); if (!blob) return;
+  Crop.type = 'cell'; Crop.fIdx = idx; Crop.img = await createImageBitmap(blob);
+  Crop.rot = 0; Crop.fh = false; Crop.box = { x: 0.08, y: 0.08, w: 0.84, h: 0.84 };
+  drawCropPrev(); $('#cropDlg').showModal();
+}
+async function openCropGfx(gid, decoIdx = null) {
+  const src = getGfxSrc(gid); if (!src) return;
+  const im = new Image(); im.src = src; await new Promise(r => { im.onload = r; });
+  Crop.type = 'gfx'; Crop.gid = gid; Crop.decoIdx = decoIdx; Crop.img = im;
+  Crop.rot = 0; Crop.fh = false; Crop.box = { x: 0.08, y: 0.08, w: 0.84, h: 0.84 };
+  drawCropPrev(); $('#cropDlg').showModal();
+}
+
+(function init() {
+  const sel = $('#sSize');
+  sel.innerHTML = GATE_PRESETS.map(p => '<option value="' + p[0] + '">' + p[1] + '</option>').join('') + '<option value="custom">Tùy chỉnh…</option>';
+  sel.onchange = () => { if (sel.value === 'custom') { $('#iW').focus(); return; } const [w, h] = sel.value.split(',').map(Number); setSize(w, h); };
+  const fromIn = () => setSize(Math.round(+$('#iW').value * 10), Math.round(+$('#iH').value * 10));
+  $('#iW').onchange = fromIn; $('#iH').onchange = fromIn; $('#bApplySize').onclick = fromIn;
+  $('#pName').oninput = e => { S.name = e.target.value; };
+  $('#bUndo').onclick = undo; $('#bRedo').onclick = redo;
+
+  $('#sw').innerHTML = SWATCH.map(c => '<i data-c="' + c + '" style="background:' + c + '"></i>').join('') + '<input type="color" id="cBg">';
+  $('#sw').onclick = e => { const i = e.target.closest('i'); if (i) { pushHistory(); S.bg = i.dataset.c; renderAll(); } };
+  $('#cBg').oninput = e => { S.bg = e.target.value; renderStage(); };
+
+  $('#mockupBar').onclick = e => {
+    const b = e.target.closest('[data-mk]'); if (!b) return;
+    S.mockup = b.dataset.mk;
+    $('#mockupBar').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    $('#mockupBadge').textContent = 'Xem thử: ' + b.textContent;
+    renderStage();
+  };
+
+  $('#rMargin').oninput = e => { S.margin = +e.target.value; renderStage(); renderProps(); };
+  $('#rGap').oninput = e => { S.gap = +e.target.value; renderStage(); renderProps(); };
+  $('#rBright').oninput = e => { S.tone.bright = +e.target.value; renderStage(); renderProps(); };
+  $('#rContrast').oninput = e => { S.tone.contrast = +e.target.value; renderStage(); renderProps(); };
+  $('#rWarm').oninput = e => { S.tone.warm = +e.target.value; renderStage(); renderProps(); };
+  $('#bResetTone').onclick = () => { S.tone = { bright: 100, contrast: 100, warm: 0 }; renderAll(); };
+
+  // Nạp ảnh cổng
+  $('#bAddPh').onclick = () => $('#fileIn').click();
+  $('#fileIn').onchange = async e => {
+    const files = [...e.target.files]; e.target.value = '';
+    for (const f of files) {
+      const bmp = await createImageBitmap(f), id = uid();
+      S.photos[id] = { id, name: f.name, w: bmp.width, h: bmp.height };
+      S.urls[id] = { t: URL.createObjectURL(f), p: URL.createObjectURL(f) };
+      S.mem.set(id, f); S.order.push(id);
+      if (bmp.close) bmp.close();
+    }
+    if (files.length && S.frames.length && !S.frames[0].id) placePhotoToGate(S.order[0]);
+    else renderAll();
+  };
+  $('#bClearPhotos').onclick = () => { S.order = []; S.photos = {}; renderTray(); };
+
+  // Nạp đồ họa PNG/JPG
+  $('#bAddGfx').onclick = () => $('#gfxIn').click();
+  $('#gfxIn').onchange = async e => {
+    for (const f of [...e.target.files]) {
+      const bmp = await createImageBitmap(f), id = 'ug_' + uid();
+      S.userGfx.unshift({ id, name: f.name, w: bmp.width, h: bmp.height });
+      S.gfxUrls[id] = URL.createObjectURL(f);
+      if (bmp.close) bmp.close();
+    }
+    e.target.value = ''; renderGfxLib();
+  };
+  $('#gfxPane').onclick = e => {
+    const cp = e.target.closest('[data-cropgfx]'); if (cp) { e.stopPropagation(); openCropGfx(cp.dataset.cropgfx); return; }
+    const dl = e.target.closest('[data-delgfx]'); if (dl) { e.stopPropagation(); S.userGfx = S.userGfx.filter(x => x.id !== dl.dataset.delgfx); renderGfxLib(); return; }
+    const card = e.target.closest('[data-gid]'); if (card) addGfxObj(card.dataset.gid);
+  };
+
+  // Tabs trái
+  document.querySelectorAll('#lib .tabs [data-t]').forEach(b => b.onclick = () => {
+    document.querySelectorAll('#lib .tabs [data-t]').forEach(x => x.classList.toggle('on', x === b));
+    $('#tplPane').hidden = b.dataset.t !== 'tpl';
+    $('#gfxPane').hidden = b.dataset.t !== 'gfx';
+    $('#stockPane').hidden = b.dataset.t !== 'stock';
+    $('#txtPane').hidden = b.dataset.t !== 'txt';
+  });
+  $('#txPrevBgBar').onclick = e => {
+    const b = e.target.closest('[data-pbg]'); if (!b) return;
+    $('#txPrevBgBar').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    $('#txLiveCanvas').className = 'tx-live-canvas bg-' + b.dataset.pbg;
+  };
+  $('#bApplyPreviewTxt').onclick = () => addTextObj(activePrevStock);
+  $('#bAddTxt').onclick = () => addTextObj();
+
+  // Tương tác trực tiếp trên Stage (kéo khung, kéo chữ, kéo PNG)
+  const pgEl = $('#page');
+  pgEl.addEventListener('pointerdown', e => {
+    const th = e.target.closest('[data-th]');
+    const dc = e.target.closest('.dc');
+    if (dc) {
+      e.preventDefault(); e.stopPropagation();
+      const idx = +dc.dataset.i; S.selDeco = idx; S.selFrame = null; renderProps();
+      pgEl.querySelectorAll('.dc').forEach(x => x.classList.toggle('on', +x.dataset.i === idx));
+      const d = S.deco[idx]; if (!d || d.lock) return;
+      const mode = th ? th.dataset.th : 'mv';
+      const W = Math.max(10, S.size.w - 2 * S.margin), H2 = Math.max(10, S.size.h - 2 * S.margin);
+      const st = { x: e.clientX, y: e.clientY, d: JSON.parse(JSON.stringify(d)) };
+      const r0 = pgEl.getBoundingClientRect();
+      const cx = r0.left + ((S.margin + (st.d.x + st.d.w / 2) * W) / S.size.w) * r0.width;
+      const cy = r0.top + ((S.margin + (st.d.y + st.d.h / 2) * H2) / S.size.h) * r0.height;
+      const a0 = Math.atan2(st.y - cy, st.x - cx);
+      const mv = ev => {
+        const dx = (ev.clientX - st.x) / S.sc / W, dy = (ev.clientY - st.y) / S.sc / H2;
+        if (mode === 'mv') { d.x = clamp(st.d.x + dx, -0.4, 1.3); d.y = clamp(st.d.y + dy, -0.4, 1.3); }
+        else if (mode === 'rot') { d.rot = Math.round(st.d.rot + (Math.atan2(ev.clientY - cy, ev.clientX - cx) - a0) * 180 / Math.PI); }
+        else {
+          const scF = clamp(Math.max((st.d.w + (mode.includes('e') ? dx : -dx)) / st.d.w, (st.d.h + (mode.includes('s') ? dy : -dy)) / st.d.h), 0.2, 4);
+          if (d.t === 'g') { d.w = st.d.w * scF; d.h = st.d.h * scF; }
+          else {
+            d.fs = clamp(+(st.d.fs * scF).toFixed(1), 4, 150);
+            if (Array.isArray(d.runs) && st.d.runs) d.runs.forEach((r, ri) => { r.fs = clamp(+(st.d.runs[ri].fs * scF).toFixed(1), 4, 150); });
+            fitTextBox(d);
+          }
+        }
+        renderStage(); renderProps();
+      };
+      const up = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); };
+      addEventListener('pointermove', mv); addEventListener('pointerup', up);
+      return;
+    }
+    const cell = e.target.closest('.cell');
+    if (cell) {
+      const idx = +cell.dataset.fi; S.selFrame = idx; S.selDeco = null; renderAll();
+      const fr = S.frames[idx]; if (!fr || !fr.id) return;
+      const st = { x: e.clientX, y: e.clientY, ox: fr.x, oy: fr.y };
+      const mv = ev => {
+        fr.x = clamp(st.ox - (ev.clientX - st.x) / 300, 0, 1);
+        fr.y = clamp(st.oy - (ev.clientY - st.y) / 300, 0, 1);
+        renderStage();
+      };
+      const up = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); };
+      addEventListener('pointermove', mv); addEventListener('pointerup', up);
+    } else if (S.selFrame !== null || S.selDeco !== null) {
+      S.selFrame = null; S.selDeco = null; renderAll();
+    }
+  });
+  pgEl.addEventListener('dblclick', e => {
+    const dc = e.target.closest('.dc.tx');
+    if (!dc) return;
+    const idx = +dc.dataset.i, d = S.deco[idx];
+    if (!d || d.lock) return;
+    const inner = dc.querySelector('.tx-in');
+    if (!inner) return;
+    dc.classList.add('ed');
+    inner.innerHTML = '';
+    inner.textContent = Array.isArray(d.runs) ? d.runs.map(r => r.s).join('\n') : (d.s || '');
+    inner.contentEditable = 'true';
+    inner.focus();
+    const done = () => {
+      inner.removeEventListener('blur', done);
+      inner.contentEditable = 'false';
+      dc.classList.remove('ed');
+      const nv = inner.innerText.replace(/\r/g, '');
+      pushHistory();
+      if (Array.isArray(d.runs)) {
+        const lns = nv.split('\n');
+        d.runs.forEach((r, ri) => { if (lns[ri] !== undefined) r.s = lns[ri]; });
+        d.s = d.runs.map(r => r.s).join('\n');
+      } else {
+        d.s = nv;
+      }
+      fitTextBox(d);
+      renderAll();
+    };
+    inner.addEventListener('blur', done);
+  });
+  pgEl.addEventListener('click', e => {
+    const b = e.target.closest('[data-act]');
+    if (b && S.selFrame !== null) {
+      const fr = S.frames[S.selFrame];
+      if (b.dataset.act === 'crop') openCropCell(S.selFrame);
+      else if (b.dataset.act === 'zi') { fr.z = Math.min(4, fr.z * 1.15); renderAll(); }
+      else if (b.dataset.act === 'zo') { fr.z = Math.max(1, fr.z / 1.15); renderAll(); }
+      else if (b.dataset.act === 'rs') { fr.z = 1; fr.x = 0.5; fr.y = 0.5; renderAll(); }
+    }
+    const gq = e.target.closest('[data-gqact]');
+    if (gq && S.selDeco !== null) {
+      const d = S.deco[S.selDeco];
+      if (gq.dataset.gqact === 'crop') openCropGfx(d.gid, S.selDeco);
+      else if (gq.dataset.gqact === 'flip') { d.fh = !d.fh; renderStage(); }
+    }
+    const qc = e.target.closest('[data-qc]');
+    if (qc && S.selDeco !== null) {
+      const d = S.deco[S.selDeco]; d.c = qc.dataset.qc;
+      if (Array.isArray(d.runs)) d.runs.forEach(r => r.c = qc.dataset.qc);
+      renderStage();
+    }
+  });
+  pgEl.addEventListener('dragover', e => e.preventDefault());
+  pgEl.addEventListener('drop', e => {
+    e.preventDefault();
+    const id = e.dataTransfer.getData('text/plain');
+    if (id && S.photos[id]) placePhotoToGate(id);
+  });
+
+  // Bảng thuộc tính chữ & PNG
+  $('#tFont').innerHTML = GATE_FONTS.map(f => '<option value="' + esc(f.f) + '">' + esc(f.n) + '</option>').join('');
+  $('#tSw').innerHTML = TXT_SWATCH.map(c => '<i data-c="' + c + '" style="background:' + c + '"></i>').join('');
+  $('#tSw').onclick = e => {
+    const i = e.target.closest('i'); if (!i || S.selDeco === null) return;
+    const d = S.deco[S.selDeco]; d.c = i.dataset.c;
+    if (Array.isArray(d.runs)) d.runs.forEach(r => r.c = i.dataset.c);
+    renderStage();
+  };
+  $('#tVal').oninput = e => {
+    if (S.selDeco === null) return;
+    const d = S.deco[S.selDeco];
+    if (Array.isArray(d.runs)) {
+      const lns = e.target.value.split('\n');
+      d.runs.forEach((r, i) => { if (lns[i] !== undefined) r.s = lns[i]; });
+      d.s = d.runs.map(r => r.s).join('\n');
+    } else d.s = e.target.value;
+    fitTextBox(d); renderStage();
+  };
+  $('#tFont').onchange = e => {
+    if (S.selDeco === null) return;
+    const d = S.deco[S.selDeco]; d.f = e.target.value;
+    if (Array.isArray(d.runs)) d.runs.forEach(r => r.f = e.target.value);
+    fitTextBox(d); renderStage();
+  };
+  $('#rTSize').oninput = e => {
+    if (S.selDeco === null) return;
+    const d = S.deco[S.selDeco], v = +e.target.value;
+    const ratio = v / Math.max(1, (Array.isArray(d.runs) ? d.runs[0].fs : d.fs) || 18);
+    d.fs = v;
+    if (Array.isArray(d.runs)) d.runs.forEach(r => r.fs = +(r.fs * ratio).toFixed(1));
+    fitTextBox(d); renderStage(); renderProps();
+  };
+  $('#bDelTxt').onclick = $('#bDelGfxObj').onclick = () => {
+    if (S.selDeco === null) return;
+    S.deco.splice(S.selDeco, 1); S.selDeco = null; renderAll();
+  };
+  $('#tbCropBtn').onclick = () => {
+    if (S.selFrame !== null) openCropCell(S.selFrame);
+    else if (S.selDeco !== null && S.deco[S.selDeco].t === 'g') openCropGfx(S.deco[S.selDeco].gid, S.selDeco);
+  };
+  $('#bCropGfxObj').onclick = () => { if (S.selDeco !== null) openCropGfx(S.deco[S.selDeco].gid, S.selDeco); };
+  $('#bCropCell').onclick = () => { if (S.selFrame !== null) openCropCell(S.selFrame); };
+  $('#tbCenterObj').onclick = $('#bGfxCenter').onclick = () => {
+    if (S.selDeco === null) return;
+    const d = S.deco[S.selDeco]; d.x = 0.5 - d.w / 2; d.y = 0.5 - d.h / 2; renderStage();
+  };
+  $('#bGfxFlipH').onclick = () => { if (S.selDeco !== null) { S.deco[S.selDeco].fh = !S.deco[S.selDeco].fh; renderStage(); } };
+  $('#rGSize').oninput = e => {
+    if (S.selDeco === null) return;
+    const d = S.deco[S.selDeco], nw = +e.target.value / 100, r = nw / Math.max(0.01, d.w);
+    d.w = nw; d.h *= r; renderStage(); renderProps();
+  };
+  $('#rGOp').oninput = e => { if (S.selDeco !== null) { S.deco[S.selDeco].op = +e.target.value / 100; renderStage(); renderProps(); } };
+  $('#rGRot').oninput = e => { if (S.selDeco !== null) { S.deco[S.selDeco].rot = +e.target.value; renderStage(); renderProps(); } };
+  $('#rZoom').oninput = e => { if (S.selFrame !== null) { S.frames[S.selFrame].z = +e.target.value / 100; renderStage(); renderProps(); } };
+  $('#bRs').onclick = () => { if (S.selFrame !== null) { Object.assign(S.frames[S.selFrame], { z: 1, x: 0.5, y: 0.5 }); renderAll(); } };
+  $('#tbResetAll').onclick = () => applyGateTemplate(GATE_TEMPLATES.find(x => x.id === S.tplId) || GATE_TEMPLATES[1], true);
+
+  // Cropper events
+  $('#cropBox').addEventListener('pointerdown', e => {
+    e.preventDefault();
+    const h = e.target.closest('[data-ch]'), mode = h ? h.dataset.ch : 'mv';
+    const rect = $('#cropStage').getBoundingClientRect();
+    const st = { x: e.clientX, y: e.clientY, b: Object.assign({}, Crop.box) };
+    const mv = ev => {
+      const dx = (ev.clientX - st.x) / rect.width, dy = (ev.clientY - st.y) / rect.height;
+      if (mode === 'mv') { Crop.box.x = clamp(st.b.x + dx, 0, 1 - st.b.w); Crop.box.y = clamp(st.b.y + dy, 0, 1 - st.b.h); }
+      else {
+        if (mode.includes('e')) Crop.box.w = clamp(st.b.w + dx, 0.08, 1 - st.b.x);
+        if (mode.includes('s')) Crop.box.h = clamp(st.b.h + dy, 0.08, 1 - st.b.y);
+      }
+      const b = $('#cropBox');
+      b.style.left = (Crop.box.x * 100) + '%'; b.style.top = (Crop.box.y * 100) + '%';
+      b.style.width = (Crop.box.w * 100) + '%'; b.style.height = (Crop.box.h * 100) + '%';
+    };
+    const up = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); };
+    addEventListener('pointermove', mv); addEventListener('pointerup', up);
+  });
+  $('#bCropRotL').onclick = () => { Crop.rot = (Crop.rot + 90) % 360; drawCropPrev(); };
+  $('#bCropFlipH').onclick = () => { Crop.fh = !Crop.fh; drawCropPrev(); };
+  $('#cropCancel').onclick = () => $('#cropDlg').close();
+  $('#cropApply').onclick = async () => {
+    const im = Crop.img; if (!im) return;
+    const sw = im.naturalWidth || im.width, sh = im.naturalHeight || im.height;
+    const swap = Crop.rot === 90 || Crop.rot === 270;
+    const full = document.createElement('canvas'); full.width = swap ? sh : sw; full.height = swap ? sw : sh;
+    const fg = full.getContext('2d'); fg.translate(full.width / 2, full.height / 2); fg.rotate(Crop.rot * Math.PI / 180);
+    if (Crop.fh) fg.scale(-1, 1); fg.drawImage(im, -sw / 2, -sh / 2);
+    const b = Crop.box, cw = Math.max(16, Math.round(b.w * full.width)), ch = Math.max(16, Math.round(b.h * full.height));
+    const out = document.createElement('canvas'); out.width = cw; out.height = ch;
+    out.getContext('2d').drawImage(full, Math.round(b.x * full.width), Math.round(b.y * full.height), cw, ch, 0, 0, cw, ch);
+    if (Crop.type === 'gfx') {
+      const blob = await new Promise(r => out.toBlob(r, 'image/png'));
+      const gid = 'ug_' + uid();
+      S.userGfx.unshift({ id: gid, name: 'Thiet_ke_crop.png', w: cw, h: ch });
+      S.gfxUrls[gid] = URL.createObjectURL(blob);
+      renderGfxLib();
+      if (Crop.decoIdx !== null && S.deco[Crop.decoIdx]) {
+        const d = S.deco[Crop.decoIdx]; d.gid = gid; d.h = d.w * (ch / cw);
+      } else addGfxObj(gid);
+    } else {
+      const fr = S.frames[Crop.fIdx], blob = await new Promise(r => out.toBlob(r, 'image/jpeg', 0.95));
+      S.photos[fr.id].w = cw; S.photos[fr.id].h = ch;
+      S.urls[fr.id] = { t: URL.createObjectURL(blob), p: URL.createObjectURL(blob) };
+      S.mem.set(fr.id, blob); fr.z = 1; fr.x = 0.5; fr.y = 0.5;
+    }
+    $('#cropDlg').close(); renderAll();
+    toast('Đã cắt (Crop) hình thành công.');
+  };
+
+  // Export Ảnh Cổng
+  $('#bExport').onclick = () => {
+    const dpi = +$('#exDpi').value;
+    $('#exInfo').textContent = 'Kích thước xuất in: ' + Math.round(S.size.w / 25.4 * dpi) + ' × ' + Math.round(S.size.h / 25.4 * dpi) + ' px (' + dpi + ' DPI)';
+    $('#dlg').showModal();
+  };
+  $('#exClose').onclick = () => $('#dlg').close();
+  $('#exGo').onclick = async () => {
+    const dpi = +$('#exDpi').value, ppm = dpi / 25.4;
+    const W = Math.round(S.size.w * ppm), H2 = Math.round(S.size.h * ppm);
+    const cv = document.createElement('canvas'); cv.width = W; cv.height = H2;
+    const g = cv.getContext('2d'); g.fillStyle = S.bg; g.fillRect(0, 0, W, H2);
+    const m = S.margin, fwW = S.size.w - 2 * m, fwH = S.size.h - 2 * m;
+    g.filter = `brightness(${S.tone.bright}%) contrast(${S.tone.contrast}%) sepia(${Math.max(0, S.tone.warm)}%)`;
+    for (const fr of S.frames) {
+      if (!fr.id || !S.photos[fr.id]) continue;
+      const bmp = await createImageBitmap(S.mem.get(fr.id));
+      const x = (m + fr.fx * fwW) * ppm, y = (m + fr.fy * fwH) * ppm, w = fr.fw * fwW * ppm, h = fr.fh * fwH * ppm;
+      const b = imgBox(w, h, bmp.width / bmp.height, fr.z || 1, fr.x ?? 0.5, fr.y ?? 0.5);
+      g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip();
+      g.drawImage(bmp, x + b.l * w, y + b.t * h, b.w * w, b.h * h); g.restore();
+    }
+    g.filter = 'none';
+    for (const d of S.deco) {
+      if (!d || d.hid) continue;
+      const x = (m + d.x * fwW) * ppm, y = (m + d.y * fwH) * ppm, w = d.w * fwW * ppm, h = d.h * fwH * ppm;
+      g.save(); g.globalAlpha = d.op ?? 1;
+      if (d.t === 'g') {
+        const im = new Image(); im.src = getGfxSrc(d.gid); await new Promise(r => { im.onload = r; });
+        g.translate(x + w / 2, y + h / 2); if (d.rot) g.rotate(d.rot * Math.PI / 180); if (d.fh) g.scale(-1, 1);
+        g.drawImage(im, -w / 2, -h / 2, w, h);
+      } else if (d.t === 't') {
+        if (d.rot) { g.translate(x + w / 2, y + h / 2); g.rotate(d.rot * Math.PI / 180); g.translate(-x - w / 2, -y - h / 2); }
+        g.textAlign = 'center'; g.textBaseline = 'middle';
+        if (Array.isArray(d.runs)) {
+          let cy = y + h * 0.25;
+          d.runs.forEach(r => {
+            g.fillStyle = r.c || '#1a1a1a'; g.font = (r.b ? '700 ' : '400 ') + (r.fs * ppm) + 'px ' + (r.f || DF);
+            g.fillText(r.up ? r.s.toUpperCase() : r.s, x + w / 2, cy); cy += r.fs * 1.35 * ppm;
+          });
+        } else {
+          g.fillStyle = d.c || '#1a1a1a'; g.font = (d.fs * ppm) + 'px ' + (d.f || DF);
+          g.fillText(d.s, x + w / 2, y + h / 2);
+        }
+      }
+      g.restore();
+    }
+    const fmt = $('#exFmt').value;
+    const blob = await new Promise(r => cv.toBlob(r, fmt === 'png' ? 'image/png' : 'image/jpeg', +$('#exQ').value / 100));
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = (S.name || 'Anh_Cong_Cuoi') + '.' + (fmt === 'png' ? 'png' : 'jpg');
+    a.click(); $('#dlg').close(); toast('Đã xuất file in Ảnh Cổng Cưới!');
+  };
+
+  renderGfxLib();
+  renderStockTexts();
+  renderLiveStockPreview(GATE_STOCK_TEXTS[0]);
+  applyGateTemplate(GATE_TEMPLATES[1], false);
+  syncHeader();
+  new ResizeObserver(() => renderStage()).observe($('#stage'));
+})();
+</script>
+</body>
+</html>
