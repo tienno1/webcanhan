@@ -198,6 +198,67 @@ header{
 .gfx-card:hover .gfx-del{opacity:1}
 .gfx-card .gfx-del:hover{background:var(--danger)}
 
+
+/* ---------- Thiết kế Bìa Album tích hợp (Bìa Sau Trái + Gáy + Bìa Trước Phải) ---------- */
+#lib .tabs{grid-template-columns:repeat(6,1fr)}
+#lib .tabs button{padding:10px 1px;font-size:10px;letter-spacing:-0.1px}
+#lib .tabs button[data-t="cover"]{color:#6ee7b7}
+#lib .tabs button[data-t="cover"].on{color:#fff;border-bottom-color:#10b981;background:linear-gradient(180deg,rgba(16,185,129,.14),transparent)}
+
+.cover-hero{
+  background:linear-gradient(135deg,rgba(16,185,129,.16),rgba(99,102,241,.08));
+  border:1px solid rgba(16,185,129,.42);border-radius:9px;padding:9px 10px;margin-bottom:9px;
+}
+.cover-hero p{margin:0 0 7px;font-size:11px;color:#d1fae5;line-height:1.42}
+.cover-quick-btns{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.cover-tpl-grid{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.ctpl-card{
+  position:relative;background:var(--panel2);border:1px solid var(--line);border-radius:9px;
+  padding:8px 8px 28px;cursor:pointer;display:flex;flex-direction:column;align-items:center;
+  transition:border-color .15s,background .15s,transform .12s;user-select:none;
+}
+.ctpl-card:hover{border-color:#10b981;background:#252a30}
+.ctpl-card.on{border-color:#10b981;box-shadow:0 0 0 1.5px #10b981;background:#1f2d2a}
+.ctpl-card .mini{pointer-events:none}
+.ctpl-meta{
+  position:absolute;left:9px;right:9px;bottom:6px;display:flex;align-items:center;justify-content:space-between;gap:6px;
+  font-size:10.5px;color:var(--muted);pointer-events:none;
+}
+.ctpl-meta b{color:var(--text);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ctpl-meta span{background:#10b98124;border:1px solid #10b98155;color:#6ee7b7;padding:1px 6px;border-radius:8px;font-size:9.5px;flex:none}
+
+/* Lớp hiệu ứng chất liệu bề mặt bìa & đường chỉ dẫn Bìa Sau / Gáy / Bìa Trước */
+.cover-finish{position:absolute;inset:0;pointer-events:none;z-index:10;transition:all .2s;display:none}
+.page.is-cover .cover-finish{display:block}
+.cover-finish.fin-mica{background:linear-gradient(125deg,rgba(255,255,255,.15) 0%,rgba(255,255,255,.02) 38%,transparent 55%,rgba(255,255,255,.07) 100%)}
+.cover-finish.fin-linen{
+  background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0px,rgba(255,255,255,.04) 1px,transparent 1px,transparent 3px),
+                   repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0px,rgba(0,0,0,.05) 1px,transparent 1px,transparent 3px);
+}
+.cover-finish.fin-leather{background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.08),rgba(0,0,0,.18))}
+
+.cover-guides{position:absolute;inset:0;pointer-events:none;z-index:11;display:none}
+.page.is-cover .cover-guides{display:block}
+.page.is-cover .cover-guides.hid{display:none!important}
+.cg-bleed{position:absolute;border:1px dashed rgba(244,63,94,.75)}
+.cg-bleed::before{content:attr(data-lbl);position:absolute;top:2px;left:5px;font:600 9.5px Inter,sans-serif;color:#fda4af;background:rgba(15,15,20,.82);padding:1px 6px;border-radius:3px}
+.cg-spine{position:absolute;top:0;bottom:0;border-left:1.5px dashed #10b981;border-right:1.5px dashed #10b981;background:rgba(16,185,129,.09)}
+.cg-spine::before{content:attr(data-lbl);position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-90deg);font:700 9.5px Inter,sans-serif;letter-spacing:1.4px;color:#34d399;white-space:nowrap}
+.cg-lbl{position:absolute;bottom:6px;font:600 10px Inter,sans-serif;letter-spacing:.7px;color:#ecfdf5;background:rgba(15,23,20,.84);border:1px solid rgba(16,185,129,.45);padding:2px 8px;border-radius:4px;text-transform:uppercase}
+
+.fin-pills{display:grid;grid-template-columns:repeat(2,1fr);gap:5px;margin-bottom:8px}
+.fin-pills button{border:1px solid var(--line);background:var(--panel2);color:var(--muted);border-radius:6px;padding:5px 6px;font-size:11px}
+.fin-pills button.on{background:#10b981;border-color:#10b981;color:#062319;font-weight:700}
+
+.pg.is-cover .lb{background:#065f46;color:#ecfdf5;font-weight:600}
+.pg.is-cover.on .lb{background:#10b981;color:#042f2e;font-weight:700}
+
+.dc.tx.tx-multi .tx-run{position:relative}
+.dc.tx.tx-multi .tx-run.has-slash::after{
+  content:"";position:absolute;left:50%;top:10%;width:calc(var(--mm)*24);height:calc(var(--mm)*0.45);
+  background:currentColor;transform:translate(-50%,-50%) rotate(-36deg);pointer-events:none;opacity:.92;
+}
+
 /* ---------- Thanh công cụ trang ---------- */
 #tb{grid-area:tb;display:flex;align-items:center;gap:5px;padding:0 12px;background:var(--bg);border-bottom:1px solid var(--line);min-width:0;overflow-x:auto}
 .seg{display:flex;gap:2px;background:var(--panel2);border-radius:7px;padding:2px;border:1px solid var(--line)}
@@ -506,8 +567,8 @@ dialog .act{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
   <header>
     <div class="logo">Album Studio</div>
     <nav class="suite-nav" aria-label="Chuyển đổi công cụ">
-      <a class="nav-btn on" href="Album Studio.html" title="Trang Dàn Album Cưới">📖 Dàn Album</a>
-      <a class="nav-btn" href="Thiet_Ke_Bia_Album.html" title="Chuyển sang Thiết kế Bìa Album">📕 Bìa Album</a>
+      <button type="button" class="nav-btn" id="navCoverBtn" title="Chuyển sang Thiết kế Trang Bìa Album (Trang cuối cùng của Album)">📕 Trang Bìa</button>
+      <button type="button" class="nav-btn on" id="navInnerBtn" title="Chuyển sang Dàn Trang Ruột Album">📖 Dàn Album</button>
       <a class="nav-btn" href="Thiet_Ke_Anh_Cong.html" title="Chuyển sang Thiết kế Ảnh Cổng">🖼 Ảnh Cổng</a>
     </nav>
     <button class="btn sm" id="bProjMgr" title="Tạo dự án album mới hoặc chuyển dự án riêng biệt">🗂 Dự án <span class="pc-badge" id="projCntBadge">1</span></button>
@@ -529,11 +590,35 @@ dialog .act{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
 
   <aside id="lib">
     <div class="tabs">
+      <button data-t="cover" title="Kho Mẫu Bìa Album chuyên biệt (Bìa Sau Trái + Gáy + Bìa Trước Phải)">Mẫu Bìa</button>
       <button class="on" data-t="alb">Smart Album</button>
       <button data-t="tplpage">Layout Mẫu</button>
       <button data-t="gfx">Đồ họa</button>
       <button data-t="txt">Chữ (T)</button>
       <button data-t="stock">Stock chữ</button>
+    </div>
+
+    <!-- 0. KHO MẪU BÌA ALBUM CHUYÊN BIỆT (BÌA SAU TRÁI + GÁY + BÌA TRƯỚC PHẢI) -->
+    <div class="pane" id="coverPane" hidden>
+      <div class="cover-hero">
+        <p><b>Trang Bìa luôn nằm ở cuối cùng của Album.</b> Nửa trái là <b>Bìa Sau</b> (để trống sẵn để bạn kéo ảnh từ ngoài hoặc từ khay thả vào), giữa là <b>Gáy</b>, nửa phải là <b>Bìa Trước</b>.</p>
+        <div class="cover-quick-btns">
+          <button type="button" class="btn sm primary" id="bAddBackFrame" title="Tạo khung ảnh ở Bìa Sau (bên trái) để chèn hình">＋ Khung Bìa Sau (Trái)</button>
+          <button type="button" class="btn sm" id="bAddFrontFrame" title="Thêm hoặc chọn khung ảnh ở Bìa Trước (bên phải)">＋ Khung Bìa Trước</button>
+          <button type="button" class="btn sm" id="bAddSpineTxtCov" style="grid-column:1/-1" title="Tạo nhanh chữ dọc đặt đúng tâm Gáy Album">↕ Tạo chữ dọc Gáy Album</button>
+        </div>
+      </div>
+      <div class="alb-cat-bar" id="coverFilterBar">
+        <button type="button" class="on" data-cf="all">Tất cả mẫu bìa</button>
+        <button type="button" data-cf="dual">2 Mặt (Sau + Trước)</button>
+        <button type="button" data-cf="window">Mica &amp; Khung nổi</button>
+        <button type="button" data-cf="minimal">Tràn viền / Minimal</button>
+      </div>
+      <h4><span>Mẫu Bố Cục Bìa Album</span><span id="coverTplCnt">10 mẫu</span></h4>
+      <div class="cover-tpl-grid" id="coverTplGrid"></div>
+
+      <h4 style="margin-top:14px"><span>Tiêu đề Bìa &amp; Tem Đóng Sách</span></h4>
+      <div class="tx-presets" id="coverStockList"></div>
     </div>
 
     <!-- 1. THƯ VIỆN SMART ALBUMS (1 → 5 ẢNH) -->
@@ -657,6 +742,13 @@ dialog .act{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
 
   <main id="stage">
     <div class="page" id="page">
+      <div class="cover-finish fin-mica" id="coverFinish"></div>
+      <div class="cover-guides" id="coverGuides">
+        <div class="cg-bleed" id="cgBleed" data-lbl="Mép gấp bọc bìa (Bleed)"></div>
+        <div class="cg-spine" id="cgSpine" data-lbl="GÁY"></div>
+        <div class="cg-lbl" id="lblBack">◀ Bìa Sau (Trái)</div>
+        <div class="cg-lbl" id="lblFront">Bìa Trước (Phải) ▶</div>
+      </div>
       <div class="gutter" id="gutter"></div>
       <div class="hint"><div><b>Trang trống</b>Kéo ảnh từ khay bên dưới thả vào đây,<br>hoặc chọn mẫu bố cục bên cột <b>Smart Album</b>.<br>Dùng thẻ <b>Đồ họa / PNG</b> hoặc <b>Text có sẵn</b> bên trái để trang trí tự do.<br><small>Mẹo: Dùng <b>Ctrl + Cuộn chuột</b> để phóng to/thu nhỏ · <b>Phím mũi tên</b> để nhích từng chút.</small></div></div>
     </div>
@@ -695,6 +787,25 @@ dialog .act{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
       </div>
       <label class="chk" id="centerRow"><input type="checkbox" id="cCenter"> Tách 2 trang theo đường gáy</label>
       <label class="chk" style="margin-top:6px"><input type="checkbox" id="cConceptSplit" checked> Tách trang theo Concept màu</label>
+    </section>
+
+    <section id="coverPropSec" hidden>
+      <h4><span>Thông số Kỹ thuật Bìa Album</span></h4>
+      <div class="rg"><span>Độ dày gáy</span><input type="range" id="rCovSpine" min="8" max="45" step="1"><span id="vCovSpine">18 mm</span></div>
+      <div class="rg"><span>Mép gấp bìa</span><input type="range" id="rCovBleed" min="0" max="25" step="1"><span id="vCovBleed">15 mm</span></div>
+      <div class="mut" style="font-size:11px;margin:4px 0 6px">Xem thử chất liệu bề mặt bìa</div>
+      <div class="fin-pills" id="covFinBar">
+        <button type="button" class="on" data-fin="fin-mica">Bìa Mica Bóng</button>
+        <button type="button" class="fb-btn" data-fin="fin-linen">Vải Linen / Bố</button>
+        <button type="button" data-fin="fin-leather">Bìa Da Cao Cấp</button>
+        <button type="button" data-fin="none">Phẳng tiêu chuẩn</button>
+      </div>
+      <div class="btns g3" id="covCenterBar" title="Căn giữa đối tượng chữ / PNG đang chọn vào đúng vùng Bìa">
+        <button type="button" class="btn sm" id="bCovCenterBack" title="Căn giữa đối tượng vào tâm Bìa Sau (bên trái)">⌖ Tâm Sau</button>
+        <button type="button" class="btn sm" id="bCovCenterSpine" title="Xoay dọc & đặt vào tâm Gáy Album">↕ Tâm Gáy</button>
+        <button type="button" class="btn sm" id="bCovCenterFront" title="Căn giữa đối tượng vào tâm Bìa Trước (bên phải)">⌖ Tâm Trước</button>
+      </div>
+      <label class="chk"><input type="checkbox" id="cCovGuides" checked> Hiện đường Bìa Sau / Gáy / Mép gấp</label>
     </section>
 
     <section>
@@ -1219,7 +1330,11 @@ const PILL_BADGE_WHITE_SVG = svgToDataUrl('<svg xmlns="http://www.w3.org/2000/sv
 const PILL_BADGE_DARK_SVG = svgToDataUrl('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 44" preserveAspectRatio="none"><rect x="2" y="2" width="236" height="40" rx="20" ry="20" fill="none" stroke="#52525b" stroke-width="1.6"/></svg>');
 const MENU_BARS_SVG = svgToDataUrl('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 44"><line x1="4" y1="6" x2="56" y2="6" stroke="#52525b" stroke-width="2"/><line x1="4" y1="14" x2="56" y2="14" stroke="#52525b" stroke-width="2"/><line x1="4" y1="22" x2="56" y2="22" stroke="#52525b" stroke-width="2"/><line x1="4" y1="30" x2="56" y2="30" stroke="#52525b" stroke-width="2"/><line x1="4" y1="38" x2="56" y2="38" stroke="#52525b" stroke-width="2"/></svg>');
 const BOTANICAL_SPRIG_SVG = svgToDataUrl('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 70"><path d="M22 46 Q110 24 198 34" fill="none" stroke="#7c786e" stroke-width="1.6" stroke-linecap="round"/><path d="M52 39 C44 26,56 16,68 24 C64 33,57 37,52 39 Z" fill="none" stroke="#7c786e" stroke-width="1.4"/><path d="M88 33 C82 19,96 11,106 20 C101 29,94 32,88 33 Z" fill="none" stroke="#7c786e" stroke-width="1.4"/><path d="M126 30 C122 16,136 10,145 20 C139 28,132 30,126 30 Z" fill="none" stroke="#7c786e" stroke-width="1.4"/><path d="M162 31 C160 18,173 14,180 23 C173 30,167 31,162 31 Z" fill="none" stroke="#7c786e" stroke-width="1.4"/><path d="M68 37 C66 51,80 57,88 47 C81 40,74 38,68 37 Z" fill="none" stroke="#7c786e" stroke-width="1.4"/><path d="M108 32 C108 46,122 51,129 41 C121 34,114 32,108 32 Z" fill="none" stroke="#7c786e" stroke-width="1.4"/><path d="M146 31 C148 45,161 48,167 38 C159 32,152 31,146 31 Z" fill="none" stroke="#7c786e" stroke-width="1.4"/></svg>');
-const CORAL_SWOOSH_SVG = svgToDataUrl('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 220"><path d="M24 148 C10 105,64 52,146 38 C210 28,242 62,216 98 C192 132,118 158,64 156 C38 155,28 152,24 148 Z M340 128 C374 96,422 44,442 22 C452 10,440 4,424 22 C398 52,374 104,386 124 C396 140,434 114,476 62 C494 40,484 32,468 52 C446 80,432 118,448 130 C464 142,504 116,542 84" fill="none" stroke="#e4936b" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+const CORAL_SWOOSH_SVG = svgToDataUrl('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 220"><path d="M26 154 C6 112,62 50,152 36 C214 26,244 62,216 98 C190 132,112 162,56 158 C34 156,28 154,26 154 Z M348 130 C382 96,424 42,442 20 C452 8,438 4,422 24 C396 56,374 106,388 126 C400 142,438 112,478 58 C496 34,484 28,468 48 C446 76,432 118,450 130 C468 142,506 114,544 82" fill="none" stroke="#e4936b" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+const FLOURISH_E_DARK_SVG = svgToDataUrl('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 180"><path d="M174 36 C164 12,114 8,74 30 C42 48,34 80,66 88 C92 94,122 86,136 78 M86 88 C46 98,32 134,64 156 C96 178,158 164,186 126 M26 138 C54 134,82 124,104 112" fill="none" stroke="#1f1f23" stroke-width="2.1" stroke-linecap="round"/></svg>');
+const SAND_PANEL_SVG = svgToDataUrl('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 420" preserveAspectRatio="none"><rect x="0" y="0" width="300" height="420" fill="#eee9df"/></svg>');
+const HAIRLINE_V_DARK_SVG = svgToDataUrl('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 600" preserveAspectRatio="none"><line x1="6" y1="0" x2="6" y2="600" stroke="#27272a" stroke-width="1.8"/></svg>');
+const GOLD_SPINE_BAR_SVG = svgToDataUrl('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 600" preserveAspectRatio="none"><rect x="0" y="0" width="12" height="600" fill="#a47744"/></svg>');
 const SAFETY_PIN_SVG = svgToDataUrl('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 190"><defs><linearGradient id="spg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f4f4f6"/><stop offset="45%" stop-color="#9ca3af"/><stop offset="75%" stop-color="#e5e7eb"/><stop offset="100%" stop-color="#6b7280"/></linearGradient></defs><g transform="rotate(-14 45 95)"><path d="M36 28 L52 146 C54 162,34 168,30 152 L18 42 C16 24,38 18,42 36" fill="none" stroke="url(#spg)" stroke-width="4.5" stroke-linecap="round"/><circle cx="41" cy="154" r="7" fill="none" stroke="url(#spg)" stroke-width="4"/><rect x="24" y="16" width="22" height="28" rx="10" fill="url(#spg)" stroke="#6b7280" stroke-width="1.2"/></g></svg>');
 const POSTCARD_SHEET_SVG = svgToDataUrl('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280" preserveAspectRatio="none"><defs><filter id="pcs" x="-10%" y="-10%" width="125%" height="125%"><feDropShadow dx="2" dy="6" stdDeviation="6" flood-color="#000000" flood-opacity="0.14"/></filter></defs><rect x="12" y="10" width="376" height="256" fill="#f7f5f0" stroke="#e5e2dc" stroke-width="1" filter="url(#pcs)"/></svg>');
 const CORNER_TICKS_SVG = svgToDataUrl('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" preserveAspectRatio="none"><path d="M4 34 V4 H34 M286 4 H316 V34 M316 186 V216 H286 M34 216 H4 V186" fill="none" stroke="#8a867e" stroke-width="1.4"/></svg>');
@@ -1228,13 +1343,18 @@ const SCALLOP_CREST_SVG = svgToDataUrl('<svg xmlns="http://www.w3.org/2000/svg" 
 const FLOURISH_D_WHITE_SVG = svgToDataUrl('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 210"><path d="M138 34 C118 82,94 136,74 176 M44 64 C66 24,146 16,188 46 C224 72,216 132,166 162 C118 190,46 184,26 150 C12 126,34 94,76 92 C112 90,148 112,172 132 M138 34 C162 20,196 22,208 42 C218 58,200 78,176 74" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/></svg>');
 const FLOURISH_D_DARK_SVG = svgToDataUrl('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 210"><path d="M138 34 C118 82,94 136,74 176 M44 64 C66 24,146 16,188 46 C224 72,216 132,166 162 C118 190,46 184,26 150 C12 126,34 94,76 92 C112 90,148 112,172 132 M138 34 C162 20,196 22,208 42 C218 58,200 78,176 74" fill="none" stroke="#27272a" stroke-width="2.4" stroke-linecap="round"/></svg>');
 const FLOURISH_I_DARK_SVG = svgToDataUrl('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 150"><path d="M126 18 C104 54,84 92,68 124 M42 42 C66 16,126 14,154 34 C172 48,162 72,134 72 M24 96 C16 118,44 138,84 128 C114 120,138 98,154 84" fill="none" stroke="#1f1f23" stroke-width="2.2" stroke-linecap="round"/></svg>');
-const LAMOUR_VERTICAL_SVG = svgToDataUrl('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 920"><g transform="translate(130,460) rotate(-90)"><text x="0" y="34" text-anchor="middle" font-family="Georgia,\'Times New Roman\',serif" font-size="146" font-weight="400" letter-spacing="10" fill="#18181b">L’AMOUR</text></g><g transform="translate(134,376) rotate(-90)"><text x="0" y="10" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="38" fill="#27272a">The</text></g></svg>');
+const LAMOUR_VERTICAL_SVG = svgToDataUrl('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 920"><g transform="translate(130,460) rotate(-90)"><text x="0" y="34" text-anchor="middle" font-family="Georgia,\'Times New Roman\',serif" font-size="146" font-weight="400" letter-spacing="10" fill="#18181b">L’AMOUR</text></g><g transform="translate(116,370) rotate(-90)"><text x="0" y="10" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="36" fill="#27272a">The</text></g></svg>');
 const BRUSH_BEIGE_SVG = svgToDataUrl('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220"><path d="M45 145 Q130 65 315 28 Q295 72 335 88 Q185 135 55 185 Q65 162 45 145 Z" fill="#e6cfc0" opacity="0.78"/><path d="M25 170 Q150 95 325 75 Q310 112 340 126 Q190 165 35 202 Z" fill="#dfc3b0" opacity="0.62"/></svg>');
 const BRUSH_CREAM_SVG = svgToDataUrl('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200"><path d="M35 125 Q165 55 375 24 Q358 66 392 84 Q215 128 45 162 Z" fill="#f2e4d5" opacity="0.92"/><path d="M20 148 Q185 95 395 88 Q380 124 405 138 Q210 162 28 182 Z" fill="#ebd9c6" opacity="0.76"/></svg>');
 const BRUSH_GREY_SVG = svgToDataUrl('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 130"><path d="M18 34 Q180 20 502 32 Q488 64 510 88 Q260 104 14 86 Q28 60 18 34 Z" fill="#ececee" opacity="0.95"/></svg>');
 const LITTLE_HOME_FRAME_SVG = svgToDataUrl('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 170"><rect x="86" y="4" width="168" height="23" fill="none" stroke="#d8c7b6" stroke-width="1.3"/><line x1="132" y1="88" x2="208" y2="112" stroke="#c7b099" stroke-width="1.4"/></svg>');
 
+const CALLA_EMBLEM_SVG = svgToDataUrl('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220"><defs><linearGradient id="cg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#dfC278"/><stop offset="50%" stop-color="#b69648"/><stop offset="100%" stop-color="#9c7c34"/></linearGradient><linearGradient id="cg2" x1="1" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e8cf8b"/><stop offset="100%" stop-color="#b59446"/></linearGradient></defs><path d="M98 18 C92 42,96 66,118 86 C144 109,158 134,142 168 C131 190,104 202,78 196 C112 206,154 188,166 150 C178 112,154 78,122 52 C106 39,100 28,98 18 Z" fill="url(#cg1)"/><path d="M98 18 C136 22,166 52,168 92 C169 112,162 128,154 138 C166 118,170 90,158 64 C146 38,122 24,98 18 Z" fill="url(#cg2)"/><path d="M94 52 C60 66,42 104,50 142 C58 180,94 204,132 196 C100 198,70 176,63 142 C56 108,70 72,94 52 Z" fill="url(#cg1)"/><path d="M126 196 C144 188,158 174,166 158 C154 176,138 188,120 194 Z" fill="url(#cg2)"/></svg>');
+const GOLD_HAIRLINE_H_SVG = svgToDataUrl('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 12" preserveAspectRatio="none"><line x1="0" y1="6" x2="600" y2="6" stroke="#d4bc7c" stroke-width="1.6"/></svg>');
+
 const BUILTIN_GFX = [
+  { id: 'gfx_calla_emblem', name: 'Logo Biểu tượng Calla Gold', w: 220, h: 220, lightBg: true, url: CALLA_EMBLEM_SVG },
+  { id: 'gfx_gold_hairline_h', name: 'Đường kẻ ngang Gold mảnh', w: 600, h: 12, lightBg: true, url: GOLD_HAIRLINE_H_SVG },
   { id: 'gfx_botanical_sprig', name: 'Cành lá trang trí mảnh', w: 220, h: 70, url: BOTANICAL_SPRIG_SVG },
   { id: 'gfx_coral_swoosh', name: 'Nét cọ thư pháp Cam đào', w: 560, h: 220, url: CORAL_SWOOSH_SVG },
   { id: 'gfx_safety_pin', name: 'Ghim băng bạc trang trí', w: 90, h: 190, url: SAFETY_PIN_SVG },
@@ -1249,8 +1369,12 @@ const BUILTIN_GFX = [
   { id: 'gfx_flourish_d_white', name: 'Chữ D thư pháp uốn lượn (Trắng)', w: 240, h: 210, url: FLOURISH_D_WHITE_SVG },
   { id: 'gfx_flourish_d_dark', name: 'Chữ D thư pháp uốn lượn (Đen)', w: 240, h: 210, lightBg: true, url: FLOURISH_D_DARK_SVG },
   { id: 'gfx_flourish_i_dark', name: 'Chữ I thư pháp uốn lượn', w: 180, h: 150, lightBg: true, url: FLOURISH_I_DARK_SVG },
+  { id: 'gfx_flourish_e_dark', name: 'Chữ E thư pháp uốn lượn', w: 220, h: 180, lightBg: true, url: FLOURISH_E_DARK_SVG },
+  { id: 'gfx_sand_panel', name: 'Nền giấy Sand Beige Editorial', w: 300, h: 420, url: SAND_PANEL_SVG },
   { id: 'gfx_hairline_h', name: 'Đường kẻ ngang mảnh Editorial', w: 600, h: 12, url: HAIRLINE_H_SVG },
   { id: 'gfx_hairline_v', name: 'Đường kẻ dọc mảnh Editorial', w: 12, h: 600, url: HAIRLINE_V_SVG },
+  { id: 'gfx_hairline_v_dark', name: 'Đường kẻ dọc mảnh tối', w: 12, h: 600, lightBg: true, url: HAIRLINE_V_DARK_SVG },
+  { id: 'gfx_gold_spine_bar', name: 'Đường viền dọc Gold', w: 12, h: 600, url: GOLD_SPINE_BAR_SVG },
   { id: 'gfx_brush_beige', name: 'Vệt cọ màu Be (Be My Light)', w: 360, h: 220, url: BRUSH_BEIGE_SVG },
   { id: 'gfx_brush_cream', name: 'Vệt cọ Kem nhạt (Favorite)', w: 420, h: 200, url: BRUSH_CREAM_SVG },
   { id: 'gfx_brush_grey', name: 'Vệt cọ Xám khói (Always You)', w: 520, h: 130, url: BRUSH_GREY_SVG },
@@ -1347,6 +1471,92 @@ const TX_STOCK_MAIN = [
       { s: 'Welcome', f: '"Alex Brush", cursive', fw: 400, fs: 16.5, ls: 0.2, lh: 1.0, c: '#57534e' },
       { s: 'TO THE', f: '"Montserrat", sans-serif', fw: 500, fs: 4.5, ls: 2.0, lh: 1.1, c: '#78716c', up: true },
       { s: 'Wedding', f: '"Alex Brush", cursive', fw: 400, fs: 16.5, ls: 0.2, lh: 1.0, c: '#57534e' }
+    ]
+  },
+  {
+    group: 'script', paper: 'light', cat: 'Script · Poster (Mẫu 15)', lb: 'YOU & ME · Always',
+    s: 'YOU\n&\nME\nAlways', a: 'left', runGap: 0.2,
+    runs: [
+      { s: 'YOU', f: '"Italiana", serif', fw: 400, fs: 15, ls: 0.6, lh: 1.0, c: '#18181b', up: true },
+      { s: '&', f: '"Italiana", serif', fw: 400, fs: 14, ls: 0.4, lh: 1.0, c: '#18181b' },
+      { s: 'ME   Always', f: '"Italiana", serif', fw: 400, fs: 15, ls: 0.6, lh: 1.0, c: '#18181b', up: true }
+    ]
+  },
+  {
+    group: 'script', paper: 'light', cat: 'Script · Tối giản (Mẫu 16)', lb: 'Forever starts here · KARLA STUDIO',
+    s: 'Forever starts here\nKARLA STUDIO', a: 'center', runGap: 1.2,
+    runs: [
+      { s: 'Forever starts here', f: '"La Belle Aurore", cursive', fw: 400, fs: 14.5, ls: 0.2, lh: 1.05, c: '#27272a' },
+      { s: 'KARLA STUDIO', f: '"Montserrat", sans-serif', fw: 500, fs: 5.5, ls: 1.2, lh: 1.2, c: '#3f3f46', up: true }
+    ]
+  },
+  {
+    group: 'luxury', paper: 'dark', cat: 'Luxury · Editorial (Mẫu 17)', lb: 'KARLA DRESS · BY K.O.M PHOTOGRAPHY',
+    s: 'KARLA DRESS\nBY K.O.M PHOTOGRAPHY', a: 'center', runGap: 0.6,
+    runs: [
+      { s: 'KARLA DRESS', f: '"Montserrat", sans-serif', fw: 400, fs: 11.5, ls: 1.4, lh: 1.1, c: '#ffffff', up: true },
+      { s: 'BY K.O.M PHOTOGRAPHY', f: '"Montserrat", sans-serif', fw: 400, fs: 4.5, ls: 1.8, lh: 1.2, c: '#e4e4e7', up: true }
+    ]
+  },
+  {
+    group: 'luxury', paper: 'dark', cat: 'Luxury · Thiệp cưới (Mẫu 21)', lb: 'KEEP OUR MOMENT · Save the Date',
+    s: 'KEEP OUR MOMENT\nSave the Date', a: 'center', runGap: 1.2,
+    runs: [
+      { s: 'KEEP OUR MOMENT', f: '"Cormorant Garamond", serif', fw: 500, fs: 8.5, ls: 2.2, lh: 1.15, c: '#ffffff', up: true },
+      { s: 'Save the Date', f: '"Alex Brush", cursive', fw: 400, fs: 18, ls: 0.3, lh: 1.0, c: '#ffffff' }
+    ]
+  },
+  {
+    group: 'luxury', paper: 'light', cat: 'Luxury · Editorial (Mẫu 23)', lb: 'THING ABOUT EVERY DAY · with you',
+    s: 'THING ABOUT\nEVERY DAY\nwith you', a: 'center', runGap: 0.4,
+    runs: [
+      { s: 'THING ABOUT', f: '"Bodoni Moda", serif', fw: 500, fs: 13.5, ls: 0.3, lh: 1.02, c: '#18181b', up: true },
+      { s: 'EVERY DAY', f: '"Bodoni Moda", serif', fw: 500, fs: 13.5, ls: 0.3, lh: 1.02, c: '#18181b', up: true },
+      { s: 'with you', f: '"La Belle Aurore", cursive', fw: 400, fs: 13.5, ls: 0.2, lh: 1.0, c: '#948758' }
+    ]
+  },
+  {
+    group: 'luxury', paper: 'light', cat: 'Luxury · Editorial (Mẫu 25)', lb: 'LOVE AT FIRST SIGHT',
+    s: 'LOVE\nAT\nFIRST\nSIGHT', a: 'right', runGap: 0.2,
+    runs: [
+      { s: 'LOVE', f: '"Italiana", serif', fw: 400, fs: 13.5, ls: 0.6, lh: 1.02, c: '#3f3f46', up: true },
+      { s: 'AT', f: '"Italiana", serif', fw: 400, fs: 13.5, ls: 0.6, lh: 1.02, c: '#3f3f46', up: true },
+      { s: 'FIRST', f: '"Italiana", serif', fw: 400, fs: 13.5, ls: 0.6, lh: 1.02, c: '#3f3f46', up: true },
+      { s: 'SIGHT', f: '"Italiana", serif', fw: 400, fs: 13.5, ls: 0.6, lh: 1.02, c: '#3f3f46', up: true }
+    ]
+  },
+  {
+    group: 'script', paper: 'light', cat: 'Script · Tạp chí (Mẫu 26)', lb: 'CELEB RATING · romance',
+    s: 'CELEB\nRATING\nromance', a: 'left', runGap: 0.4,
+    runs: [
+      { s: 'CELEB', f: '"Montserrat", sans-serif', fw: 700, fs: 4.8, ls: 1.5, lh: 1.15, c: '#18181b', up: true },
+      { s: 'RATING', f: '"Montserrat", sans-serif', fw: 700, fs: 4.8, ls: 1.5, lh: 1.15, c: '#18181b', up: true },
+      { s: 'romance', f: '"La Belle Aurore", cursive', fw: 400, fs: 16.5, ls: 0.2, lh: 1.0, c: '#8c6d46' }
+    ]
+  },
+  {
+    group: 'script', paper: 'light', cat: 'Script · Lãng mạn (Mẫu 27)', lb: 'It was always you',
+    s: 'It was always you\nFrom this day forward, we begin a new chapter of our lives…', a: 'center', runGap: 0.8,
+    runs: [
+      { s: 'It was always you', f: '"Alex Brush", cursive', fw: 400, fs: 16.5, ls: 0.2, lh: 1.05, c: '#18181b' },
+      { s: 'From this day forward, we begin a new chapter of our lives, hand in hand, heart to heart.', f: '"La Belle Aurore", cursive', fw: 400, fs: 6.2, ls: 0.15, lh: 1.25, c: '#3f3f46' }
+    ]
+  },
+  {
+    group: 'luxury', paper: 'light', cat: 'Luxury · Cổ điển (Mẫu 28)', lb: 'YOU’RE my Queen',
+    s: 'YOU’RE my Queen', f: '"Cormorant Garamond", serif', fs: 12.5, ls: 1.2, lh: 1.1, c: '#27272a'
+  },
+  {
+    group: 'script', paper: 'light', cat: 'Script · Nghệ thuật (Mẫu 29)', lb: 'Love of flowey',
+    s: 'Love of flowey', f: '"La Belle Aurore", cursive', fs: 18.0, ls: 0.2, lh: 1.05, c: '#18181b'
+  },
+  {
+    group: 'luxury', paper: 'light', cat: 'Luxury · Thiệp cưới (Mẫu 30)', lb: 'SAVE the DATE',
+    s: 'SAVE\n     the\nDATE', a: 'center', runGap: 0.8,
+    runs: [
+      { s: 'SAVE', f: '"Italiana", serif', fw: 400, fs: 18.5, ls: 1.4, lh: 1.0, c: '#18181b', up: true },
+      { s: '     the', f: '"Alex Brush", cursive', fw: 400, fs: 15.0, ls: 0.2, lh: 0.95, c: '#27272a' },
+      { s: 'DATE', f: '"Italiana", serif', fw: 400, fs: 18.5, ls: 1.4, lh: 1.0, c: '#18181b', up: true }
     ]
   },
   {
@@ -1980,7 +2190,7 @@ const MAGAZINE_TEMPLATES = [
     ]
   },
 
-  /* MẪU 02 (Ảnh 2): Khung lồng nhau trái + Script vàng kem + SOUL KISS + Tràn viền phải */
+  /* MẪU 02 (Ảnh 2 - Screenshot 2026-12-04 224300): Khung lồng nhau trái + Script vàng kem + SOUL KISS + Tràn viền phải */
   {
     id: 'mag_02_soul_kiss',
     name: 'Mẫu 02 · Soul Kiss & Together We\'ve Built',
@@ -1990,8 +2200,8 @@ const MAGAZINE_TEMPLATES = [
     margin: 0,
     gap: 4,
     frames: [
-      [0.118, 0.205, 0.282, 0.605],
-      [0.180, 0.348, 0.158, 0.315],
+      [0.115, 0.206, 0.288, 0.605],
+      [0.181, 0.350, 0.156, 0.312],
       [0.504, 0.000, 0.496, 1.000]
     ],
     decos: [
@@ -2002,7 +2212,7 @@ const MAGAZINE_TEMPLATES = [
       },
       {
         t: 't', s: 'SOUL KISS', f: '"Montserrat", sans-serif', fs: 8.6, ls: 0.8, lh: 1.1,
-        c: '#5d86b4', a: 'center', fw: '800', up: true, x: 0.18, y: 0.676, w: 0.158, h: 0.036
+        c: '#6482a6', a: 'center', fw: '800', up: true, x: 0.18, y: 0.676, w: 0.158, h: 0.036
       },
       { t: 'g', gid: 'gfx_hairline_h', name: 'Đường kẻ ngang mảnh', x: 0.078, y: 0.862, w: 0.368, h: 0.004, op: 0.8 },
       {
@@ -2053,7 +2263,7 @@ const MAGAZINE_TEMPLATES = [
     ]
   },
 
-  /* MẪU 04 (Ảnh 4 & 7): Tràn dọc trái có chữ ký trắng + 2 dọc trên & 1 ngang dưới phải + YOU ARE MY TODAY */
+  /* MẪU 04 (Ảnh 4 - Screenshot 2026-12-04 224400): Tràn dọc trái có chữ ký nghiêng -15° + 2 dọc trên & 1 ngang dưới phải + YOU ARE MY TODAY */
   {
     id: 'mag_04_today_tomorrows',
     name: 'Mẫu 04 · You Are My Today & Tomorrows',
@@ -2064,23 +2274,23 @@ const MAGAZINE_TEMPLATES = [
     gap: 4,
     frames: [
       [0.000, 0.000, 0.498, 1.000],
-      [0.520, 0.080, 0.216, 0.450],
-      [0.768, 0.080, 0.216, 0.450],
-      [0.520, 0.740, 0.464, 0.226]
+      [0.520, 0.070, 0.216, 0.460],
+      [0.766, 0.070, 0.216, 0.460],
+      [0.512, 0.739, 0.487, 0.226]
     ],
     decos: [
       {
         t: 't', s: "Together\n       it's\na wonderful\nplace to be",
-        f: '"La Belle Aurore", cursive', fs: 13.5, ls: 0.2, lh: 1.12, c: '#ffffff', a: 'left',
-        x: 0.042, y: 0.685, w: 0.26, h: 0.255
+        f: '"La Belle Aurore", cursive', fs: 13.5, ls: 0.2, lh: 1.12, c: '#e8f1fa', a: 'left', rot: -15,
+        x: 0.036, y: 0.675, w: 0.27, h: 0.265
       },
       {
         t: 't', s: 'WEDDING photography', f: '"Cormorant Garamond", serif', fs: 5.0, ls: 0.4, lh: 1.1,
-        c: '#3f3f46', a: 'center', it: true, x: 0.56, y: 0.042, w: 0.14, h: 0.028
+        c: '#3f3f46', a: 'center', it: true, x: 0.56, y: 0.036, w: 0.14, h: 0.028
       },
       {
         t: 't', s: 'FASHION moodboard', f: '"Cormorant Garamond", serif', fs: 5.0, ls: 0.4, lh: 1.1,
-        c: '#3f3f46', a: 'center', it: true, x: 0.805, y: 0.042, w: 0.14, h: 0.028
+        c: '#3f3f46', a: 'center', it: true, x: 0.805, y: 0.036, w: 0.14, h: 0.028
       },
       {
         t: 't', s: '“ YOU ARE MY TODAY AND\n       ALL OF MY TOMORROWS. ”',
@@ -2089,7 +2299,7 @@ const MAGAZINE_TEMPLATES = [
       },
       {
         t: 't', s: 'Wedding\nPhotography', f: '"Montserrat", sans-serif', fs: 4.3, ls: 0.2, lh: 1.25,
-        c: '#52525b', a: 'left', x: 0.520, y: 0.692, w: 0.12, h: 0.038
+        c: '#52525b', a: 'left', x: 0.518, y: 0.692, w: 0.12, h: 0.038
       },
       {
         t: 't', s: 'Fashion\nMoodboard', f: '"Montserrat", sans-serif', fs: 4.3, ls: 0.2, lh: 1.25,
@@ -2098,7 +2308,7 @@ const MAGAZINE_TEMPLATES = [
     ]
   },
 
-  /* MẪU 05 (Ảnh 5): Véritable + Pill Badge + THE LIGHT of MY LIFE + Khung nhỏ giữa trái + Tràn dọc phải */
+  /* MẪU 05 (Ảnh 5 - Screenshot 2026-12-04 224248): Véritable + Pill Badge + THE LIGHT of MY LIFE + Khung nhỏ giữa trái + Tràn dọc phải */
   {
     id: 'mag_05_veritable_light',
     name: 'Mẫu 05 · Véritable & The Light Of My Life',
@@ -2135,7 +2345,7 @@ const MAGAZINE_TEMPLATES = [
         c: '#3f3f46', a: 'left', fw: '600', up: true, x: 0.014, y: 0.492, w: 0.12, h: 0.038
       },
       {
-        t: 't', s: 'NOVEMBER\n2026', f: '"Montserrat", sans-serif', fs: 4.2, ls: 0.5, lh: 1.25,
+        t: 't', s: 'NOVEMBER\n2024', f: '"Montserrat", sans-serif', fs: 4.2, ls: 0.5, lh: 1.25,
         c: '#3f3f46', a: 'right', fw: '600', up: true, x: 0.365, y: 0.492, w: 0.12, h: 0.038
       },
       {
@@ -2254,7 +2464,7 @@ const MAGAZINE_TEMPLATES = [
     ]
   },
 
-  /* MẪU 09 (Ảnh 2 mới - image_bb0447): DREAM LIFE tràn trái + EVERY LOVE STORY IS BEAUTIFUL + Pill Badge */
+  /* MẪU 09 (Ảnh 2 - Screenshot 2026-12-04 224319): DREAM LIFE tràn trái + EVERY LOVE STORY IS BEAUTIFUL + Pill Badge NOVEMBER 2024 */
   {
     id: 'mag_09_dream_life_2p',
     name: 'Mẫu 09 · Dream Life & Every Love Story',
@@ -2265,7 +2475,7 @@ const MAGAZINE_TEMPLATES = [
     gap: 4,
     frames: [
       [0.000, 0.000, 0.498, 1.000],
-      [0.628, 0.564, 0.246, 0.106]
+      [0.628, 0.566, 0.246, 0.106]
     ],
     decos: [
       { t: 'g', gid: 'gfx_flourish_d_white', name: 'Chữ D thư pháp uốn lượn', x: 0.036, y: 0.088, w: 0.195, h: 0.245, op: 0.95 },
@@ -2278,7 +2488,7 @@ const MAGAZINE_TEMPLATES = [
         c: '#3f3f46', a: 'center', fw: '500', up: true, x: 0.545, y: 0.034, w: 0.415, h: 0.024
       },
       { t: 'g', gid: 'gfx_hairline_h', name: 'Đường kẻ ngang mảnh', x: 0.545, y: 0.072, w: 0.422, h: 0.004, op: 0.85 },
-      { t: 'g', gid: 'gfx_flourish_d_dark', name: 'Chữ D thư pháp nhỏ', x: 0.672, y: 0.326, w: 0.095, h: 0.115, op: 0.88 },
+      { t: 'g', gid: 'gfx_flourish_d_dark', name: 'Chữ D thư pháp nhỏ', x: 0.674, y: 0.320, w: 0.094, h: 0.114, op: 0.90 },
       {
         t: 't', s: 'EVERY LOVE\nSTORY IS\nBEAUTIFUL,\nBUT    REAM\nIS MY\nFAVORITE.', f: '"Montserrat", sans-serif', fs: 10.6, ls: 0.4, lh: 1.14,
         c: '#1f1f23', a: 'center', fw: '400', up: true, x: 0.60, y: 0.184, w: 0.30, h: 0.315
@@ -2295,7 +2505,7 @@ const MAGAZINE_TEMPLATES = [
       },
       { t: 'g', gid: 'gfx_pill_dark', name: 'Khung viền Pill tối', x: 0.718, y: 0.950, w: 0.066, h: 0.022, op: 0.9 },
       {
-        t: 't', s: 'NOVEMBER 2026', f: '"Montserrat", sans-serif', fs: 3.1, ls: 0.3, lh: 1.1,
+        t: 't', s: 'NOVEMBER 2024', f: '"Montserrat", sans-serif', fs: 3.1, ls: 0.3, lh: 1.1,
         c: '#27272a', a: 'center', fw: '500', up: true, x: 0.720, y: 0.953, w: 0.062, h: 0.016
       },
       {
@@ -2305,7 +2515,7 @@ const MAGAZINE_TEMPLATES = [
     ]
   },
 
-  /* MẪU 10 (Ảnh 4 mới - image_bb049f): Tràn dọc trái + Khung ngang phải + ÉVALINE + Huy hiệu VELA */
+  /* MẪU 10 (Ảnh 4 - Screenshot 2026-12-04 224350): Tràn dọc trái + Khung ngang phải + ÉVALINE + Huy hiệu VELA */
   {
     id: 'mag_10_evaline_crest_2p',
     name: 'Mẫu 10 · Évaline & Huy hiệu Monogram',
@@ -2320,7 +2530,7 @@ const MAGAZINE_TEMPLATES = [
     ],
     decos: [
       {
-        t: 't', s: 'ÉVALINE', f: '"Italiana", serif', fs: 34, ls: 1.0, lh: 0.95,
+        t: 't', s: 'ÉVALINE', f: '"Italiana", serif', fs: 34.5, ls: -0.3, lh: 0.95,
         c: '#18181b', a: 'center', up: true, x: 0.545, y: 0.335, w: 0.412, h: 0.145
       },
       { t: 'g', gid: 'gfx_scallop_crest', name: 'Huy hiệu Monogram VELA cổ điển', x: 0.706, y: 0.568, w: 0.090, h: 0.095, op: 0.95 },
@@ -2332,7 +2542,7 @@ const MAGAZINE_TEMPLATES = [
     ]
   },
 
-  /* MẪU 11 (Ảnh 6 & 8 mới - image_bb04dd): Tràn dọc trái + Chữ dọc khổng lồ L'AMOUR (The) bên phải */
+  /* MẪU 11 (Ảnh 6 - Screenshot 2026-12-04 224410): Tràn dọc trái + Chữ dọc khổng lồ L'AMOUR (The) bên phải */
   {
     id: 'mag_11_lamour_monolith_1p',
     name: 'Mẫu 11 · L\'Amour Vertical Monolith (1 Ảnh)',
@@ -2349,7 +2559,7 @@ const MAGAZINE_TEMPLATES = [
     ]
   },
 
-  /* MẪU 12 (Ảnh 7 mới - image_bb051c): Tràn dọc trái + 2×2 khung nhỏ phải + DREAM / divider */
+  /* MẪU 12 (Ảnh 7 - Screenshot 2026-12-04 224426): Tràn dọc trái + 2×2 khung nhỏ phải + DREAM / JAN. 2025 */
   {
     id: 'mag_12_dream_quad_5p',
     name: 'Mẫu 12 · Dream / 4-Frame Editorial (5 Ảnh)',
@@ -2376,13 +2586,13 @@ const MAGAZINE_TEMPLATES = [
         x: 0.706, y: 0.492, w: 0.205, h: 0.034
       },
       {
-        t: 't', s: 'Wedding Design / JAN. 2026', f: '"Cormorant Garamond", serif', fs: 4.3, ls: 0.2, lh: 1.1,
+        t: 't', s: 'Wedding Design / JAN. 2025', f: '"Cormorant Garamond", serif', fs: 4.3, ls: 0.2, lh: 1.1,
         c: '#8c6d46', a: 'right', it: true, fw: '600', x: 0.775, y: 0.858, w: 0.132, h: 0.024
       }
     ]
   },
 
-  /* MẪU 13 (Ảnh 9 mới - image_bb053f): 4 khung studio + Inséparables. bên trái + Tràn dọc phải */
+  /* MẪU 13 (Ảnh 9 - Screenshot 2026-12-04 224445): 4 khung studio + Inséparables. bên trái + Tràn dọc phải */
   {
     id: 'mag_13_inseparables_5p',
     name: 'Mẫu 13 · Inséparables & Luxury Concept (5 Ảnh)',
@@ -2393,10 +2603,10 @@ const MAGAZINE_TEMPLATES = [
     gap: 4,
     frames: [
       [0.502, 0.000, 0.498, 1.000],
-      [0.144, 0.480, 0.125, 0.270],
-      [0.276, 0.480, 0.125, 0.270],
-      [0.276, 0.198, 0.125, 0.270],
-      [0.144, 0.198, 0.125, 0.270]
+      [0.144, 0.481, 0.125, 0.270],
+      [0.276, 0.481, 0.125, 0.270],
+      [0.276, 0.199, 0.125, 0.270],
+      [0.144, 0.199, 0.125, 0.270]
     ],
     decos: [
       {
@@ -2404,12 +2614,12 @@ const MAGAZINE_TEMPLATES = [
         c: '#27272a', a: 'left', up: true, x: 0.042, y: 0.084, w: 0.135, h: 0.025
       },
       {
-        t: 't', s: '2026', f: '"Montserrat", sans-serif', fs: 4.2, ls: 0.6, lh: 1.1,
+        t: 't', s: '2025', f: '"Montserrat", sans-serif', fs: 4.2, ls: 0.6, lh: 1.1,
         c: '#8a8a93', a: 'left', fw: '500', x: 0.042, y: 0.106, w: 0.065, h: 0.018
       },
       { t: 'g', gid: 'gfx_menu_lines', name: 'Họa tiết 5 gạch ngang Minimal', x: 0.442, y: 0.090, w: 0.024, h: 0.024, op: 0.85 },
       {
-        t: 't', s: 'wedding   -   classic - concept 2026', f: '"Cormorant Garamond", serif', fs: 5.5, ls: 0.4, lh: 1.1,
+        t: 't', s: 'wedding   -   classic - concept 2025', f: '"Cormorant Garamond", serif', fs: 5.5, ls: 0.4, lh: 1.1,
         c: '#71717a', a: 'center', it: true, rot: -90, x: -0.025, y: 0.452, w: 0.205, h: 0.030
       },
       { t: 'g', gid: 'gfx_flourish_i_dark', name: 'Chữ I thư pháp uốn lượn', x: 0.056, y: 0.748, w: 0.088, h: 0.098, op: 0.92 },
@@ -2425,13 +2635,14 @@ const MAGAZINE_TEMPLATES = [
     ]
   },
 
-  /* MẪU 14 (Ảnh 1 mới - Screenshot 2026-12-04 225342 hàng trên trái+giữa): MAGIC MOMENTS! + LOVE in every frame */
+  /* MẪU 14 (Ảnh 1 - Screenshot 2026-12-04 225342 hàng trên trái+giữa): MAGIC MOMENTS! (#f6f4ef) + LOVE in every frame (#eee9df) */
   {
     id: 'mag_14_magic_moments_2p',
+    mode: 'spread',
     name: 'Mẫu 14 · Magic Moments & Love In Every Frame',
     tag: '2 ảnh · Poster đôi',
     n: 2,
-    bg: '#f7f5f0',
+    bg: '#f6f4ef',
     margin: 0,
     gap: 6,
     frames: [
@@ -2439,6 +2650,7 @@ const MAGAZINE_TEMPLATES = [
       [0.522, 0.335, 0.456, 0.545]
     ],
     decos: [
+      { t: 'g', under: true, gid: 'gfx_sand_panel', name: 'Nền giấy Sand Beige Editorial', x: 0.500, y: 0.000, w: 0.500, h: 1.000, op: 1 },
       {
         t: 't', s: 'A\nBEAUTIFUL\nJOURNEY', f: '"Montserrat", sans-serif', fs: 3.6, ls: 0.4, lh: 1.25,
         c: '#3f3f46', a: 'left', fw: '500', up: true, x: 0.032, y: 0.042, w: 0.12, h: 0.048
@@ -2474,23 +2686,24 @@ const MAGAZINE_TEMPLATES = [
         c: '#3f3f46', a: 'right', fw: '500', x: 0.932, y: 0.044, w: 0.042, h: 0.020
       },
       {
-        t: 't', s: 'LOVE', f: '"Italiana", serif', fs: 22, ls: 1.0, lh: 0.95,
-        c: '#18181b', a: 'center', up: true, x: 0.55, y: 0.135, w: 0.40, h: 0.095
+        t: 't', s: 'LOVE', f: '"Italiana", serif', fs: 23, ls: 1.0, lh: 0.95,
+        c: '#18181b', a: 'center', up: true, x: 0.55, y: 0.132, w: 0.40, h: 0.095
       },
       {
         t: 't', s: 'in every frame', f: '"La Belle Aurore", cursive', fs: 13.5, ls: 0.2, lh: 1.0,
-        c: '#27272a', a: 'center', x: 0.56, y: 0.238, w: 0.38, h: 0.062
+        c: '#27272a', a: 'center', x: 0.56, y: 0.235, w: 0.38, h: 0.062
       },
       {
-        t: 't', s: 'SOME MOMENTS STAY FOREVER\nKARLA STUDIO', f: '"Montserrat", sans-serif', fs: 3.4, ls: 0.5, lh: 1.35,
+        t: 't', s: 'SOME MOMENTS STAY FOREVER\nKARLA STUDIO', f: '"Montserrat", sans-serif', fs: 3.4, ls: 0.5, lh: 1.38,
         c: '#3f3f46', a: 'center', fw: '500', up: true, x: 0.54, y: 0.916, w: 0.42, h: 0.038
       }
     ]
   },
 
-  /* MẪU 15 (Ảnh 1 mới - Screenshot 2026-12-04 225342 trên phải & dưới trái): A DAY TO REMEMBER + YOU & ME Always */
+  /* MẪU 15 (Ảnh 1 - Screenshot 2026-12-04 225342 trên phải & dưới trái): A DAY TO REMEMBER + YOU & ME Always */
   {
     id: 'mag_15_day_to_remember_2p',
+    mode: 'spread',
     name: 'Mẫu 15 · A Day To Remember & You & Me',
     tag: '2 ảnh · 1 ngang 1 dọc',
     n: 2,
@@ -2533,23 +2746,24 @@ const MAGAZINE_TEMPLATES = [
         c: '#3f3f46', a: 'right', fw: '500', x: 0.892, y: 0.044, w: 0.082, h: 0.020
       },
       {
-        t: 't', s: 'YOU\n&\nME', f: '"Italiana", serif', fs: 14.5, ls: 0.6, lh: 1.05,
-        c: '#ffffff', a: 'center', up: true, x: 0.555, y: 0.615, w: 0.115, h: 0.195
+        t: 't', s: 'YOU\n&\nME', f: '"Italiana", serif', fs: 14.5, ls: 0.6, lh: 1.02,
+        c: '#ffffff', a: 'left', up: true, x: 0.548, y: 0.618, w: 0.105, h: 0.195
       },
       {
         t: 't', s: 'Always', f: '"La Belle Aurore", cursive', fs: 13.5, ls: 0.2, lh: 1.0,
-        c: '#ffffff', a: 'left', rot: -12, x: 0.655, y: 0.775, w: 0.145, h: 0.065
+        c: '#ffffff', a: 'left', rot: -11, x: 0.625, y: 0.772, w: 0.145, h: 0.065
       },
       {
         t: 't', s: 'KARLA STUDIO\nWEDDING PHOTOGRAPHY', f: '"Montserrat", sans-serif', fs: 3.4, ls: 0.4, lh: 1.32,
-        c: '#3f3f46', a: 'left', fw: '500', up: true, x: 0.532, y: 0.916, w: 0.22, h: 0.038
+        c: '#3f3f46', a: 'left', fw: '500', up: true, x: 0.522, y: 0.916, w: 0.22, h: 0.038
       }
     ]
   },
 
-  /* MẪU 16 (Ảnh 1 mới - Screenshot 2026-12-04 225342 hàng dưới giữa+phải): Forever starts here + OUR LOVE STORY */
+  /* MẪU 16 (Ảnh 1 - Screenshot 2026-12-04 225342 hàng dưới giữa+phải): Forever starts here + OUR LOVE STORY */
   {
     id: 'mag_16_forever_starts_here_2p',
+    mode: 'spread',
     name: 'Mẫu 16 · Forever Starts Here & Our Love Story',
     tag: '2 ảnh · Tối giản',
     n: 2,
@@ -2557,7 +2771,7 @@ const MAGAZINE_TEMPLATES = [
     margin: 0,
     gap: 6,
     frames: [
-      [0.068, 0.205, 0.364, 0.535],
+      [0.088, 0.205, 0.324, 0.535],
       [0.522, 0.415, 0.456, 0.465]
     ],
     decos: [
@@ -2603,9 +2817,10 @@ const MAGAZINE_TEMPLATES = [
     ]
   },
 
-  /* MẪU 17 (Ảnh 2 mới - Screenshot 2026-12-04 225323): Toàn cảnh tràn viền + Thẻ thông tin trắng lồng ảnh ngang */
+  /* MẪU 17 (Ảnh 2 - Screenshot 2026-12-04 225323): Toàn cảnh tràn viền + Thẻ thông tin trắng (4 gạch ngang) lồng ảnh ngang */
   {
     id: 'mag_17_everlasting_card_3p',
+    mode: 'spread',
     name: 'Mẫu 17 · Everlasting Us & Thẻ Thông Tin Lồng Ảnh',
     tag: '3 ảnh · Full Bleed + Card',
     n: 3,
@@ -2620,43 +2835,69 @@ const MAGAZINE_TEMPLATES = [
     decos: [
       { t: 'g', gid: 'gfx_white_card', name: 'Thẻ nền trắng Editorial', x: 0.048, y: 0.400, w: 0.204, h: 0.234, op: 0.98 },
       {
-        t: 't', s: "BRIDE'S NAME  &  GROOM'S NAME", f: '"Montserrat", sans-serif', fs: 3.4, ls: 0.6, lh: 1.1,
-        c: '#ffffff', a: 'left', fw: '500', up: true, op: 0.85, x: 0.035, y: 0.045, w: 0.24, h: 0.022
+        t: 't', s: "BRIDE'S NAME  &  GROOM'S NAME", f: '"Montserrat", sans-serif', fs: 3.3, ls: 0.6, lh: 1.1,
+        c: '#ffffff', a: 'left', fw: '500', up: true, op: 0.85, x: 0.032, y: 0.042, w: 0.24, h: 0.022
       },
       {
         t: 't', s: 'EVERLASTING US  —  WRITTEN IN EVERY STEP WE TAKE TOGETHER', f: '"Montserrat", sans-serif', fs: 3.3, ls: 0.5, lh: 1.1,
-        c: '#ffffff', a: 'center', fw: '500', up: true, op: 0.88, x: 0.075, y: 0.372, w: 0.32, h: 0.020
+        c: '#ffffff', a: 'center', fw: '500', up: true, op: 0.90, x: 0.048, y: 0.372, w: 0.398, h: 0.020
       },
       {
-        t: 't', s: 'COLLECTION\nEverlasting Us', f: '"Montserrat", sans-serif', fs: 3.3, ls: 0.3, lh: 1.25,
-        c: '#3f3f46', a: 'left', fw: '600', x: 0.084, y: 0.455, w: 0.12, h: 0.032
+        t: 't', s: 'COLLECTION', f: '"Montserrat", sans-serif', fs: 3.1, ls: 0.3, lh: 1.1,
+        c: '#27272a', a: 'left', fw: '600', up: true, x: 0.084, y: 0.448, w: 0.12, h: 0.015
+      },
+      { t: 'g', gid: 'gfx_hairline_h', name: 'Đường kẻ ngang mảnh', x: 0.084, y: 0.463, w: 0.036, h: 0.003, op: 0.65 },
+      {
+        t: 't', s: 'Everlasting Us', f: '"Cormorant Garamond", serif', fs: 3.4, ls: 0.15, lh: 1.1,
+        c: '#52525b', a: 'left', x: 0.084, y: 0.466, w: 0.12, h: 0.016
       },
       {
-        t: 't', s: 'WEDDING COLLECTION\n2026 . 08 . 29', f: '"Montserrat", sans-serif', fs: 3.3, ls: 0.3, lh: 1.25,
-        c: '#3f3f46', a: 'left', fw: '600', x: 0.084, y: 0.505, w: 0.14, h: 0.032
+        t: 't', s: 'WEDDING COLLECTION', f: '"Montserrat", sans-serif', fs: 3.1, ls: 0.3, lh: 1.1,
+        c: '#27272a', a: 'left', fw: '600', up: true, x: 0.084, y: 0.496, w: 0.14, h: 0.015
+      },
+      { t: 'g', gid: 'gfx_hairline_h', name: 'Đường kẻ ngang mảnh', x: 0.084, y: 0.511, w: 0.052, h: 0.003, op: 0.65 },
+      {
+        t: 't', s: '2026 . 08 . 29', f: '"Montserrat", sans-serif', fs: 3.0, ls: 0.3, lh: 1.1,
+        c: '#52525b', a: 'left', fw: '500', x: 0.084, y: 0.514, w: 0.14, h: 0.015
       },
       {
-        t: 't', s: 'CONCEPT\nTIMELESS IN LOVE', f: '"Montserrat", sans-serif', fs: 3.3, ls: 0.3, lh: 1.25,
-        c: '#3f3f46', a: 'left', fw: '600', x: 0.084, y: 0.548, w: 0.14, h: 0.032
+        t: 't', s: 'CONCEPT', f: '"Montserrat", sans-serif', fs: 3.1, ls: 0.3, lh: 1.1,
+        c: '#27272a', a: 'left', fw: '600', up: true, x: 0.084, y: 0.542, w: 0.14, h: 0.015
+      },
+      { t: 'g', gid: 'gfx_hairline_h', name: 'Đường kẻ ngang mảnh', x: 0.084, y: 0.557, w: 0.032, h: 0.003, op: 0.65 },
+      {
+        t: 't', s: 'TIMELESS IN LOVE', f: '"Montserrat", sans-serif', fs: 3.0, ls: 0.3, lh: 1.1,
+        c: '#52525b', a: 'left', fw: '500', up: true, x: 0.084, y: 0.560, w: 0.14, h: 0.015
       },
       {
-        t: 't', s: 'LOCATION\nYOUR STUDIO', f: '"Montserrat", sans-serif', fs: 3.3, ls: 0.3, lh: 1.25,
-        c: '#3f3f46', a: 'left', fw: '600', x: 0.084, y: 0.590, w: 0.14, h: 0.032
+        t: 't', s: 'LOCATION', f: '"Montserrat", sans-serif', fs: 3.1, ls: 0.3, lh: 1.1,
+        c: '#27272a', a: 'left', fw: '600', up: true, x: 0.084, y: 0.586, w: 0.14, h: 0.015
+      },
+      { t: 'g', gid: 'gfx_hairline_h', name: 'Đường kẻ ngang mảnh', x: 0.084, y: 0.601, w: 0.032, h: 0.003, op: 0.65 },
+      {
+        t: 't', s: 'YOUR STUDIO', f: '"Montserrat", sans-serif', fs: 3.0, ls: 0.3, lh: 1.1,
+        c: '#52525b', a: 'left', fw: '500', up: true, x: 0.084, y: 0.604, w: 0.14, h: 0.015
       },
       {
-        t: 't', s: 'EVERLASTING US', f: '"Montserrat", sans-serif', fs: 4.5, ls: 0.8, lh: 1.1,
-        c: '#ffffff', a: 'center', fw: '500', up: true, op: 0.88, x: 0.14, y: 0.665, w: 0.18, h: 0.025
+        t: 't', s: 'EVERLASTING US', f: '"Montserrat", sans-serif', fs: 4.4, ls: 0.8, lh: 1.1,
+        c: '#ffffff', a: 'center', fw: '400', up: true, op: 0.88, x: 0.048, y: 0.665, w: 0.204, h: 0.025
       },
       {
-        t: 't', s: 'KARLA DRESS\nBY K.O.M PHOTOGRAPHY', f: '"Montserrat", sans-serif', fs: 7.2, ls: 0.8, lh: 1.35,
-        c: '#ffffff', a: 'center', fw: '400', up: true, op: 0.92, x: 0.78, y: 0.565, w: 0.19, h: 0.055
+        t: 't', s: 'KARLA DRESS\nBY K.O.M PHOTOGRAPHY', f: '"Montserrat", sans-serif', fs: 7.4, ls: 0.9, lh: 1.2,
+        c: '#ffffff', a: 'center', fw: '400', up: true, op: 0.94, runGap: 0.45,
+        x: 0.785, y: 0.565, w: 0.185, h: 0.055,
+        runs: [
+          { s: 'KARLA DRESS', f: '"Montserrat", sans-serif', fw: '400', fs: 7.4, ls: 1.0, lh: 1.05, c: '#ffffff', up: true },
+          { s: 'BY K.O.M PHOTOGRAPHY', f: '"Montserrat", sans-serif', fw: '400', fs: 2.6, ls: 1.3, lh: 1.1, c: '#f4f4f5', up: true }
+        ]
       }
     ]
   },
 
-  /* MẪU 18 (Ảnh 3 mới - Screenshot 2026-12-04 225319): Nền kem + 2 khung vòm bán nguyệt trái + Welcome to the Wedding + Cành lá */
+  /* MẪU 18 (Ảnh 3 - Screenshot 2026-12-04 225319): Nền kem + 2 khung vòm bán nguyệt trái (bo tròn trái trên & bo tròn phải dưới) + Welcome to the Wedding + Cành lá */
   {
     id: 'mag_18_welcome_arch_3p',
+    mode: 'spread',
     name: 'Mẫu 18 · Welcome To The Wedding (Khung Vòm Pill)',
     tag: '3 ảnh · Khung vòm',
     n: 3,
@@ -2664,9 +2905,9 @@ const MAGAZINE_TEMPLATES = [
     margin: 0,
     gap: 4,
     frames: [
-      [0.096, 0.080, 0.402, 0.424, { br: [0, 0.5, 0.5, 0] }],
+      [0.096, 0.080, 0.404, 0.424, { br: [0.5, 0, 0, 0.5] }],
       [0.000, 0.592, 0.304, 0.344, { br: [0, 0.5, 0.5, 0] }],
-      [0.502, 0.000, 0.498, 1.000]
+      [0.500, 0.000, 0.500, 1.000]
     ],
     decos: [
       {
@@ -2689,9 +2930,10 @@ const MAGAZINE_TEMPLATES = [
     ]
   },
 
-  /* MẪU 19 (Ảnh 4 mới - Screenshot 2026-12-04 225314): Elegance IN EVERY MOMENT + Tràn trái + Chân dung giữa phải */
+  /* MẪU 19 (Ảnh 4 - Screenshot 2026-12-04 225314): Elegance (chữ E thư pháp) IN EVERY MOMENT + Tràn trái + Chân dung giữa phải */
   {
     id: 'mag_19_elegance_moment_2p',
+    mode: 'spread',
     name: 'Mẫu 19 · Elegance In Every Moment (2 Ảnh)',
     tag: '2 ảnh · 2 dọc',
     n: 2,
@@ -2699,7 +2941,7 @@ const MAGAZINE_TEMPLATES = [
     margin: 0,
     gap: 4,
     frames: [
-      [0.000, 0.000, 0.498, 1.000],
+      [0.000, 0.000, 0.500, 1.000],
       [0.572, 0.122, 0.354, 0.756]
     ],
     decos: [
@@ -2707,9 +2949,14 @@ const MAGAZINE_TEMPLATES = [
         t: 't', s: 'WHERE LOVE & TIME BEGIN', f: '"Montserrat", sans-serif', fs: 3.6, ls: 0.4, lh: 1.1,
         c: '#27272a', a: 'right', fw: '600', up: true, x: 0.26, y: 0.032, w: 0.145, h: 0.020
       },
+      { t: 'g', gid: 'gfx_flourish_e_dark', name: 'Chữ E thư pháp uốn lượn', x: 0.148, y: 0.095, w: 0.068, h: 0.118, op: 0.92 },
       {
-        t: 't', s: 'Elegance  IN\nEVERY MOMENT', f: '"Italiana", serif', fs: 13.5, ls: 0.6, lh: 1.05,
-        c: '#1f1f23', a: 'left', x: 0.155, y: 0.145, w: 0.255, h: 0.105
+        t: 't', s: 'legance  IN\nEVERY MOMENT', f: '"Italiana", serif', fs: 13.5, ls: 0.6, lh: 1.04,
+        c: '#1f1f23', a: 'left', runGap: 0.2, x: 0.175, y: 0.148, w: 0.245, h: 0.105,
+        runs: [
+          { s: 'legance  IN', f: '"Cormorant Garamond", serif', fw: '400', fs: 13.8, ls: 0.4, lh: 1.0, c: '#27272a', it: true },
+          { s: 'EVERY MOMENT', f: '"Italiana", serif', fw: '400', fs: 13.5, ls: 0.6, lh: 1.02, c: '#1f1f23', up: true }
+        ]
       },
       {
         t: 't', s: 'COLLECTION 2026\nKOREA', f: '"Montserrat", sans-serif', fs: 2.8, ls: 0.3, lh: 1.25,
@@ -2717,14 +2964,15 @@ const MAGAZINE_TEMPLATES = [
       },
       {
         t: 't', s: 'WHERE LOVE & TIME BEGIN', f: '"Montserrat", sans-serif', fs: 3.6, ls: 0.4, lh: 1.1,
-        c: '#27272a', a: 'right', fw: '600', up: true, x: 0.78, y: 0.905, w: 0.145, h: 0.020
+        c: '#27272a', a: 'right', fw: '600', up: true, x: 0.781, y: 0.905, w: 0.145, h: 0.020
       }
     ]
   },
 
-  /* MẪU 20 (Ảnh 5 mới - Screenshot 2026-12-04 225308): Nền kem + Cọ cam đào sau chân dung + 3 dải ngang so le phải */
+  /* MẪU 20 (Ảnh 5 - Screenshot 2026-12-04 225308): Nền kem + Cọ cam đào sau chân dung + 3 dải ngang so le phải */
   {
     id: 'mag_20_coral_swoosh_strips_4p',
+    mode: 'spread',
     name: 'Mẫu 20 · Coral Swoosh & 3 Filmstrips (4 Ảnh)',
     tag: '4 ảnh · 1 dọc 3 ngang',
     n: 4,
@@ -2738,7 +2986,7 @@ const MAGAZINE_TEMPLATES = [
       [0.608, 0.640, 0.350, 0.248]
     ],
     decos: [
-      { t: 'g', under: true, gid: 'gfx_coral_swoosh', name: 'Nét cọ thư pháp Cam đào', x: 0.002, y: 0.365, w: 0.485, h: 0.245, op: 0.95 },
+      { t: 'g', under: true, gid: 'gfx_coral_swoosh', name: 'Nét cọ thư pháp Cam đào', x: 0.002, y: 0.365, w: 0.485, h: 0.245, op: 0.96 },
       {
         t: 't', s: 'WEDDING\nPHOTOGRAPHY', f: '"Montserrat", sans-serif', fs: 3.6, ls: 0.4, lh: 1.25,
         c: '#3f3f46', a: 'left', fw: '500', up: true, x: 0.060, y: 0.082, w: 0.095, h: 0.032
@@ -2760,9 +3008,10 @@ const MAGAZINE_TEMPLATES = [
     ]
   },
 
-  /* MẪU 21 (Ảnh 6 mới - Screenshot 2026-12-04 225303): KEEP OUR MOMENT + Ảnh ngang lồng ảnh nền + Save the Date + Dọc lớn phải */
+  /* MẪU 21 (Ảnh 6 - Screenshot 2026-12-04 225303): KEEP OUR MOMENT + Ảnh ngang lồng ảnh nền + Save the Date + Dọc lớn phải */
   {
     id: 'mag_21_keep_our_moment_3p',
+    mode: 'spread',
     name: 'Mẫu 21 · Keep Our Moment & Save The Date (3 Ảnh)',
     tag: '3 ảnh · Lồng khung',
     n: 3,
@@ -2786,9 +3035,10 @@ const MAGAZINE_TEMPLATES = [
     ]
   },
 
-  /* MẪU 22 (Ảnh 7 mới - Screenshot 2026-12-04 225257): Thiệp Postcard ghim băng bạc + Dọc tràn viền phải */
+  /* MẪU 22 (Ảnh 7 - Screenshot 2026-12-04 225257): Thiệp Postcard ghim băng bạc + Dọc tràn viền phải */
   {
     id: 'mag_22_postcard_safety_pin_3p',
+    mode: 'spread',
     name: 'Mẫu 22 · Thiệp Postcard Ghim Băng & Chân Dung (3 Ảnh)',
     tag: '3 ảnh · Postcard',
     n: 3,
@@ -2798,7 +3048,7 @@ const MAGAZINE_TEMPLATES = [
     frames: [
       [0.275, 0.292, 0.116, 0.184],
       [0.148, 0.610, 0.205, 0.172],
-      [0.550, 0.000, 0.450, 1.000]
+      [0.545, 0.000, 0.455, 1.000]
     ],
     decos: [
       { t: 'g', under: true, gid: 'gfx_postcard_sheet', name: 'Thẻ giấy Postcard kem', x: 0.068, y: 0.225, w: 0.352, h: 0.355, rot: -2, op: 0.98 },
@@ -2822,6 +3072,711 @@ const MAGAZINE_TEMPLATES = [
         t: 't', s: 'WEDDING\nDRESS', f: '"Montserrat", sans-serif', fs: 2.7, ls: 0.5, lh: 1.2,
         c: '#52525b', a: 'center', fw: '500', up: true, x: 0.295, y: 0.514, w: 0.076, h: 0.022
       }
+    ]
+  },
+
+  /* MẪU 23 (Ảnh 1 - 1.jpg): 2 khung ngang so le (trên trái + dưới phải) + THING ABOUT EVERY DAY with you */
+  {
+    id: 'mag_23_thing_about_everyday_2p',
+    mode: 'spread',
+    name: 'Mẫu 23 · Thing About Every Day (2 Ảnh Ngang)',
+    tag: '2 ảnh · 2 ngang so le',
+    n: 2,
+    bg: '#ffffff',
+    margin: 0,
+    gap: 4,
+    frames: [
+      [0.000, 0.000, 0.709, 0.488],
+      [0.296, 0.492, 0.704, 0.508]
+    ],
+    decos: [
+      {
+        t: 't', s: 'WEDDING\nPHOTOGRAPHY', f: '"Montserrat", sans-serif', fs: 4.3, ls: 0.5, lh: 1.15,
+        c: '#1f1f23', a: 'left', runGap: 0.3, x: 0.032, y: 0.068, w: 0.145, h: 0.044,
+        runs: [
+          { s: 'WEDDING', f: '"Montserrat", sans-serif', fw: '700', fs: 4.3, ls: 0.5, lh: 1.15, c: '#1f1f23', up: true },
+          { s: 'PHOTOGRAPHY', f: '"Montserrat", sans-serif', fw: '400', fs: 4.3, ls: 0.5, lh: 1.15, c: '#3f3f46', up: true }
+        ]
+      },
+      {
+        t: 't', s: 'ALWAYS REMEMBER\nUS THIS WAY', f: '"Montserrat", sans-serif', fs: 4.2, ls: 0.5, lh: 1.15,
+        c: '#1f1f23', a: 'right', runGap: 0.3, x: 0.815, y: 0.070, w: 0.155, h: 0.044,
+        runs: [
+          { s: 'ALWAYS REMEMBER', f: '"Montserrat", sans-serif', fw: '700', fs: 4.2, ls: 0.5, lh: 1.15, c: '#1f1f23', up: true },
+          { s: 'US THIS WAY', f: '"Montserrat", sans-serif', fw: '400', fs: 4.2, ls: 0.5, lh: 1.15, c: '#3f3f46', up: true }
+        ]
+      },
+      {
+        t: 't', s: 'THING ABOUT\nEVERY DAY', f: '"Bodoni Moda", serif', fs: 13.0, ls: 0.2, lh: 1.02,
+        c: '#18181b', a: 'center', runGap: 0.4, x: 0.718, y: 0.228, w: 0.255, h: 0.112,
+        runs: [
+          { s: 'THING ABOUT', f: '"Bodoni Moda", serif', fw: '500', fs: 13.0, ls: 0.2, lh: 1.02, c: '#18181b', up: true },
+          { s: 'EVERY DAY', f: '"Bodoni Moda", serif', fw: '500', fs: 13.0, ls: 0.2, lh: 1.02, c: '#18181b', up: true }
+        ]
+      },
+      { t: 'g', gid: 'gfx_hairline_h', name: 'Đường kẻ ngang mảnh', x: 0.735, y: 0.340, w: 0.225, h: 0.004, op: 0.85 },
+      {
+        t: 't', s: 'with you', f: '"La Belle Aurore", cursive', fs: 13.5, ls: 0.2, lh: 1.0,
+        c: '#948758', a: 'center', rot: -6, x: 0.825, y: 0.322, w: 0.145, h: 0.062
+      },
+      {
+        t: 't', s: "I love you because I love you, because it would\nbe impossible not to love you. I love you without\nquestion, without calculation, without reason\ngood or bad, faithfully, with all my heart and\nsoul, and every faculty.",
+        f: '"Plus Jakarta Sans", sans-serif', fs: 3.4, ls: 0.1, lh: 1.45, c: '#3f3f46', a: 'right',
+        x: 0.025, y: 0.678, w: 0.258, h: 0.115
+      }
+    ]
+  },
+
+  /* MẪU 24 (Ảnh 2 - 3.jpg): Đường kẻ dọc + chữ xoay trái + Love you WITH ALL MY HEART + Chân dung nổi trái + Tràn viền phải */
+  {
+    id: 'mag_24_love_you_with_all_my_heart_2p',
+    mode: 'spread',
+    name: 'Mẫu 24 · Love You With All My Heart (2 Ảnh)',
+    tag: '2 ảnh · 2 dọc',
+    n: 2,
+    bg: '#ffffff',
+    margin: 0,
+    gap: 4,
+    frames: [
+      [0.155, 0.282, 0.338, 0.708],
+      [0.500, 0.000, 0.500, 1.000]
+    ],
+    decos: [
+      { t: 'g', gid: 'gfx_hairline_v_dark', name: 'Đường kẻ dọc mảnh tối', x: 0.084, y: 0.068, w: 0.003, h: 0.252, op: 0.9 },
+      {
+        t: 't', s: 'I feel so much love in my heart', f: '"Alex Brush", cursive', fs: 6.4, ls: 0.2, lh: 1.1,
+        c: '#27272a', a: 'center', rot: -90, x: -0.005, y: 0.482, w: 0.180, h: 0.036
+      },
+      { t: 'g', gid: 'gfx_hairline_v_dark', name: 'Đường kẻ dọc mảnh tối', x: 0.084, y: 0.678, w: 0.003, h: 0.268, op: 0.9 },
+      {
+        t: 't', s: 'WITH ALL\nMY HEART', f: '"Italiana", serif', fs: 16.5, ls: 2.2, lh: 1.05,
+        c: '#421918', a: 'center', runGap: 0.3, x: 0.185, y: 0.145, w: 0.280, h: 0.118,
+        runs: [
+          { s: 'WITH ALL', f: '"Italiana", serif', fw: '400', fs: 16.5, ls: 2.2, lh: 1.05, c: '#421918', up: true },
+          { s: 'MY HEART', f: '"Italiana", serif', fw: '400', fs: 16.5, ls: 2.2, lh: 1.05, c: '#421918', up: true }
+        ]
+      },
+      {
+        t: 't', s: 'Love you', f: '"Mr De Haviland", cursive', fs: 25.0, ls: 0.3, lh: 1.0,
+        c: '#232020', a: 'center', x: 0.220, y: 0.032, w: 0.225, h: 0.135
+      }
+    ]
+  },
+
+  /* MẪU 25 (Ảnh 3 - 6.jpg): Tràn dọc trái kèm trích dẫn nghiêng trên + Dọc sát đáy phải + LOVE AT FIRST SIGHT */
+  {
+    id: 'mag_25_love_at_first_sight_2p',
+    mode: 'spread',
+    name: 'Mẫu 25 · Love At First Sight (2 Ảnh)',
+    tag: '2 ảnh · 2 dọc',
+    n: 2,
+    bg: '#ffffff',
+    margin: 0,
+    gap: 4,
+    frames: [
+      [0.000, 0.000, 0.500, 1.000],
+      [0.508, 0.285, 0.337, 0.715]
+    ],
+    decos: [
+      {
+        t: 't', s: "\"I'm in love with you, and I'm not in the business of denying myself the simple\npleasure of saying true things. I'm in love with you, and I know that love is just a\nshout into the void, and that oblivion is inevitable, and that we're all doomed and\nthat there will come a day when all our labor has been returned to dust, and I know\nthe sun will swallow the only earth we'll ever have, and I am in love with you.\"",
+        f: '"Plus Jakarta Sans", sans-serif', fs: 3.7, ls: 0.1, lh: 1.48, c: '#52525b', a: 'left', it: true,
+        x: 0.028, y: 0.042, w: 0.445, h: 0.145
+      },
+      {
+        t: 't', s: 'LOVE\nAT\nFIRST\nSIGHT', f: '"Italiana", serif', fs: 12.2, ls: 0.6, lh: 1.02,
+        c: '#3f3f46', a: 'right', runGap: 0.2, x: 0.865, y: 0.768, w: 0.122, h: 0.205,
+        runs: [
+          { s: 'LOVE', f: '"Italiana", serif', fw: '400', fs: 12.2, ls: 0.6, lh: 1.02, c: '#3f3f46', up: true },
+          { s: 'AT', f: '"Italiana", serif', fw: '400', fs: 12.2, ls: 0.6, lh: 1.02, c: '#3f3f46', up: true },
+          { s: 'FIRST', f: '"Italiana", serif', fw: '400', fs: 12.2, ls: 0.6, lh: 1.02, c: '#3f3f46', up: true },
+          { s: 'SIGHT', f: '"Italiana", serif', fw: '400', fs: 12.2, ls: 0.6, lh: 1.02, c: '#3f3f46', up: true }
+        ]
+      }
+    ]
+  },
+
+  /* MẪU 26 (Ảnh 4 - 9.jpg): Tràn dọc 60% trái có chữ ký kép + Viền dọc Gold + CELEB RATING romance + Dọc phải */
+  {
+    id: 'mag_26_celeb_rating_romance_2p',
+    mode: 'spread',
+    name: 'Mẫu 26 · Celeb Rating Romance & All My Love (2 Ảnh)',
+    tag: '2 ảnh · 2 dọc + Viền Gold',
+    n: 2,
+    bg: '#ffffff',
+    margin: 0,
+    gap: 4,
+    frames: [
+      [0.000, 0.000, 0.594, 1.000],
+      [0.615, 0.174, 0.374, 0.826]
+    ],
+    decos: [
+      { t: 'g', gid: 'gfx_gold_spine_bar', name: 'Đường viền dọc Gold', x: 0.594, y: 0.000, w: 0.006, h: 1.000, op: 1 },
+      {
+        t: 't', s: 'CELEB\nRATING', f: '"Montserrat", sans-serif', fs: 3.6, ls: 1.4, lh: 1.2,
+        c: '#18181b', a: 'left', runGap: 0.3, x: 0.618, y: 0.068, w: 0.120, h: 0.036,
+        runs: [
+          { s: 'CELEB', f: '"Montserrat", sans-serif', fw: '700', fs: 3.6, ls: 1.4, lh: 1.2, c: '#18181b', up: true },
+          { s: 'RATING', f: '"Montserrat", sans-serif', fw: '700', fs: 3.6, ls: 1.4, lh: 1.2, c: '#18181b', up: true }
+        ]
+      },
+      {
+        t: 't', s: 'romance', f: '"La Belle Aurore", cursive', fs: 15.0, ls: 0.2, lh: 1.0,
+        c: '#8c6d46', a: 'left', x: 0.614, y: 0.102, w: 0.220, h: 0.056
+      },
+      {
+        t: 't', s: 'all my love', f: '"Mr De Haviland", cursive', fs: 22.0, ls: 0.3, lh: 1.0,
+        c: '#ffffff', a: 'left', op: 0.95, x: 0.035, y: 0.725, w: 0.310, h: 0.145
+      },
+      {
+        t: 't', s: 'all my life', f: '"Mr De Haviland", cursive', fs: 22.0, ls: 0.3, lh: 1.0,
+        c: '#ffffff', a: 'left', op: 0.95, x: 0.125, y: 0.785, w: 0.330, h: 0.155
+      }
+    ]
+  },
+
+  /* MẪU 27 (Ảnh 5 - 10.jpg): Vệt cọ xám + It was always you + 1 dọc trái + 2 dọc xếp chồng giữa + Tràn dọc phải */
+  {
+    id: 'mag_27_it_was_always_you_4p',
+    mode: 'spread',
+    name: 'Mẫu 27 · It Was Always You (4 Ảnh)',
+    tag: '4 ảnh · 4 dọc',
+    n: 4,
+    bg: '#ffffff',
+    margin: 0,
+    gap: 4,
+    frames: [
+      [0.006, 0.246, 0.304, 0.619],
+      [0.315, 0.081, 0.184, 0.390],
+      [0.315, 0.475, 0.184, 0.390],
+      [0.504, 0.000, 0.496, 1.000]
+    ],
+    decos: [
+      { t: 'g', under: true, gid: 'gfx_brush_grey', name: 'Vệt cọ Xám khói (Always You)', x: 0.010, y: 0.062, w: 0.296, h: 0.095, op: 0.95 },
+      {
+        t: 't', s: 'It was always you', f: '"Alex Brush", cursive', fs: 13.5, ls: 0.2, lh: 1.05,
+        c: '#18181b', a: 'center', x: 0.025, y: 0.086, w: 0.265, h: 0.052
+      },
+      {
+        t: 't', s: 'From this day forward, we begin a new\nchapter of our lives, hand in hand, heart\nto heart.',
+        f: '"La Belle Aurore", cursive', fs: 4.5, ls: 0.15, lh: 1.25, c: '#3f3f46', a: 'center',
+        x: 0.010, y: 0.152, w: 0.296, h: 0.072
+      }
+    ]
+  },
+
+  /* MẪU 28 (Ảnh 6 - 11.jpg): Tràn dọc trái + Dọc lớn sát đỉnh phải + YOU'RE my Queen */
+  {
+    id: 'mag_28_youre_my_queen_2p',
+    mode: 'spread',
+    name: "Mẫu 28 · You're My Queen Minimal (2 Ảnh)",
+    tag: '2 ảnh · 2 dọc',
+    n: 2,
+    bg: '#ffffff',
+    margin: 0,
+    gap: 4,
+    frames: [
+      [0.000, 0.000, 0.500, 1.000],
+      [0.523, 0.000, 0.453, 0.903]
+    ],
+    decos: [
+      {
+        t: 't', s: 'YOU’RE my Queen', f: '"Cormorant Garamond", serif', fs: 8.6, ls: 1.0, lh: 1.1,
+        c: '#27272a', a: 'center', fw: '500', x: 0.580, y: 0.935, w: 0.340, h: 0.042
+      }
+    ]
+  },
+
+  /* MẪU 29 (Ảnh 7 - 12.jpg): Tràn dọc trái + Love of flowey + 1 dọc vừa & 2 dọc nhỏ xếp chồng phải + Trích dẫn đáy */
+  {
+    id: 'mag_29_love_of_flowey_4p',
+    mode: 'spread',
+    name: 'Mẫu 29 · Love Of Flowey Editorial (4 Ảnh)',
+    tag: '4 ảnh · 4 dọc',
+    n: 4,
+    bg: '#ffffff',
+    margin: 0,
+    gap: 4,
+    frames: [
+      [0.000, 0.000, 0.500, 1.000],
+      [0.510, 0.221, 0.319, 0.646],
+      [0.831, 0.135, 0.160, 0.363],
+      [0.831, 0.502, 0.160, 0.363]
+    ],
+    decos: [
+      {
+        t: 't', s: 'Love of flowey', f: '"La Belle Aurore", cursive', fs: 16.5, ls: 0.2, lh: 1.05,
+        c: '#18181b', a: 'center', x: 0.515, y: 0.095, w: 0.310, h: 0.115
+      },
+      {
+        t: 't', s: 'True love is not about freedom alone, but about choosing to be bound together,\nwillingly, endlessly, and joyfully.',
+        f: '"Plus Jakarta Sans", sans-serif', fs: 3.7, ls: 0.1, lh: 1.35, c: '#27272a', a: 'center',
+        x: 0.510, y: 0.885, w: 0.480, h: 0.045
+      }
+    ]
+  },
+
+  /* MẪU 30 (Ảnh 8 - 15.jpg): Tràn dọc trái + 3 khung phải chừa góc trắng trên-giữa cho SAVE the DATE */
+  {
+    id: 'mag_30_save_the_date_4p',
+    mode: 'spread',
+    name: 'Mẫu 30 · Save The Date Collage (4 Ảnh)',
+    tag: '4 ảnh · 1 dọc 3 vuông',
+    n: 4,
+    bg: '#ffffff',
+    margin: 0,
+    gap: 4,
+    frames: [
+      [0.000, 0.000, 0.500, 1.000],
+      [0.757, 0.000, 0.243, 0.496],
+      [0.502, 0.499, 0.253, 0.501],
+      [0.757, 0.499, 0.243, 0.501]
+    ],
+    decos: [
+      {
+        t: 't', s: 'SAVE\n     the\nDATE', f: '"Italiana", serif', fs: 19.5, ls: 1.2, lh: 1.0,
+        c: '#18181b', a: 'center', runGap: 1.0, x: 0.515, y: 0.065, w: 0.225, h: 0.365,
+        runs: [
+          { s: 'SAVE', f: '"Italiana", serif', fw: '400', fs: 19.5, ls: 1.2, lh: 1.0, c: '#18181b', up: true },
+          { s: '     the', f: '"Alex Brush", cursive', fw: '400', fs: 15.0, ls: 0.2, lh: 0.95, c: '#27272a' },
+          { s: 'DATE', f: '"Italiana", serif', fw: '400', fs: 19.5, ls: 1.2, lh: 1.0, c: '#18181b', up: true }
+        ]
+      }
+    ]
+  },
+
+  /* MẪU 31 (Ảnh 9 - U-N_09.jpg): Listen TO MY HEARTBEAT + 2 dọc so le trái + Trích dẫn + Tràn dọc phải */
+  {
+    id: 'mag_31_listen_heartbeat_3p',
+    mode: 'spread',
+    name: 'Mẫu 31 · Listen To My Heartbeat (3 Ảnh)',
+    tag: '3 ảnh · 3 dọc so le',
+    n: 3,
+    bg: '#ffffff',
+    margin: 0,
+    gap: 4,
+    frames: [
+      [0.010, 0.340, 0.237, 0.502],
+      [0.252, 0.160, 0.239, 0.501],
+      [0.499, 0.000, 0.501, 1.000]
+    ],
+    decos: [
+      {
+        t: 't', s: 'Listen\nTO MY HEARTBEAT', f: '"Alex Brush", cursive', fs: 21.0, ls: 0.3, lh: 1.0,
+        c: '#9e866e', a: 'center', runGap: 0.5, x: 0.015, y: 0.195, w: 0.225, h: 0.125,
+        runs: [
+          { s: 'Listen', f: '"Alex Brush", cursive', fw: '400', fs: 21.0, ls: 0.3, lh: 1.0, c: '#9e866e' },
+          { s: 'TO MY HEARTBEAT', f: '"Cormorant Garamond", serif', fw: '500', fs: 6.2, ls: 0.8, lh: 1.15, c: '#3d352e', up: true }
+        ]
+      },
+      {
+        t: 't', s: "EVERYTHING TURNS BRIGHT\nWHEN YOU SMILE\nCUZ YOU'LL ALWAYS BE THE\nSUNSHINE... IN MY HEART",
+        f: '"Cormorant Garamond", serif', fs: 4.5, ls: 0.6, lh: 1.48, c: '#3f3f46', a: 'left', fw: '500', up: true,
+        x: 0.252, y: 0.678, w: 0.240, h: 0.135
+      }
+    ]
+  },
+
+  /* MẪU 32 (Ảnh 10 - U-N_10.jpg): 3 panel dọc hàng trên + loving mood AROUND YOU / CLOSE TO MY HEART + 2 bài thơ nhỏ */
+  {
+    id: 'mag_32_loving_mood_around_you_3p',
+    mode: 'spread',
+    name: 'Mẫu 32 · Loving Mood Around You (3 Ảnh)',
+    tag: '3 ảnh · 3 panel dọc',
+    n: 3,
+    bg: '#ffffff',
+    margin: 0,
+    gap: 4,
+    frames: [
+      [0.000, 0.056, 0.332, 0.711],
+      [0.334, 0.056, 0.332, 0.711],
+      [0.668, 0.056, 0.332, 0.711]
+    ],
+    decos: [
+      {
+        t: 't', s: "It's a miracle\nJust like the sunshine\nmakes the flower grow",
+        f: '"Montserrat", sans-serif', fs: 3.4, ls: 0.3, lh: 1.42, c: '#3f3f46', a: 'left',
+        x: 0.075, y: 0.865, w: 0.155, h: 0.068
+      },
+      {
+        t: 't', s: 'loving   mood\nAROUND YOU', f: '"La Belle Aurore", cursive', fs: 13.5, ls: 0.4, lh: 1.0,
+        c: '#7c5b43', a: 'center', runGap: 0.4, x: 0.380, y: 0.805, w: 0.240, h: 0.115,
+        runs: [
+          { s: 'loving   mood', f: '"La Belle Aurore", cursive', fw: '400', fs: 13.5, ls: 0.4, lh: 1.0, c: '#7c5b43' },
+          { s: 'AROUND YOU', f: '"Italiana", serif', fw: '400', fs: 17.5, ls: 1.4, lh: 1.02, c: '#856246', up: true }
+        ]
+      },
+      { t: 'g', gid: 'gfx_hairline_h', name: 'Đường kẻ ngang mảnh', x: 0.425, y: 0.928, w: 0.150, h: 0.004, op: 0.85 },
+      {
+        t: 't', s: 'CLOSE TO MY HEART', f: '"Montserrat", sans-serif', fs: 4.2, ls: 1.6, lh: 1.1,
+        c: '#7c5b43', a: 'center', fw: '500', up: true, x: 0.400, y: 0.942, w: 0.200, h: 0.025
+      },
+      {
+        t: 't', s: '"You think you\'re\none of millions\nbut you\'re one in\na million to me."',
+        f: '"Montserrat", sans-serif', fs: 3.4, ls: 0.3, lh: 1.42, c: '#3f3f46', a: 'right',
+        x: 0.775, y: 0.865, w: 0.155, h: 0.082
+      }
+    ]
+  }
+];
+
+
+/* =====================================================================
+   2B. BỘ MẪU BÌA ALBUM CHUYÊN BIỆT (BÌA SAU TRÁI + GÁY + BÌA TRƯỚC PHẢI)
+   ===================================================================== */
+const COVER_TEMPLATES = [
+  {
+    id: 'cv_00_traditional_calla',
+    cat: 'minimal',
+    name: 'Mẫu Bìa Truyền Thống 01 · Bìa Trái Trống (Kèm Logo) + Bìa Phải Save The Date',
+    tag: 'Truyền thống · Trái trống',
+    bg: '#ffffff',
+    frames: [
+      [0.504, 0.000, 0.496, 1.000]
+    ],
+    decos: [
+      { t: 'g', gid: 'gfx_calla_emblem', name: 'Logo Calla Studio Gold', x: 0.194, y: 0.185, w: 0.112, h: 0.175, op: 1 },
+      {
+        t: 't', x: 0.130, y: 0.375, w: 0.240, h: 0.085, a: 'center', op: 1, rot: 0, runGap: 0.4,
+        runs: [
+          { s: 'CALLA', f: '"Montserrat", sans-serif', fw: '700', fs: 11.5, ls: 1.6, lh: 1.05, c: '#b6984c', up: true },
+          { s: 'STUDIO', f: '"Montserrat", sans-serif', fw: '500', fs: 4.4, ls: 1.8, lh: 1.15, c: '#b6984c', up: true }
+        ]
+      },
+      {
+        t: 't', x: 0.110, y: 0.482, w: 0.280, h: 0.032, a: 'center', op: 0.95, rot: 0, runGap: 0.3,
+        runs: [
+          { s: 'STUDIO TOP 1 AT VUNG TAU', f: '"Montserrat", sans-serif', fw: '400', fs: 4.5, ls: 0.8, lh: 1.2, c: '#c4ab68', up: true }
+        ]
+      },
+      { t: 'g', gid: 'gfx_gold_hairline_h', name: 'Đường kẻ ngang Gold', x: 0.125, y: 0.548, w: 0.250, h: 0.004, op: 0.9 },
+      {
+        t: 't', x: 0.085, y: 0.585, w: 0.330, h: 0.115, a: 'center', op: 0.95, rot: 0, runGap: 1.2,
+        runs: [
+          { s: 'Tel: 09 0678 0679  |  0909 28 6565', f: '"Montserrat", sans-serif', fw: '500', fs: 4.0, ls: 0.4, lh: 1.3, c: '#c4ab68' },
+          { s: 'FB: CALLA Studio', f: '"Montserrat", sans-serif', fw: '400', fs: 3.9, ls: 0.4, lh: 1.3, c: '#c4ab68' },
+          { s: 'Add: 44 Phạm Hồng Thái - P7 - TP. Vũng Tàu', f: '"Montserrat", sans-serif', fw: '400', fs: 3.9, ls: 0.3, lh: 1.3, c: '#c4ab68' }
+        ]
+      },
+      {
+        t: 't', x: 0.560, y: 0.026, w: 0.385, h: 0.135, a: 'center', op: 1, rot: 0, runGap: 0.9,
+        runs: [
+          { s: 'SAVE THE DATE', f: '"Cinzel", serif', fw: '400', fs: 5.0, ls: 2.2, lh: 1.15, c: '#27272a', up: true },
+          { s: 'Tuấn Vũ & Thy Tình', f: '"Alex Brush", cursive', fw: '400', fs: 13.5, ls: 0.2, lh: 1.05, c: '#18181b' },
+          { s: '20/12/2026 DL  |  12/11/2026 ÂL', f: '"Cormorant Garamond", serif', fw: '500', fs: 4.6, ls: 0.8, lh: 1.15, c: '#27272a', up: true }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'cv_00b_traditional_blank_left',
+    cat: 'minimal',
+    name: 'Mẫu Bìa Truyền Thống 02 · Nửa Trái Trống Hoàn Toàn + Save The Date',
+    tag: 'Truyền thống · 100% trống trái',
+    bg: '#ffffff',
+    frames: [
+      [0.504, 0.000, 0.496, 1.000]
+    ],
+    decos: [
+      {
+        t: 't', x: 0.560, y: 0.026, w: 0.385, h: 0.135, a: 'center', op: 1, rot: 0, runGap: 0.9,
+        runs: [
+          { s: 'SAVE THE DATE', f: '"Cinzel", serif', fw: '400', fs: 5.0, ls: 2.2, lh: 1.15, c: '#27272a', up: true },
+          { s: 'Tuấn Vũ & Thy Tình', f: '"Alex Brush", cursive', fw: '400', fs: 13.5, ls: 0.2, lh: 1.05, c: '#18181b' },
+          { s: '20/12/2026 DL  |  12/11/2026 ÂL', f: '"Cormorant Garamond", serif', fw: '500', fs: 4.6, ls: 0.8, lh: 1.15, c: '#27272a', up: true }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'cv_01_dual_classic',
+    cat: 'dual',
+    name: 'Mẫu Bìa 01 · Bìa Sau Trái (1 Ảnh) + Bìa Trước UN · Save The Date',
+    tag: '2 mặt · Trái + Phải',
+    bg: '#2b2623',
+    frames: [
+      [0.065, 0.140, 0.350, 0.720],
+      [0.515, 0.000, 0.485, 1.000]
+    ],
+    decos: [
+      {
+        t: 't', x: 0.100, y: 0.885, w: 0.280, h: 0.045, a: 'center', op: 0.85, rot: 0, runGap: 0.6,
+        runs: [
+          { s: 'THE WEDDING COLLECTION · 2026', f: '"Montserrat", sans-serif', fw: '400', fs: 4.5, ls: 2.0, lh: 1.2, c: '#d6cfc7', up: true }
+        ]
+      },
+      {
+        t: 't', x: 0.555, y: 0.610, w: 0.405, h: 0.290, a: 'center', op: 1, rot: 0, runGap: 1.4,
+        runs: [
+          { s: 'UN', f: '"Alex Brush", cursive', fw: '400', fs: 24, ls: -1.0, lh: 0.95, c: '#ffffff' },
+          { s: 'SAVE THE DATE', f: '"Cinzel", serif', fw: '400', fs: 6.2, ls: 3.4, lh: 1.2, c: '#ffffff', up: true },
+          { s: 'MINH ỨNG & HỒNG NHUNG', f: '"Montserrat", sans-serif', fw: '300', fs: 11.2, ls: 1.4, lh: 1.2, c: '#ffffff', up: true },
+          { s: 'Always and forever', f: '"La Belle Aurore", cursive', fw: '400', fs: 12.5, ls: 0.6, lh: 1.15, c: '#ffffff' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'cv_02_love_editorial',
+    cat: 'dual',
+    name: 'Mẫu Bìa 02 · Bìa Sau Trái Tràn Viền + Bìa Trước LO / VE · forever love',
+    tag: '2 mặt · Full Bleed',
+    bg: '#3a3532',
+    frames: [
+      [0.000, 0.000, 0.485, 1.000],
+      [0.515, 0.000, 0.485, 1.000]
+    ],
+    decos: [
+      {
+        t: 't', x: 0.555, y: 0.540, w: 0.405, h: 0.380, a: 'center', op: 1, rot: 0, runGap: 0.9,
+        runs: [
+          { s: 'LO  ', f: '"Bodoni Moda", serif', fw: '400', fs: 21, ls: 1.0, lh: 0.88, c: '#ffffff', up: true },
+          { s: '  VE', f: '"Bodoni Moda", serif', fw: '400', fs: 21, ls: 1.0, lh: 0.88, c: '#ffffff', up: true, slash: true },
+          { s: 'forever love', f: '"La Belle Aurore", cursive', fw: '400', fs: 15, ls: 1.2, lh: 0.95, c: '#ffffff' },
+          { s: '//', f: '"Montserrat", sans-serif', fw: '300', fs: 6.5, ls: 1.0, lh: 1.1, c: '#ffffff' },
+          { s: '“There is no pretending,\nI love you, and I will love you until I die,\nand if there is life after that,\nI’ll love you then.”', f: '"Cormorant Garamond", serif', fw: '400', fs: 5.6, ls: 0.3, lh: 1.25, c: '#ffffff' },
+          { s: 'QUY QUANG & KHANH CHI', f: '"Cinzel", serif', fw: '400', fs: 7.6, ls: 2.6, lh: 1.2, c: '#ffffff', up: true }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'cv_03_mica_window',
+    cat: 'window',
+    name: 'Mẫu Bìa 03 · Bìa Mica Sáng · Cửa Sổ Bìa Sau (Trái) & Bìa Trước (Phải)',
+    tag: 'Mica · 2 cửa sổ',
+    bg: '#f7f3eb',
+    frames: [
+      [0.100, 0.170, 0.280, 0.530],
+      [0.600, 0.145, 0.300, 0.545]
+    ],
+    decos: [
+      {
+        t: 't', x: 0.110, y: 0.745, w: 0.260, h: 0.080, a: 'center', op: 0.9, rot: 0, runGap: 0.8,
+        runs: [
+          { s: 'HANDCRAFTED WEDDING EDITION', f: '"Montserrat", sans-serif', fw: '500', fs: 5.2, ls: 1.8, lh: 1.2, c: '#7a6345', up: true },
+          { s: 'EST. 2026', f: '"Cinzel", serif', fw: '400', fs: 5.5, ls: 2.4, lh: 1.2, c: '#8c6d46', up: true }
+        ]
+      },
+      {
+        t: 't', x: 0.570, y: 0.735, w: 0.360, h: 0.155, a: 'center', op: 1, rot: 0, runGap: 1.3,
+        runs: [
+          { s: 'TRĂM NĂM HẠNH PHÚC', f: '"Philosopher", serif', fw: '700', fs: 11.5, ls: 2.4, lh: 1.2, c: '#2c2c2e', b: true, up: true },
+          { s: 'Minh Anh  &  Hoàng Nam', f: '"Cormorant Garamond", serif', fw: '400', fs: 11.0, ls: 1.0, lh: 1.2, c: '#8c6d46', it: true }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'cv_04_dark_gold',
+    cat: 'window',
+    name: 'Mẫu Bìa 04 · Bìa Da/Linen Tối · Khung Ảnh Trái & Ép Kim Gold Phải',
+    tag: 'Da/Linen · Gold',
+    bg: '#18181c',
+    frames: [
+      [0.095, 0.175, 0.290, 0.530],
+      [0.590, 0.140, 0.320, 0.560]
+    ],
+    decos: [
+      {
+        t: 't', x: 0.115, y: 0.750, w: 0.250, h: 0.065, a: 'center', op: 0.85, rot: 0, runGap: 0.8,
+        runs: [
+          { s: 'LIMITED LUXURY EDITION', f: '"Montserrat", sans-serif', fw: '400', fs: 5.0, ls: 2.2, lh: 1.2, c: '#a1a1aa', up: true }
+        ]
+      },
+      {
+        t: 't', x: 0.570, y: 0.740, w: 0.360, h: 0.150, a: 'center', op: 1, rot: 0, runGap: 1.3,
+        runs: [
+          { s: 'ETERNAL LOVE', f: '"Cinzel", serif', fw: '400', fs: 13.5, ls: 3.0, lh: 1.2, c: '#e5c17b', up: true },
+          { s: '28  .  11  .  2026', f: '"Montserrat", sans-serif', fw: '400', fs: 7.2, ls: 2.8, lh: 1.2, c: '#e4e4e7' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'cv_05_back2_front1',
+    cat: 'dual',
+    name: 'Mẫu Bìa 05 · Bìa Sau 2 Khung Dọc (Trái) + Bìa Trước Tràn Ảnh (Phải)',
+    tag: '3 ảnh · 2 Sau + 1 Trước',
+    bg: '#f6f3ec',
+    frames: [
+      [0.055, 0.150, 0.185, 0.580],
+      [0.255, 0.150, 0.185, 0.580],
+      [0.515, 0.000, 0.485, 1.000]
+    ],
+    decos: [
+      {
+        t: 't', x: 0.080, y: 0.775, w: 0.335, h: 0.075, a: 'center', op: 0.9, rot: 0, runGap: 0.8,
+        runs: [
+          { s: 'OUR LOVE STORY · VOL. 01', f: '"Cinzel", serif', fw: '400', fs: 6.4, ls: 2.2, lh: 1.2, c: '#57534e', up: true }
+        ]
+      },
+      {
+        t: 't', x: 0.565, y: 0.110, w: 0.385, h: 0.150, a: 'center', op: 1, rot: 0, runGap: 1.3,
+        runs: [
+          { s: 'OUR LOVE STORY', f: '"Cinzel", serif', fw: '400', fs: 13.0, ls: 3.0, lh: 1.2, c: '#ffffff', up: true },
+          { s: 'FOREVER BEGINS TODAY · 2026', f: '"Montserrat", sans-serif', fw: '400', fs: 6.2, ls: 2.4, lh: 1.2, c: '#f5efe6', up: true }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'cv_06_fullwrap_un',
+    cat: 'minimal',
+    name: 'Mẫu Bìa 06 · Toàn Cảnh Tràn Hai Mặt (Full Wrap) + Monogram UN',
+    tag: 'Toàn cảnh · Full Wrap',
+    bg: '#2b2623',
+    frames: [
+      [0.000, 0.000, 1.000, 1.000]
+    ],
+    decos: [
+      {
+        t: 't', x: 0.555, y: 0.620, w: 0.405, h: 0.280, a: 'center', op: 1, rot: 0, runGap: 1.4,
+        runs: [
+          { s: 'UN', f: '"Alex Brush", cursive', fw: '400', fs: 24, ls: -1.0, lh: 0.95, c: '#ffffff' },
+          { s: 'SAVE THE DATE', f: '"Cinzel", serif', fw: '400', fs: 6.2, ls: 3.4, lh: 1.2, c: '#ffffff', up: true },
+          { s: 'MINH ỨNG & HỒNG NHUNG', f: '"Montserrat", sans-serif', fw: '300', fs: 11.2, ls: 1.4, lh: 1.2, c: '#ffffff', up: true },
+          { s: 'Always and forever', f: '"La Belle Aurore", cursive', fw: '400', fs: 12.5, ls: 0.6, lh: 1.15, c: '#ffffff' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'cv_07_korean_minimal',
+    cat: 'window',
+    name: 'Mẫu Bìa 07 · Hàn Quốc Tối Giản · Bìa Sau Trái Nhỏ + Bìa Trước Vogue',
+    tag: 'Hàn Quốc · Minimal',
+    bg: '#f5f2eb',
+    frames: [
+      [0.115, 0.220, 0.250, 0.460],
+      [0.560, 0.080, 0.380, 0.670]
+    ],
+    decos: [
+      {
+        t: 't', x: 0.560, y: 0.785, w: 0.380, h: 0.135, a: 'center', op: 1, rot: 0, runGap: 1.0,
+        runs: [
+          { s: 'THE WEDDING ISSUE · VOL. 01', f: '"Montserrat", sans-serif', fw: '500', fs: 5.5, ls: 2.4, lh: 1.2, c: '#8c6d46', up: true },
+          { s: 'TIMELESS LOVE', f: '"Bodoni Moda", serif', fw: '500', fs: 14.5, ls: 1.6, lh: 1.1, c: '#18181b', up: true }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'cv_08_symmetric_gallery',
+    cat: 'dual',
+    name: 'Mẫu Bìa 08 · Đối Xứng Bìa Sau (Trái) & Bìa Trước (Phải) Viền Rộng',
+    tag: '2 mặt · Đối xứng',
+    bg: '#ffffff',
+    frames: [
+      [0.055, 0.095, 0.390, 0.810],
+      [0.555, 0.095, 0.390, 0.810]
+    ],
+    decos: [
+      {
+        t: 't', x: 0.590, y: 0.760, w: 0.320, h: 0.115, a: 'center', op: 0.96, rot: 0, runGap: 1.0,
+        runs: [
+          { s: 'JUST THE TWO OF US', f: '"Cinzel", serif', fw: '500', fs: 8.5, ls: 2.4, lh: 1.2, c: '#ffffff', up: true },
+          { s: '28 . 11 . 2026', f: '"Montserrat", sans-serif', fw: '400', fs: 6.0, ls: 2.2, lh: 1.2, c: '#f4f4f5' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'cv_09_back_full_front_card',
+    cat: 'minimal',
+    name: 'Mẫu Bìa 09 · Bìa Sau Tràn Viền (Trái) + Bìa Trước Khung Nổi & Chữ Ký',
+    tag: '2 mặt · Nghệ thuật',
+    bg: '#eee9df',
+    frames: [
+      [0.000, 0.000, 0.485, 1.000],
+      [0.590, 0.130, 0.320, 0.550]
+    ],
+    decos: [
+      {
+        t: 't', x: 0.570, y: 0.720, w: 0.360, h: 0.175, a: 'center', op: 1, rot: 0, runGap: 1.1,
+        runs: [
+          { s: 'Together Forever', f: '"Great Vibes", cursive', fw: '400', fs: 21.0, ls: 0.4, lh: 1.05, c: '#27272a' },
+          { s: 'THE WEDDING ALBUM · 2026', f: '"Montserrat", sans-serif', fw: '500', fs: 5.8, ls: 2.4, lh: 1.2, c: '#7a6345', up: true }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'cv_10_clean_canvas',
+    cat: 'minimal',
+    name: 'Mẫu Bìa 10 · Bìa Trống Tự Do (Sẵn Khung Bìa Sau Trái & Bìa Trước Phải)',
+    tag: 'Tự do · 2 khung sẵn',
+    bg: '#f7f3eb',
+    frames: [
+      [0.065, 0.110, 0.360, 0.780],
+      [0.575, 0.110, 0.360, 0.780]
+    ],
+    decos: []
+  }
+];
+
+const COVER_STOCK_TEXTS = [
+  {
+    paper: 'light', cat: 'Bìa Truyền Thống · Save The Date', lb: 'SAVE THE DATE · Tuấn Vũ & Thy Tình · 20/12/2026',
+    s: 'SAVE THE DATE\nTuấn Vũ & Thy Tình\n20/12/2026 DL  |  12/11/2026 ÂL', runGap: 0.9,
+    runs: [
+      { s: 'SAVE THE DATE', f: '"Cinzel", serif', fw: '400', fs: 6.2, ls: 2.4, lh: 1.15, c: '#27272a', up: true },
+      { s: 'Tuấn Vũ & Thy Tình', f: '"Alex Brush", cursive', fw: '400', fs: 16.5, ls: 0.2, lh: 1.05, c: '#18181b' },
+      { s: '20/12/2026 DL  |  12/11/2026 ÂL', f: '"Cormorant Garamond", serif', fw: '500', fs: 5.5, ls: 0.9, lh: 1.15, c: '#27272a', up: true }
+    ]
+  },
+  {
+    paper: 'dark', cat: 'Bìa Trước · Monogram UN', lb: 'UN · SAVE THE DATE · MINH ỨNG & HỒNG NHUNG',
+    s: 'UN\nSAVE THE DATE\nMINH ỨNG & HỒNG NHUNG\nAlways and forever', runGap: 1.4,
+    runs: [
+      { s: 'UN', f: '"Alex Brush", cursive', fw: '400', fs: 24, ls: -1.0, lh: 0.95, c: '#ffffff' },
+      { s: 'SAVE THE DATE', f: '"Cinzel", serif', fw: '400', fs: 6.2, ls: 3.4, lh: 1.2, c: '#ffffff', up: true },
+      { s: 'MINH ỨNG & HỒNG NHUNG', f: '"Montserrat", sans-serif', fw: '300', fs: 11.2, ls: 1.4, lh: 1.2, c: '#ffffff', up: true },
+      { s: 'Always and forever', f: '"La Belle Aurore", cursive', fw: '400', fs: 12.5, ls: 0.6, lh: 1.15, c: '#ffffff' }
+    ]
+  },
+  {
+    paper: 'dark', cat: 'Bìa Trước · LO / VE Editorial', lb: 'LO / VE · forever love · QUY QUANG & KHANH CHI',
+    s: 'LO  \n  VE\nforever love\n//\n“There is no pretending,\nI love you, and I will love you until I die,\nand if there is life after that,\nI’ll love you then.”\nQUY QUANG & KHANH CHI', runGap: 0.9,
+    runs: [
+      { s: 'LO  ', f: '"Bodoni Moda", serif', fw: '400', fs: 21, ls: 1.0, lh: 0.88, c: '#ffffff', up: true },
+      { s: '  VE', f: '"Bodoni Moda", serif', fw: '400', fs: 21, ls: 1.0, lh: 0.88, c: '#ffffff', up: true, slash: true },
+      { s: 'forever love', f: '"La Belle Aurore", cursive', fw: '400', fs: 15, ls: 1.2, lh: 0.95, c: '#ffffff' },
+      { s: '//', f: '"Montserrat", sans-serif', fw: '300', fs: 6.5, ls: 1.0, lh: 1.1, c: '#ffffff' },
+      { s: '“There is no pretending,\nI love you, and I will love you until I die,\nand if there is life after that,\nI’ll love you then.”', f: '"Cormorant Garamond", serif', fw: '400', fs: 5.6, ls: 0.3, lh: 1.25, c: '#ffffff' },
+      { s: 'QUY QUANG & KHANH CHI', f: '"Cinzel", serif', fw: '400', fs: 7.6, ls: 2.6, lh: 1.2, c: '#ffffff', up: true }
+    ]
+  },
+  {
+    paper: 'light', cat: 'Bìa Trước · Vogue Edition', lb: 'THE WEDDING ALBUM · VOL. 01',
+    s: 'THE WEDDING ALBUM\nVOL. 01 · TIMELESS LOVE', runGap: 1.3,
+    runs: [
+      { s: 'THE WEDDING ALBUM', f: '"Bodoni Moda", serif', fw: '500', fs: 14, ls: 2.2, lh: 1.15, c: '#1a1a1a', up: true },
+      { s: 'VOL. 01  ·  TIMELESS LOVE', f: '"Montserrat", sans-serif', fw: '400', fs: 7.0, ls: 2.8, lh: 1.2, c: '#8c6d46', up: true }
+    ]
+  },
+  {
+    paper: 'dark', cat: 'Bìa Trước · Ép Kim Gold', lb: 'OUR LOVE STORY · Tên Cô Dâu Chú Rể',
+    s: 'OUR LOVE STORY\nMinh Anh & Hoàng Nam', runGap: 1.3,
+    runs: [
+      { s: 'OUR LOVE STORY', f: '"Cinzel", serif', fw: '400', fs: 12, ls: 3.0, lh: 1.2, c: '#e5c17b', up: true },
+      { s: 'Minh Anh & Hoàng Nam', f: '"Great Vibes", cursive', fw: '400', fs: 20, ls: 0.4, lh: 1.15, c: '#ffffff' }
+    ]
+  },
+  {
+    paper: 'light', cat: 'Bìa Trước · Việt hóa Sang Trọng', lb: 'TRĂM NĂM HẠNH PHÚC · 28.11.2026',
+    s: 'TRĂM NĂM HẠNH PHÚC\n28 . 11 . 2026', runGap: 1.2,
+    runs: [
+      { s: 'TRĂM NĂM HẠNH PHÚC', f: '"Philosopher", serif', fw: '700', fs: 12.5, ls: 2.4, lh: 1.2, c: '#2b2118', b: true, up: true },
+      { s: '28  .  11  .  2026', f: '"Playfair Display", serif', fw: '400', fs: 9.5, ls: 2.6, lh: 1.2, c: '#8c6d46' }
+    ]
+  },
+  {
+    paper: 'light', cat: 'Bìa Sau (Trái) · Tem Đóng Sách', lb: 'LIMITED EDITION · HANDCRAFTED',
+    s: 'LIMITED EDITION · 2026\nCRAFTED WITH LOVE', runGap: 1.0,
+    runs: [
+      { s: 'LIMITED EDITION · 2026', f: '"Montserrat", sans-serif', fw: '400', fs: 6.2, ls: 2.4, lh: 1.2, c: '#555555', up: true },
+      { s: 'CRAFTED WITH LOVE', f: '"Cinzel", serif', fw: '400', fs: 8.2, ls: 2.6, lh: 1.2, c: '#8c6d46', up: true }
     ]
   }
 ];
@@ -3079,7 +4034,7 @@ async function createSeparateProject({ name, w, h, pageCount }) {
   S.projId = newId;
   S.name = cleanName;
   S.size = { w: pw, h: ph };
-  S.pages = Array.from({ length: cnt }, () => newPage());
+  S.pages = [...Array.from({ length: cnt }, () => newPage()), newCoverPage()];
   S.cur = 0;
   S.order = [];
   S.cats = [{ id: 'default', name: 'Ảnh chung' }];
@@ -3130,7 +4085,8 @@ async function switchToProject(projId) {
   S.projId = data.id || projId;
   S.name = data.name || 'Album cưới';
   S.size = data.size || { w: 500, h: 350 };
-  S.pages = Array.isArray(data.pages) && data.pages.length ? data.pages : [newPage()];
+  S.pages = Array.isArray(data.pages) && data.pages.length ? data.pages : [];
+  ensureCoverPageExists();
   S.cur = clamp(data.cur || 0, 0, S.pages.length - 1);
   S.cats = Array.isArray(data.cats) && data.cats.length ? data.cats : [{ id: 'default', name: 'Ảnh chung' }];
   S.curCat = data.curCat || 'all';
@@ -3479,7 +4435,61 @@ function setWorkspaceZoom(nextZoom, anchorClient = null) {
    5. QUẢN LÝ TRANG & BỐ CỤC
    ===================================================================== */
 function newPage(ref) {
-  return { id: uid(), bg: ref ? ref.bg : '#ffffff', margin: ref ? ref.margin : 10, gap: ref ? ref.gap : 6, radius: ref ? ref.radius : 0, center: ref ? ref.center : false, tree: null, pick: 0, albKey: null, albIdx: -1, deco: null };
+  const baseRef = (ref && !ref.isCover) ? ref : null;
+  return { id: uid(), isCover: false, bg: baseRef ? baseRef.bg : '#ffffff', margin: baseRef ? baseRef.margin : 10, gap: baseRef ? baseRef.gap : 6, radius: baseRef ? baseRef.radius : 0, center: baseRef ? baseRef.center : false, tree: null, pick: 0, albKey: null, albIdx: -1, deco: null };
+}
+
+function newCoverPage(tpl) {
+  const chosen = tpl || COVER_TEMPLATES[0];
+  const pg = {
+    id: uid(),
+    isCover: true,
+    bg: chosen.bg || '#2b2623',
+    margin: 0,
+    gap: 0,
+    radius: 0,
+    center: false,
+    spineMm: 18,
+    bleedMm: 15,
+    finish: 'fin-mica',
+    showGuides: true,
+    tree: buildTreeFromFrames(chosen.frames, new Array(chosen.frames.length).fill(null), false),
+    pick: -1,
+    albKey: chosen.id,
+    albIdx: -1,
+    deco: cloneMagazineDecos(chosen.decos)
+  };
+  if (Array.isArray(pg.deco)) pg.deco.forEach(d => { if (d && d.t === 't') fitTextBox(d, pg); });
+  return pg;
+}
+
+function getCoverIndex() {
+  if (!Array.isArray(S.pages)) return -1;
+  return S.pages.findIndex(p => p && p.isCover);
+}
+
+function ensureCoverPageExists() {
+  if (!Array.isArray(S.pages)) S.pages = [];
+  const curId = S.pages[S.cur] ? S.pages[S.cur].id : null;
+  const covIdx = S.pages.findIndex(p => p && p.isCover);
+  if (covIdx < 0) {
+    S.pages.push(newCoverPage());
+  } else if (covIdx !== S.pages.length - 1) {
+    const [cov] = S.pages.splice(covIdx, 1);
+    S.pages.push(cov);
+  }
+  const lastIdx = S.pages.length - 1;
+  const cpg = S.pages[lastIdx];
+  cpg.isCover = true;
+  cpg.margin = 0;
+  if (cpg.spineMm === undefined) cpg.spineMm = 18;
+  if (cpg.bleedMm === undefined) cpg.bleedMm = 15;
+  if (!cpg.finish) cpg.finish = 'fin-mica';
+  if (cpg.showGuides === undefined) cpg.showGuides = true;
+  if (curId) {
+    const newCur = S.pages.findIndex(p => p && p.id === curId);
+    if (newCur >= 0) S.cur = newCur;
+  }
 }
 function layoutPage(pg, onLeaf, onSplit) {
   if (!pg || !pg.tree) return;
@@ -4112,26 +5122,32 @@ async function flowPages(ids, modeVal) {
   }
 
   const usedLayoutKeys = new Set();
+  ensureCoverPageExists();
+  const covIdx0 = getCoverIndex();
+  const coverPg = S.pages[covIdx0];
+  const innerRef = S.pages.find(p => !p.isCover) || { bg: '#ffffff', margin: 10, gap: 6, radius: 0, center: false };
   if (isTargetSpreads) {
-    const ref = Object.assign({}, curPg);
     const newPages = chunks.map(ch => {
-      const p = newPage(ref);
+      const p = newPage(innerRef);
       if (ch.length) pickSmartLayout(p, ch, usedLayoutKeys);
       return p;
     });
-    S.pages = newPages;
+    S.pages = [...newPages, coverPg];
     S.cur = 0;
   } else {
-    let start = 0, ins = S.cur + 1;
-    if (!curPg.tree) {
+    let start = 0;
+    let ins = curPg.isCover ? covIdx0 : Math.min(S.cur + 1, covIdx0);
+    if (!curPg.isCover && !curPg.tree) {
       if (chunks[0] && chunks[0].length) pickSmartLayout(curPg, chunks[0], usedLayoutKeys);
       start = 1;
     }
     for (let k = start; k < chunks.length; k++) {
-      const p = newPage(curPg);
+      const p = newPage(curPg.isCover ? innerRef : curPg);
       if (chunks[k].length) pickSmartLayout(p, chunks[k], usedLayoutKeys);
       S.pages.splice(ins++, 0, p);
     }
+    ensureCoverPageExists();
+    if (curPg.isCover && S.pages.length > 1) S.cur = 0;
   }
 
   clearSelection(); S.ts.clear(); S.ak = null; renderAll(); save();
@@ -4143,8 +5159,91 @@ async function flowPages(ids, modeVal) {
   }
 }
 
-async function addPhotosToPage(idx, ids) {
+function dropPhotosOnCover(pg, ids, dropPos = null, targetCellId = null) {
+  const valid = ids.filter(id => S.photos[id]);
+  if (!valid.length) return;
+  pushHistory();
+  animate();
+  if (!pg.tree) {
+    pg.tree = { k: 'f', fr: [] };
+  } else {
+    toFree(pg);
+  }
+
+  // Nếu thả trực tiếp vào 1 khung cụ thể trên Bìa
+  if (targetCellId) {
+    const targetSlot = findLeaf(pg.tree, targetCellId);
+    if (targetSlot) {
+      targetSlot.id = valid[0];
+      delete targetSlot.empty;
+      targetSlot.z = 1; targetSlot.x = 0.5; targetSlot.y = 0.5;
+      S.sel = targetSlot.id;
+      S.selSet = new Set([S.sel]);
+      S.selDeco = null; S.selDecoSet.clear();
+      renderAll(); save();
+      const sideTxt = (targetSlot.fx + targetSlot.fw / 2 < 0.5) ? 'Bìa Sau (trái)' : 'Bìa Trước (phải)';
+      toast('Đã đưa ảnh vào ' + sideTxt + '.');
+      return;
+    }
+  }
+
+  const spineFrac = (pg.spineMm || 18) / Math.max(10, S.size.w);
+  const bleedX = (pg.bleedMm || 15) / Math.max(10, S.size.w);
+  const bleedY = (pg.bleedMm || 15) / Math.max(10, S.size.h);
+
+  const ensureSideFrame = isBackLeft => {
+    const slots = pg.tree.fr;
+    const existingOnSide = slots.find(f => (f.fx + f.fw / 2 < 0.5) === isBackLeft);
+    if (existingOnSide) return existingOnSide;
+    const fx = isBackLeft ? 0.000 : 0.504;
+    const fy = 0.000;
+    const fw = 0.496;
+    const fh = 1.000;
+    const newSlot = { k: 'p', id: '__slot_' + uid(), empty: true, z: 1, x: 0.5, y: 0.5, fx, fy, fw, fh };
+    slots.push(newSlot);
+    return newSlot;
+  };
+
+  if (dropPos && typeof dropPos.x === 'number') {
+    const isLeft = dropPos.x < 0.5;
+    const slot = ensureSideFrame(isLeft);
+    slot.id = valid[0];
+    delete slot.empty;
+    slot.z = 1; slot.x = 0.5; slot.y = 0.5;
+    S.sel = slot.id;
+    S.selSet = new Set([S.sel]);
+    S.selDeco = null; S.selDecoSet.clear();
+    renderAll(); save();
+    toast('Đã đặt ảnh vào ' + (isLeft ? 'Bìa Sau (bên trái)' : 'Bìa Trước (bên phải)') + '.');
+    return;
+  }
+
+  let placed = 0;
+  for (const phId of valid) {
+    let slot = pg.tree.fr.find(f => f.empty);
+    if (!slot) {
+      const hasLeft = pg.tree.fr.some(f => f.fx + f.fw / 2 < 0.5);
+      slot = ensureSideFrame(!hasLeft);
+    }
+    slot.id = phId;
+    delete slot.empty;
+    slot.z = 1; slot.x = 0.5; slot.y = 0.5;
+    S.sel = slot.id;
+    placed++;
+    if (placed >= 2) break;
+  }
+  S.selSet = S.sel ? new Set([S.sel]) : new Set();
+  S.selDeco = null; S.selDecoSet.clear();
+  renderAll(); save();
+  toast('Đã đặt ' + placed + ' ảnh lên Trang Bìa Album.');
+}
+
+async function addPhotosToPage(idx, ids, dropPos = null) {
   const pg = S.pages[idx]; if (!pg) return;
+  if (pg.isCover) {
+    dropPhotosOnCover(pg, ids, dropPos, null);
+    return;
+  }
   const cur = leafIds(pg.tree);
   const incoming = ids.filter(id => S.photos[id] && !cur.includes(id));
   if (!incoming.length) { toast('Những ảnh này đã có trong trang.'); return; }
@@ -4201,7 +5300,10 @@ async function addPhotosToPage(idx, ids) {
         pickSmartLayout(p, ch, usedKeys);
         return p;
       });
-      S.pages.splice(idx + 1, 0, ...np);
+      const covIdx = getCoverIndex();
+      const insPos = covIdx >= 0 ? Math.min(idx + 1, covIdx) : (idx + 1);
+      S.pages.splice(insPos, 0, ...np);
+      ensureCoverPageExists();
       S.cur = idx; clearSelection(); S.ts.clear(); S.ak = null; renderAll(); save();
       toast(`Phát hiện ${groups.length} concept khác nhau — đã tách riêng thành ${allChunks.length} trang chuẩn khung dọc/ngang.`);
       return;
@@ -4224,7 +5326,10 @@ async function addPhotosToPage(idx, ids) {
     const usedKeys = new Set();
     pickSmartLayout(pg, chunks[0], usedKeys);
     const np = chunks.slice(1).map(ch => { const p = newPage(pg); pickSmartLayout(p, ch, usedKeys); return p; });
-    S.pages.splice(idx + 1, 0, ...np);
+    const covIdx = getCoverIndex();
+    const insPos = covIdx >= 0 ? Math.min(idx + 1, covIdx) : (idx + 1);
+    S.pages.splice(insPos, 0, ...np);
+    ensureCoverPageExists();
     toast(`Đã chia thông minh thành ${chunks.length} trang.`);
   }
   S.cur = idx; clearSelection(); S.ts.clear(); S.ak = null; renderAll(); save();
@@ -4507,7 +5612,7 @@ function syncDecoDom(el, d, pg) {
           'text-decoration:' + (r.u ? 'underline' : 'none'),
           'text-transform:' + (r.up ? 'uppercase' : 'none')
         ].join(';');
-        return '<span class="tx-run" data-ri="' + i + '" style="' + esc(st) + '">' + esc(r.s || '') + '</span>';
+        return '<span class="tx-run' + (r.slash ? ' has-slash' : '') + '" data-ri="' + i + '" style="' + esc(st) + '">' + esc(r.s || '') + '</span>';
       }).join('');
     }
     return;
@@ -4965,7 +6070,13 @@ function placeCell(c, lf, x, y, w, h, isMain) {
     if (isMain && !phLbl) {
       const lbl = document.createElement('div');
       lbl.className = 'ph-lbl';
-      lbl.textContent = '＋ Kéo ảnh vào khung';
+      const curPgObj = curPage();
+      if (curPgObj && curPgObj.isCover) {
+        const isLeftHalf = ((x + w / 2) / Math.max(1, sz.w)) < 0.5;
+        lbl.textContent = isLeftHalf ? '＋ Bìa Sau (Trái)\nKéo/thả ảnh vào đây' : '＋ Bìa Trước (Phải)\nKéo/thả ảnh vào đây';
+      } else {
+        lbl.textContent = '＋ Kéo ảnh vào khung';
+      }
       c.appendChild(lbl);
     }
   }
@@ -5002,13 +6113,18 @@ function renderPages() {
     box.innerHTML = '';
     S.pages.forEach((pg, i) => {
       const d = document.createElement('div');
-      d.className = 'pg' + (i === S.cur ? ' on' : '');
-      d.draggable = true; d.dataset.i = i;
+      d.className = 'pg' + (pg.isCover ? ' is-cover' : '') + (i === S.cur ? ' on' : '');
+      d.draggable = !pg.isCover; d.dataset.i = i;
       d.appendChild(miniEl(pg, pg.tree, w));
       const lb = document.createElement('div'); lb.className = 'lb';
       const n = leafIds(pg.tree).length;
       const tot = allSlots(pg.tree).length;
-      lb.textContent = (i + 1) + (n ? ' · ' + n + ' ảnh' : (tot ? ' · ' + tot + ' khung' : ''));
+      if (pg.isCover) {
+        lb.textContent = '📕 Bìa Album' + (n ? ' · ' + n + ' ảnh' : '');
+      } else {
+        const innerNo = i + 1;
+        lb.textContent = innerNo + (n ? ' · ' + n + ' ảnh' : (tot ? ' · ' + tot + ' khung' : ''));
+      }
       d.appendChild(lb);
       box.appendChild(d);
     });
@@ -5024,7 +6140,12 @@ function renderThumbCur() {
     pgEl.replaceChild(nw, old);
     const n = leafIds(pg.tree).length;
     const tot = allSlots(pg.tree).length;
-    pgEl.lastChild.textContent = (S.cur + 1) + (n ? ' · ' + n + ' ảnh' : (tot ? ' · ' + tot + ' khung' : ''));
+    if (pg.isCover) {
+      pgEl.lastChild.textContent = '📕 Bìa Album' + (n ? ' · ' + n + ' ảnh' : '');
+    } else {
+      const innerNo = S.cur + 1;
+      pgEl.lastChild.textContent = innerNo + (n ? ' · ' + n + ' ảnh' : (tot ? ' · ' + tot + ' khung' : ''));
+    }
   }, 80);
 }
 
@@ -5119,8 +6240,42 @@ function renderStage() {
     const hb = mk('hbox'); hb.innerHTML = HND; hb.classList.toggle('sm', rs.w * sc < 90 || rs.h * sc < 90 || !ph0);
   }
 
-  $('.hint', el).style.display = (pg.tree || (pg.deco && pg.deco.length) || S.previewDeco) ? 'none' : '';
-  $('#gutter').style.display = (S.cfg.gutter && S.size.w >= S.size.h * 1.2) ? '' : 'none';
+  const isCov = !!pg.isCover;
+  el.classList.toggle('is-cover', isCov);
+  const finEl = $('#coverFinish');
+  if (finEl) {
+    const finCls = pg.finish || 'fin-mica';
+    finEl.className = 'cover-finish ' + (finCls === 'none' ? '' : finCls);
+  }
+  const gdEl = $('#coverGuides');
+  if (gdEl) {
+    gdEl.classList.toggle('hid', !isCov || pg.showGuides === false);
+    if (isCov) {
+      const bleedMm = pg.bleedMm ?? 15;
+      const spineMm = pg.spineMm ?? 18;
+      const bx = (bleedMm / Math.max(10, sz.w)) * 100;
+      const by = (bleedMm / Math.max(10, sz.h)) * 100;
+      const bleedBox = $('#cgBleed');
+      if (bleedBox) {
+        bleedBox.style.left = bx + '%'; bleedBox.style.top = by + '%';
+        bleedBox.style.width = (100 - 2 * bx) + '%'; bleedBox.style.height = (100 - 2 * by) + '%';
+        bleedBox.dataset.lbl = 'Mép gấp bọc bìa (' + bleedMm + 'mm)';
+      }
+      const spW = (spineMm / Math.max(10, sz.w)) * 100;
+      const spineBox = $('#cgSpine');
+      if (spineBox) {
+        spineBox.style.left = (50 - spW / 2) + '%';
+        spineBox.style.width = spW + '%';
+        spineBox.dataset.lbl = 'GÁY (' + spineMm + 'mm)';
+      }
+      const lblB = $('#lblBack'), lblF = $('#lblFront');
+      if (lblB) { lblB.style.left = (bx + 1.2) + '%'; lblB.style.bottom = (by + 1.2) + '%'; }
+      if (lblF) { lblF.style.right = (bx + 1.2) + '%'; lblF.style.bottom = (by + 1.2) + '%'; }
+    }
+  }
+
+  $('.hint', el).style.display = (isCov || pg.tree || (pg.deco && pg.deco.length) || S.previewDeco) ? 'none' : '';
+  $('#gutter').style.display = (!isCov && S.cfg.gutter && S.size.w >= S.size.h * 1.2) ? '' : 'none';
 }
 
 let rq = 0;
@@ -5128,21 +6283,61 @@ function requestStage() { if (rq) return; rq = requestAnimationFrame(() => { rq 
 
 function renderProps() {
   const pg = curPage(); if (!pg) return;
-  $('#pgNo').textContent = $('#tbPg').textContent = (S.cur + 1) + ' / ' + S.pages.length;
+  const isCov = !!pg.isCover;
+  const totalInner = S.pages.filter(p => !p.isCover).length;
+  if (isCov) {
+    $('#pgNo').textContent = 'Trang Bìa (Cuối)';
+    $('#tbPg').textContent = '📕 Bìa Album · ' + totalInner + ' trang ruột';
+  } else {
+    const innerNo = S.cur + 1;
+    $('#pgNo').textContent = $('#tbPg').textContent = 'Trang ' + innerNo + ' / ' + totalInner;
+  }
+
+  // Đồng bộ nút điều hướng Bìa / Ruột trên Header
+  const navCov = $('#navCoverBtn'), navInn = $('#navInnerBtn');
+  if (navCov) navCov.classList.toggle('on', isCov);
+  if (navInn) navInn.classList.toggle('on', !isCov);
+
+  // Bảng thông số kỹ thuật Bìa Album
+  const covSec = $('#coverPropSec');
+  if (covSec) {
+    covSec.hidden = !isCov;
+    if (isCov) {
+      const sp = pg.spineMm ?? 18, bl = pg.bleedMm ?? 15, fin = pg.finish || 'fin-mica';
+      $('#rCovSpine').value = sp; $('#vCovSpine').textContent = sp + ' mm';
+      $('#rCovBleed').value = bl; $('#vCovBleed').textContent = bl + ' mm';
+      $('#cCovGuides').checked = pg.showGuides !== false;
+      $('#covFinBar').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.fin === fin));
+    }
+  }
+
   $('#rMargin').value = pg.margin; $('#rGap').value = pg.gap; $('#rRad').value = pg.radius;
   updLabels();
   $('#cCenter').checked = !!pg.center;
   const cCon = $('#cConceptSplit'); if (cCon) cCon.checked = S.cfg.conceptSplit !== false;
-  $('#centerRow').style.display = S.size.w / S.size.h >= 1.6 ? '' : 'none';
+  $('#centerRow').style.display = (!isCov && S.size.w / S.size.h >= 1.6) ? '' : 'none';
   $('#cGut').checked = S.cfg.gutter; $('#cAll').checked = S.cfg.all;
   $('#sw').querySelectorAll('i').forEach(i => i.classList.toggle('on', i.dataset.c === pg.bg));
-  $('#bDel').disabled = S.pages.length < 2;
+  $('#bDel').disabled = isCov || S.pages.length <= 2;
+
   const n = leafIds(pg.tree).length;
   const tot = allSlots(pg.tree).length;
+  $('#bAuto').style.display = isCov ? 'none' : '';
+  $('#bNext').style.display = isCov ? 'none' : '';
+  $('#bBest').style.display = isCov ? 'none' : '';
+  $('#bTpl').style.display = isCov ? 'none' : '';
   $('#bAuto').disabled = !n;
   $('#bNext').disabled = (n + tot) < 1 && S.order.length < 1;
   $('#bTpl').disabled = !tot;
-  syncSel(); renderAlb();
+
+  const hasDeco = !!(S.selDeco !== null && pg.deco && pg.deco[S.selDeco]);
+  if ($('#bCovCenterBack')) $('#bCovCenterBack').disabled = !hasDeco;
+  if ($('#bCovCenterSpine')) $('#bCovCenterSpine').disabled = !hasDeco;
+  if ($('#bCovCenterFront')) $('#bCovCenterFront').disabled = !hasDeco;
+
+  syncSel();
+  if (isCov) renderCoverTemplates();
+  else renderAlb();
 }
 
 function updLabels() {
@@ -5864,6 +7059,8 @@ function applyMagazineTemplate(tpl, targetPageIdx = S.cur, explicitIds = null, s
   pg.deco = cloneMagazineDecos(tpl.decos);
 
   S.cur = targetPageIdx;
+  ensureCoverPageExists();
+  if (curPg.isCover && S.pages.length > 1) S.cur = 0;
   S.sel = null;
   S.selDeco = null;
   S.panId = null;
@@ -5910,10 +7107,12 @@ async function autoFlowMagazineTemplates() {
     }
   }
 
+  ensureCoverPageExists();
   const usedTplIds = new Set();
   const curPg = curPage();
+  const innerRef = S.pages.find(p => !p.isCover) || { bg: '#ffffff', margin: 0, gap: 4, radius: 0, center: false };
   let start = 0;
-  let ins = S.cur + 1;
+  let ins = curPg.isCover ? getCoverIndex() : Math.min(S.cur + 1, getCoverIndex());
 
   const pickBestMagTpl = chunkIds => {
     const cnt = chunkIds.length;
@@ -5939,7 +7138,7 @@ async function autoFlowMagazineTemplates() {
     return bestTpl;
   };
 
-  if (!curPg.tree && (!curPg.deco || !curPg.deco.length) && chunks[0]) {
+  if (!curPg.isCover && !curPg.tree && (!curPg.deco || !curPg.deco.length) && chunks[0]) {
     const tpl0 = pickBestMagTpl(chunks[0]);
     const res0 = solveOptimalFrameAssignment(tpl0.frames, chunks[0], S.size.w, S.size.h);
     curPg.bg = tpl0.bg || '#ffffff';
@@ -5956,7 +7155,7 @@ async function autoFlowMagazineTemplates() {
   for (let k = start; k < chunks.length; k++) {
     const ch = chunks[k];
     const tpl = pickBestMagTpl(ch);
-    const p = newPage(curPg);
+    const p = newPage(curPg.isCover ? innerRef : curPg);
     const res = solveOptimalFrameAssignment(tpl.frames, ch, S.size.w, S.size.h);
     p.bg = tpl.bg || '#ffffff';
     p.margin = 0;
@@ -7515,7 +8714,7 @@ function startMultiGroupMove(e, cellIds, decoIndices) {
   st.addEventListener('dragover', e => {
     if (hasPh(e) || hasFiles(e) || hasTxStock(e) || hasSmartTpl(e) || hasMagTpl(e) || hasGfx(e)) {
       e.preventDefault(); e.dataTransfer.dropEffect = 'copy';
-      const c = hasPh(e) ? cellAt(e) : null;
+      const c = (hasPh(e) || hasFiles(e)) ? cellAt(e) : null;
       clrTg(); if (c) c.classList.add('tg');
       el.classList.add('over'); st.classList.add('over');
     }
@@ -7552,12 +8751,26 @@ function startMultiGroupMove(e, cellIds, decoIndices) {
       e.preventDefault();
       const raw = e.dataTransfer.getData('application/x-album-photos'); if (!raw) return;
       const ids = JSON.parse(raw), c = cellAt(e);
-      if (c && ids.length === 1) dropOnCell(c.dataset.id, ids[0]);
-      else addPhotosToPage(S.cur, ids);
+      if (pg && pg.isCover) {
+        dropPhotosOnCover(pg, ids, dropPos, c ? c.dataset.id : null);
+      } else if (c && ids.length === 1) {
+        dropOnCell(c.dataset.id, ids[0]);
+      } else {
+        addPhotosToPage(S.cur, ids);
+      }
     } else if (hasFiles(e)) {
       e.preventDefault();
+      const c = cellAt(e);
       const ids = await importFiles(e.dataTransfer.files);
-      if (ids.length) addPhotosToPage(S.cur, ids);
+      if (ids.length) {
+        if (pg && pg.isCover) {
+          dropPhotosOnCover(pg, ids, dropPos, c ? c.dataset.id : null);
+        } else if (c && ids.length === 1) {
+          dropOnCell(c.dataset.id, ids[0]);
+        } else {
+          addPhotosToPage(S.cur, ids);
+        }
+      }
     }
   });
 })();
@@ -7588,16 +8801,218 @@ function bindPages(box) {
     else if (t.includes('Files')) { const ids = await importFiles(e.dataTransfer.files); if (ids.length) addPhotosToPage(i, ids); }
     else if (t.includes('application/x-album-page')) {
       const from = +e.dataTransfer.getData('application/x-album-page');
+      const covIdx = getCoverIndex();
+      if (covIdx >= 0 && (from === covIdx || i === covIdx)) { toast('Trang Bìa luôn nằm ở vị trí cuối cùng của Album.'); return; }
       if (from !== i) { pushHistory(); const [pg] = S.pages.splice(from, 1); S.pages.splice(i, 0, pg); S.cur = i; renderAll(); save(); }
     }
   });
 }
 bindPages($('#pgList')); bindPages($('#gridBox'));
 
+
+let coverFilterCat = 'all';
+
+function switchLibTab(tabName) {
+  const btn = document.querySelector('#lib .tabs [data-t="' + tabName + '"]');
+  if (btn && !btn.classList.contains('on')) btn.click();
+}
+
+function applyCoverTemplateToPage(tpl, targetIdx = null) {
+  if (!tpl) return;
+  ensureCoverPageExists();
+  const covIdx = (targetIdx !== null && targetIdx >= 0) ? targetIdx : getCoverIndex();
+  const pg = S.pages[covIdx] || S.pages[S.pages.length - 1];
+  if (!pg) return;
+  if (S.view !== 'edit') setView('edit');
+
+  const existingSlots = pg.tree ? allSlots(pg.tree) : [];
+  const leftPhoto = existingSlots.find(s => !s.empty && s.id && S.photos[s.id] && (s.fx + s.fw / 2 < 0.5));
+  const rightPhoto = existingSlots.find(s => !s.empty && s.id && S.photos[s.id] && (s.fx + s.fw / 2 >= 0.5));
+  const anyPhotos = existingSlots.filter(s => !s.empty && s.id && S.photos[s.id]).map(s => s.id);
+  if (!anyPhotos.length && S.ts.size) {
+    for (const id of S.order) if (S.ts.has(id) && S.photos[id]) anyPhotos.push(id);
+  }
+
+  const assignment = new Array(tpl.frames.length).fill(null);
+  const used = new Set();
+  tpl.frames.forEach((f, idx) => {
+    const isLeft = (f[0] + f[2] / 2) < 0.5;
+    if (isLeft && leftPhoto && !used.has(leftPhoto.id)) {
+      assignment[idx] = leftPhoto.id; used.add(leftPhoto.id);
+    } else if (!isLeft && rightPhoto && !used.has(rightPhoto.id)) {
+      assignment[idx] = rightPhoto.id; used.add(rightPhoto.id);
+    }
+  });
+  tpl.frames.forEach((f, idx) => {
+    if (!assignment[idx]) {
+      const nextId = anyPhotos.find(id => !used.has(id));
+      if (nextId) { assignment[idx] = nextId; used.add(nextId); }
+    }
+  });
+
+  pushHistory();
+  animate();
+  pg.isCover = true;
+  pg.bg = tpl.bg || '#2b2623';
+  pg.margin = 0;
+  pg.gap = 0;
+  pg.radius = 0;
+  pg.pick = -1;
+  pg.albKey = tpl.id;
+  pg.tree = buildTreeFromFrames(tpl.frames, assignment, false);
+  pg.deco = cloneMagazineDecos(tpl.decos);
+  if (Array.isArray(pg.deco)) pg.deco.forEach(d => { if (d && d.t === 't') fitTextBox(d, pg); });
+
+  S.cur = covIdx;
+  clearSelection();
+  S.ts.clear();
+  renderAll();
+  renderCoverTemplates();
+  save();
+  toast('Đã áp dụng: ' + tpl.name);
+}
+
+function addOrFocusCoverSideFrame(isBackLeft) {
+  ensureCoverPageExists();
+  const covIdx = getCoverIndex();
+  if (S.cur !== covIdx) go(covIdx);
+  const pg = curPage();
+  if (!pg) return;
+  if (!pg.tree) pg.tree = { k: 'f', fr: [] };
+  else toFree(pg);
+
+  const existing = pg.tree.fr.find(f => (f.fx + f.fw / 2 < 0.5) === isBackLeft);
+  if (existing) {
+    selectLeaf(existing.id, false);
+    toast((isBackLeft ? 'Bìa Sau (trái)' : 'Bìa Trước (phải)') + ' đã có khung ảnh — kéo ảnh thả vào khung này.');
+    return;
+  }
+
+  pushHistory();
+  const fx = isBackLeft ? 0.000 : 0.504;
+  const fy = 0.000;
+  const fw = 0.496;
+  const fh = 1.000;
+  const newSlot = { k: 'p', id: '__slot_' + uid(), empty: true, z: 1, x: 0.5, y: 0.5, fx, fy, fw, fh };
+  pg.tree.fr.push(newSlot);
+  selectLeaf(newSlot.id, false);
+  renderAll();
+  save();
+  toast('Đã tạo khung ảnh ở ' + (isBackLeft ? 'Bìa Sau (bên trái)' : 'Bìa Trước (bên phải)') + ' — kéo ảnh từ ngoài hoặc từ khay thả vào.');
+}
+
+function addSpineVerticalText() {
+  ensureCoverPageExists();
+  const covIdx = getCoverIndex();
+  if (S.cur !== covIdx) go(covIdx);
+  const pg = curPage();
+  if (!pg) return;
+  pushHistory();
+  if (!Array.isArray(pg.deco)) pg.deco = [];
+  const lightBgs = ['#ffffff', '#f7f3eb', '#f5f2eb', '#f6f3ec', '#eee9df'];
+  const d = {
+    t: 't',
+    s: 'MINH ANH & HOÀNG NAM  ·  2026',
+    f: '"Cinzel", serif',
+    fs: 5.8,
+    ls: 2.2,
+    lh: 1.2,
+    c: lightBgs.includes(String(pg.bg || '').toLowerCase()) ? '#27272a' : '#ffffff',
+    a: 'center',
+    fw: '500',
+    up: true,
+    op: 1,
+    rot: -90,
+    x: 0.4,
+    y: 0.45,
+    w: 0.2,
+    h: 0.08
+  };
+  fitTextBox(d, pg);
+  d.x = 0.5 - d.w / 2;
+  d.y = 0.5 - d.h / 2;
+  pg.deco.push(d);
+  S.selDeco = pg.deco.length - 1;
+  S.selDecoSet = new Set([S.selDeco]);
+  S.sel = null; S.selSet.clear();
+  renderAll();
+  save();
+  toast('Đã tạo chữ dọc đặt đúng tâm Gáy Album!');
+}
+
+function renderCoverTemplates() {
+  const box = $('#coverTplGrid');
+  if (!box) return;
+  const pg = curPage();
+  const onPage = pg ? leafIds(pg.tree).filter(id => S.photos[id]) : [];
+  const inTray = S.order.filter(id => S.ts.has(id) && S.photos[id]);
+  const previewIds = onPage.length ? onPage : (inTray.length ? inTray : S.order.filter(id => S.photos[id]).slice(0, 4));
+
+  const list = coverFilterCat === 'all' ? COVER_TEMPLATES : COVER_TEMPLATES.filter(t => t.cat === coverFilterCat);
+  const cntEl = $('#coverTplCnt');
+  if (cntEl) cntEl.textContent = list.length + ' mẫu bìa';
+
+  box.innerHTML = '';
+  for (const tpl of list) {
+    const card = document.createElement('div');
+    card.className = 'ctpl-card' + (pg && pg.albKey === tpl.id ? ' on' : '');
+    card.dataset.cvid = tpl.id;
+    card.draggable = true;
+    card.title = tpl.name + ' — Nhấn để áp dụng lên Trang Bìa';
+    const res = solveOptimalFrameAssignment(tpl.frames, previewIds.slice(0, tpl.frames.length), S.size.w, S.size.h);
+    const tree = buildTreeFromFrames(tpl.frames, res.assignment, true);
+    const pgSim = {
+      bg: tpl.bg || '#2b2623',
+      margin: 0,
+      gap: 0,
+      radius: 0,
+      tree,
+      deco: cloneMagazineDecos(tpl.decos)
+    };
+    card.appendChild(miniEl(pgSim, tree, 268));
+    card.insertAdjacentHTML('beforeend',
+      '<div class="ctpl-meta"><b>' + esc(tpl.name) + '</b><span>' + esc(tpl.tag) + '</span></div>'
+    );
+    box.appendChild(card);
+  }
+
+  const stBox = $('#coverStockList');
+  if (stBox && !stBox.dataset.built) {
+    stBox.dataset.built = '1';
+    stBox.innerHTML = COVER_STOCK_TEXTS.map((p, i) => {
+      const cls = p.paper === 'light' ? ' light-paper' : '';
+      const lines = p.runs.map(r => {
+        const wv = r.fw || (r.b ? '700' : '400');
+        const st = 'font-family:' + esc(String(r.f || DF).replace(/"/g, "'")) + ';font-size:' + Math.max(8, Math.round(r.fs * 0.78)) + 'px;color:' + r.c + ';letter-spacing:' + Math.min(3, (r.ls || 0) * 0.6) + 'px;font-weight:' + wv + ';text-transform:' + (r.up ? 'uppercase' : 'none') + ';white-space:pre-line';
+        return '<span style="' + st + '">' + esc(r.s) + '</span>';
+      }).join('');
+      return '<div class="tx-pre tx-combo-card' + cls + '" data-cvsi="' + i + '" title="Nhấn để chèn chữ bìa lên Bìa"><span class="tx-tag">' + esc(p.cat) + '</span><span class="tx-combo-lines" style="align-items:center;text-align:center">' + lines + '</span></div>';
+    }).join('');
+    stBox.onclick = e => {
+      const c = e.target.closest('[data-cvsi]');
+      if (!c) return;
+      const preset = COVER_STOCK_TEXTS[+c.dataset.cvsi];
+      if (!preset) return;
+      const covIdx = getCoverIndex();
+      if (covIdx >= 0 && S.cur !== covIdx) go(covIdx);
+      const isBackPreset = /Bìa Sau/i.test(preset.cat || '');
+      addTextBox(preset, { x: isBackPreset ? 0.24 : 0.75, y: 0.68 });
+    };
+  }
+}
+
 function go(i) {
+  const prevWasCover = !!(curPage() && curPage().isCover);
   S.cur = clamp(i, 0, S.pages.length - 1);
+  const nowIsCover = !!(curPage() && curPage().isCover);
   clearSelection();
   S.ak = null;
+  if (nowIsCover && !prevWasCover) {
+    switchLibTab('cover');
+  } else if (!nowIsCover && prevWasCover) {
+    const activeTab = document.querySelector('#lib .tabs button.on');
+    if (activeTab && activeTab.dataset.t === 'cover') switchLibTab('alb');
+  }
   renderAll();
   save();
 }
@@ -8062,7 +9477,12 @@ function renderLiveStockPreview(preset) {
 
 function setStyle(key, val) {
   coalesce();
-  (S.cfg.all ? S.pages : [curPage()]).forEach(p => { if (p) p[key] = val; });
+  const cur = curPage();
+  if (cur && cur.isCover) {
+    cur[key] = val;
+  } else {
+    (S.cfg.all ? S.pages.filter(p => !p.isCover) : [cur]).forEach(p => { if (p) p[key] = val; });
+  }
   renderStage(); updLabels(); renderPages(); queueSuggest(); save();
 }
 
@@ -8256,15 +9676,45 @@ function setView(v) {
     renderAll(); save();
   };
 
-  const addPg = () => { pushHistory(); S.pages.splice(S.cur + 1, 0, newPage(curPage())); go(S.cur + 1); };
+  const addPg = () => {
+    pushHistory();
+    ensureCoverPageExists();
+    const covIdx = getCoverIndex();
+    const cur = curPage();
+    const insIdx = (cur && cur.isCover) ? covIdx : Math.min(S.cur + 1, covIdx);
+    S.pages.splice(insIdx, 0, newPage(cur));
+    go(insIdx);
+  };
   $('#bAdd').onclick = addPg; $('#bAddTop').onclick = addPg;
-  $('#bDup').onclick = () => { pushHistory(); const c = JSON.parse(JSON.stringify(curPage())); c.id = uid(); S.pages.splice(S.cur + 1, 0, c); go(S.cur + 1); };
+  $('#bDup').onclick = () => {
+    const cur = curPage();
+    if (!cur || cur.isCover) { toast('Trang Bìa luôn chỉ có 1 trang nằm ở cuối Album.'); return; }
+    pushHistory();
+    ensureCoverPageExists();
+    const covIdx = getCoverIndex();
+    const c = JSON.parse(JSON.stringify(cur));
+    c.id = uid();
+    c.isCover = false;
+    const insIdx = Math.min(S.cur + 1, covIdx);
+    S.pages.splice(insIdx, 0, c);
+    go(insIdx);
+  };
   $('#bClearPg').onclick = () => {
     const pg = curPage(); if (!pg.tree && !pg.deco) return;
     pushHistory(); pg.tree = null; pg.deco = null; pg.pick = 0; pg.albKey = null; clearSelection(); S.ak = null;
-    renderAll(); save(); toast('Đã đưa trang ' + (S.cur + 1) + ' về trang trống.');
+    renderAll(); save(); toast('Đã đưa ' + (pg.isCover ? 'Trang Bìa' : ('trang ' + (S.cur + 1))) + ' về trang trống.');
   };
-  $('#bDel').onclick = () => { if (S.pages.length < 2) return; pushHistory(); S.pages.splice(S.cur, 1); S.cur = Math.min(S.cur, S.pages.length - 1); clearSelection(); S.ak = null; renderAll(); save(); };
+  $('#bDel').onclick = () => {
+    const pg = curPage();
+    if (!pg || pg.isCover) { toast('Trang Bìa luôn được giữ cố định ở cuối Album.'); return; }
+    if (S.pages.length <= 2) return;
+    pushHistory();
+    S.pages.splice(S.cur, 1);
+    ensureCoverPageExists();
+    const maxInner = Math.max(0, getCoverIndex() - 1);
+    S.cur = clamp(S.cur, 0, maxInner);
+    clearSelection(); S.ak = null; renderAll(); save();
+  };
 
   $('#bAuto').onclick = async () => {
     const pg = curPage(), ids = leafIds(pg.tree);
@@ -8625,11 +10075,16 @@ function setView(v) {
   $('#cAuto').onchange = e => { S.cfg.auto = e.target.checked; save(); };
   $('#cUnused').onchange = e => { S.cfg.unused = e.target.checked; renderTray(); save(); };
   $('#bResetAll').onclick = () => {
-    if (!S.pages.some(p => p.tree || p.deco)) { toast('Tất cả các trang đều đang trống.'); return; }
     pushHistory();
-    S.pages.forEach(p => { p.tree = null; p.deco = null; p.pick = 0; p.albKey = null; });
+    S.pages.forEach(p => {
+      if (p.isCover) {
+        if (p.tree) allSlots(p.tree).forEach(lf => { lf.empty = true; lf.id = '__slot_' + uid(); lf.z = 1; lf.x = 0.5; lf.y = 0.5; });
+      } else {
+        p.tree = null; p.deco = null; p.pick = 0; p.albKey = null;
+      }
+    });
     clearSelection(); S.ak = null; renderAll(); save();
-    toast('Đã trả tất cả các trang về trang trống (bấm ↶ để hoàn tác).');
+    toast('Đã làm trống toàn bộ ảnh trên Trang Bìa và các trang ruột (bấm ↶ để hoàn tác).');
   };
   $('#bSelAll').onclick = () => { S.order.forEach(id => { if (S.photos[id]) S.ts.add(id); }); renderTray(); };
   $('#bSelNone').onclick = () => { S.ts.clear(); renderTray(); };
@@ -8799,15 +10254,92 @@ function setView(v) {
   renderLiveStockPreview(TX_STOCK_MAIN[0]);
   $('#bAddTxt').onclick = () => addTextBox();
 
-  /* Chuyển đổi 5 thẻ cột trái: Smart Album / Layout Mẫu / Đồ họa / Chữ (T) / Stock chữ */
+  /* Điều hướng nhanh Trang Bìa (cuối Album) <-> Dàn Trang Ruột Album */
+  $('#navCoverBtn').onclick = () => { ensureCoverPageExists(); go(getCoverIndex()); switchLibTab('cover'); };
+  $('#navInnerBtn').onclick = () => {
+    ensureCoverPageExists();
+    if (S.pages.length < 2) { pushHistory(); S.pages.unshift(newPage()); }
+    const cur = curPage();
+    go((cur && cur.isCover) ? 0 : S.cur);
+    switchLibTab('alb');
+  };
+
+  /* Sự kiện Khu vực Mẫu Bìa & Thông số Bìa Album */
+  $('#bAddBackFrame').onclick = () => addOrFocusCoverSideFrame(true);
+  $('#bAddFrontFrame').onclick = () => addOrFocusCoverSideFrame(false);
+  $('#bAddSpineTxtCov').onclick = addSpineVerticalText;
+  $('#coverFilterBar').onclick = e => {
+    const b = e.target.closest('[data-cf]'); if (!b) return;
+    coverFilterCat = b.dataset.cf;
+    $('#coverFilterBar').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    renderCoverTemplates();
+  };
+  $('#coverTplGrid').onclick = e => {
+    const card = e.target.closest('[data-cvid]'); if (!card) return;
+    const tpl = COVER_TEMPLATES.find(x => x.id === card.dataset.cvid);
+    if (tpl) applyCoverTemplateToPage(tpl, getCoverIndex());
+  };
+  $('#rCovSpine').oninput = e => {
+    const pg = curPage(); if (!pg || !pg.isCover) return;
+    coalesce(); pg.spineMm = +e.target.value; $('#vCovSpine').textContent = pg.spineMm + ' mm'; renderStage(); save();
+  };
+  $('#rCovBleed').oninput = e => {
+    const pg = curPage(); if (!pg || !pg.isCover) return;
+    coalesce(); pg.bleedMm = +e.target.value; $('#vCovBleed').textContent = pg.bleedMm + ' mm'; renderStage(); save();
+  };
+  $('#cCovGuides').onchange = e => {
+    const pg = curPage(); if (!pg || !pg.isCover) return;
+    pg.showGuides = e.target.checked; renderStage(); save();
+  };
+  $('#covFinBar').onclick = e => {
+    const b = e.target.closest('[data-fin]'); if (!b) return;
+    const pg = curPage(); if (!pg || !pg.isCover) return;
+    pushHistory(); pg.finish = b.dataset.fin; renderStage(); renderProps(); save();
+  };
+  $('#bCovCenterBack').onclick = () => {
+    const pg = curPage(), d = pg && pg.deco && S.selDeco !== null ? pg.deco[S.selDeco] : null;
+    if (!d) return;
+    pushHistory();
+    const spFrac = (pg.spineMm || 18) / Math.max(10, S.size.w);
+    const blFrac = (pg.bleedMm || 15) / Math.max(10, S.size.w);
+    const backCenterX = blFrac + (0.5 - spFrac / 2 - blFrac) / 2;
+    d.x = backCenterX - (d.w || 0.2) / 2; d.y = 0.5 - (d.h || 0.2) / 2;
+    renderStage(); renderThumbCur(); save();
+    toast('Đã căn giữa đối tượng vào tâm Bìa Sau (bên trái).');
+  };
+  $('#bCovCenterSpine').onclick = () => {
+    const pg = curPage(), d = pg && pg.deco && S.selDeco !== null ? pg.deco[S.selDeco] : null;
+    if (!d) return;
+    pushHistory();
+    d.rot = -90;
+    if (d.t === 't') fitTextBox(d, pg);
+    d.x = 0.5 - (d.w || 0.1) / 2; d.y = 0.5 - (d.h || 0.1) / 2;
+    renderStage(); renderProps(); renderThumbCur(); save();
+    toast('Đã đặt đối tượng vào tâm Gáy Album.');
+  };
+  $('#bCovCenterFront').onclick = () => {
+    const pg = curPage(), d = pg && pg.deco && S.selDeco !== null ? pg.deco[S.selDeco] : null;
+    if (!d) return;
+    pushHistory();
+    const spFrac = (pg.spineMm || 18) / Math.max(10, S.size.w);
+    const blFrac = (pg.bleedMm || 15) / Math.max(10, S.size.w);
+    const frontCenterX = 0.5 + spFrac / 2 + (0.5 - spFrac / 2 - blFrac) / 2;
+    d.x = frontCenterX - (d.w || 0.2) / 2; d.y = 0.5 - (d.h || 0.2) / 2;
+    renderStage(); renderThumbCur(); save();
+    toast('Đã căn giữa đối tượng vào tâm Bìa Trước (bên phải).');
+  };
+
+  /* Chuyển đổi 6 thẻ cột trái: Mẫu Bìa / Smart Album / Layout Mẫu / Đồ họa / Chữ (T) / Stock chữ */
   q('#lib .tabs [data-t]').forEach(b => b.onclick = () => {
     S.previewDeco = null; requestStage();
     q('#lib .tabs [data-t]').forEach(x => x.classList.toggle('on', x === b));
+    $('#coverPane').hidden = b.dataset.t !== 'cover';
     $('#albPane').hidden = b.dataset.t !== 'alb';
     $('#tplPagePane').hidden = b.dataset.t !== 'tplpage';
     $('#gfxPane').hidden = b.dataset.t !== 'gfx';
     $('#txtPane').hidden = b.dataset.t !== 'txt';
     $('#stockPane').hidden = b.dataset.t !== 'stock';
+    if (b.dataset.t === 'cover') renderCoverTemplates();
     if (b.dataset.t === 'alb') renderAlb();
     if (b.dataset.t === 'tplpage') renderMagazineTemplates();
     if (b.dataset.t === 'gfx') renderGfxLibrary();
@@ -9263,6 +10795,19 @@ async function renderDecoItemOnCanvas(g, d, pg, ppm) {
       if ('letterSpacing' in g) g.letterSpacing = ((r.ls || 0) * ppm) + 'px';
       const ly = curY + rLh / 2;
       g.fillText(raw, tx, ly);
+      if (r.slash) {
+        const slashY = curY + rLh * 0.14;
+        const rad = -36 * Math.PI / 180;
+        const halfLen = 12 * ppm;
+        g.save();
+        g.strokeStyle = r.c || d.c || '#ffffff';
+        g.lineWidth = Math.max(1.5, 0.45 * ppm);
+        g.beginPath();
+        g.moveTo(tx - Math.cos(rad) * halfLen, slashY - Math.sin(rad) * halfLen);
+        g.lineTo(tx + Math.cos(rad) * halfLen, slashY + Math.sin(rad) * halfLen);
+        g.stroke();
+        g.restore();
+      }
       if (r.u) {
         const tw = g.measureText(raw).width, ux = a === 'center' ? tx - tw / 2 : a === 'right' ? tx - tw : tx;
         g.fillRect(ux, ly + rFs * 0.48, tw, Math.max(1, rFs * 0.06));
@@ -9391,7 +10936,12 @@ async function doExport() {
       for (const { c, sf } of parts) {
         const blob = await cvBlob(c, fmt === 'png' ? 'image/png' : 'image/jpeg', q), u8 = new Uint8Array(await blob.arrayBuffer());
         if (fmt === 'pdf') pdfPages.push({ jpg: u8, w: c.width, h: c.height, ptW: (S.size.w * c.width / W0 / 25.4 * 72).toFixed(2), ptH: (S.size.h / 25.4 * 72).toFixed(2) });
-        else files.push({ name: base + '-trang-' + num + sf + '.' + fmt, data: tagDpi(u8, fmt, eff, icc) });
+        else {
+          const isCovPg = !!(S.pages[idxs[k]] && S.pages[idxs[k]].isCover);
+          const innerNum = String(idxs[k] + 1).padStart(2, '0');
+          const fname = isCovPg ? (base + '-bia-album' + sf + '.' + fmt) : (base + '-trang-' + innerNum + sf + '.' + fmt);
+          files.push({ name: fname, data: tagDpi(u8, fmt, eff, icc) });
+        }
         c.width = c.height = 1;
       }
     }
@@ -9491,9 +11041,11 @@ async function init() {
       }
     } catch (e) { console.warn(e); }
   }
-  if (!S.pages.length) S.pages = [newPage()];
+  if (!S.pages.length) S.pages = [newPage(), newCoverPage()];
+  ensureCoverPageExists();
   S.pages.forEach(p => { if (p.pick === undefined) p.pick = 0; });
   prunePages(); S.cur = clamp(S.cur, 0, S.pages.length - 1);
+  if (curPage() && curPage().isCover) switchLibTab('cover');
   updateProjectIndexEntry();
   if (DB.ok) {
     try {
@@ -9505,7 +11057,7 @@ async function init() {
   $('#cUnused').checked = S.cfg.unused;
   $('#cConceptSplit').checked = S.cfg.conceptSplit !== false;
   $('#sPer').value = String(S.cfg.per || '4');
-  syncHeader(); updZoomLabel(); renderGfxLibrary(); renderAll();
+  syncHeader(); updZoomLabel(); renderGfxLibrary(); renderCoverTemplates(); renderAll();
   setSt(DB.ok ? 'Lưu tự động trên PC' : 'Phiên tạm');
 }
 
