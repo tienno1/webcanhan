@@ -110,7 +110,7 @@ header{
 .alb-cat-bar button:hover{color:var(--text);border-color:#444}
 .alb-cat-bar button.on{background:#6366f126;border-color:var(--accent);color:#c7d2fe;font-weight:600}
 
-.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;align-items:start}
+.tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;align-items:start}
 .tgrid .none{grid-column:1/-1;text-align:center;padding:16px 8px}
 .tg1{position:relative;background:var(--panel2);border:1px solid var(--line);border-radius:7px;padding:6px 6px 24px;cursor:pointer;display:flex;justify-content:center;transition:border-color .15s,transform .12s,background .15s;user-select:none}
 .tg1:hover{border-color:var(--accent);background:#2a2b33}
@@ -168,21 +168,29 @@ header{
 .tx-pre.teen-paper:hover{background:#ffffff;border-color:var(--accent)}
 .tx-pre.teen-paper .tx-tag{color:#867a94}
 .tx-pre .tx-tag{display:block;font:600 9.5px/1.2 Inter,system-ui,sans-serif;color:var(--muted);letter-spacing:.5px;text-transform:uppercase;margin-bottom:5px}
-.tx-stock-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.tx-stock-grid .tx-pre{padding:10px 8px;min-height:66px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.tx-stock-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tx-stock-grid .tx-pre{min-width:0;padding:10px 8px;min-height:66px;display:flex;flex-direction:column;justify-content:center;align-items:center}
 
 /* Kho Đồ họa / PNG & JPG thiết kế tự do */
-.gfx-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.gfx-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
 .gfx-card{
-  position:relative;border:1px solid var(--line);border-radius:8px;padding:8px;
-  min-height:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  position:relative;min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:8px;padding:6px;
+  min-height:92px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:5px;
   cursor:pointer;transition:border-color .15s,transform .12s;user-select:none;
   background-image:linear-gradient(45deg,#242429 25%,transparent 25%),linear-gradient(-45deg,#242429 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#242429 75%),linear-gradient(-45deg,transparent 75%,#242429 75%);
   background-size:14px 14px;background-position:0 0,0 7px,7px -7px,-7px 0;background-color:#1c1c20;
 }
 .gfx-card:hover{border-color:var(--accent);transform:translateY(-1px)}
-.gfx-card img{max-width:100%;max-height:58px;object-fit:contain;pointer-events:none;display:block}
-.gfx-card .gfx-lbl{font-size:10px;color:#d4d4d8;background:rgba(15,15,18,.82);padding:1px 6px;border-radius:4px;margin-top:5px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gfx-card .gfx-thumb{
+  width:100%;height:56px;display:flex;align-items:center;justify-content:center;
+  overflow:hidden;border-radius:5px;padding:3px;
+}
+.gfx-card .gfx-thumb.light-chk{
+  background-image:linear-gradient(45deg,#e4e4e7 25%,transparent 25%),linear-gradient(-45deg,#e4e4e7 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#e4e4e7 75%),linear-gradient(-45deg,transparent 75%,#e4e4e7 75%);
+  background-size:12px 12px;background-position:0 0,0 6px,6px -6px,-6px 0;background-color:#f4f4f5;
+}
+.gfx-card img{width:100%;height:100%;max-width:100%;max-height:50px;object-fit:contain;pointer-events:none;display:block}
+.gfx-card .gfx-lbl{display:block;width:100%;max-width:100%;text-align:center;font-size:10px;color:#d4d4d8;background:rgba(15,15,18,.84);padding:2px 6px;border-radius:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .gfx-card .gfx-crop{position:absolute;top:4px;left:4px;height:18px;padding:0 5px;border:0;border-radius:4px;background:rgba(99,102,241,.92);color:#fff;font-size:10px;font-weight:600;display:inline-flex;align-items:center;gap:2px;opacity:0;transition:opacity .15s}
 .gfx-card:hover .gfx-crop{opacity:1}
 .gfx-card .gfx-crop:hover{background:#7679f6}
@@ -215,6 +223,9 @@ header{
 .page .cell{cursor:grab;z-index:1}
 .page .cell:active{cursor:grabbing}
 .page .cell.sel{outline:2px solid var(--accent)!important;outline-offset:-2px;z-index:4!important}
+.page .cell.multi-sel,#page .dc.multi-sel{cursor:move!important}
+.multi-box{position:absolute;pointer-events:none;z-index:7;border:1.5px dashed var(--accent);background:rgba(99,102,241,.06);box-sizing:border-box}
+.multi-box span{position:absolute;top:-22px;left:0;background:var(--accent);color:#fff;font:600 10.5px/1.2 Inter,system-ui,sans-serif;padding:2px 8px;border-radius:999px;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,.4)}
 .page .cell.pan-mode{cursor:move;outline:2px solid #22d3ee!important;outline-offset:-2px;z-index:5!important}
 .page .cell.drag{opacity:.45}
 .page .cell.tg,.cell.tg{outline:3px dashed var(--accent)!important;outline-offset:-3px}
@@ -1230,14 +1241,14 @@ const BUILTIN_GFX = [
   { id: 'gfx_postcard_sheet', name: 'Thẻ giấy Postcard kem', w: 400, h: 280, url: POSTCARD_SHEET_SVG },
   { id: 'gfx_corner_ticks', name: 'Khung góc Crop mảnh', w: 320, h: 220, url: CORNER_TICKS_SVG },
   { id: 'gfx_white_card', name: 'Thẻ nền trắng Editorial', w: 300, h: 300, url: WHITE_CARD_SVG },
-  { id: 'gfx_scallop_crest', name: 'Huy hiệu Monogram VELA cổ điển', w: 260, h: 180, url: SCALLOP_CREST_SVG },
-  { id: 'gfx_lamour_vertical', name: 'Chữ dọc L’AMOUR (The)', w: 260, h: 920, url: LAMOUR_VERTICAL_SVG },
+  { id: 'gfx_scallop_crest', name: 'Huy hiệu Monogram VELA cổ điển', w: 260, h: 180, lightBg: true, url: SCALLOP_CREST_SVG },
+  { id: 'gfx_lamour_vertical', name: 'Chữ dọc L’AMOUR (The)', w: 260, h: 920, lightBg: true, url: LAMOUR_VERTICAL_SVG },
   { id: 'gfx_pill_white', name: 'Khung viền Pill trắng', w: 420, h: 44, url: PILL_BADGE_WHITE_SVG },
-  { id: 'gfx_pill_dark', name: 'Khung viền Pill tối', w: 240, h: 44, url: PILL_BADGE_DARK_SVG },
-  { id: 'gfx_menu_lines', name: 'Họa tiết 5 gạch ngang Minimal', w: 60, h: 44, url: MENU_BARS_SVG },
+  { id: 'gfx_pill_dark', name: 'Khung viền Pill tối', w: 240, h: 44, lightBg: true, url: PILL_BADGE_DARK_SVG },
+  { id: 'gfx_menu_lines', name: 'Họa tiết 5 gạch ngang Minimal', w: 60, h: 44, lightBg: true, url: MENU_BARS_SVG },
   { id: 'gfx_flourish_d_white', name: 'Chữ D thư pháp uốn lượn (Trắng)', w: 240, h: 210, url: FLOURISH_D_WHITE_SVG },
-  { id: 'gfx_flourish_d_dark', name: 'Chữ D thư pháp uốn lượn (Đen)', w: 240, h: 210, url: FLOURISH_D_DARK_SVG },
-  { id: 'gfx_flourish_i_dark', name: 'Chữ I thư pháp uốn lượn', w: 180, h: 150, url: FLOURISH_I_DARK_SVG },
+  { id: 'gfx_flourish_d_dark', name: 'Chữ D thư pháp uốn lượn (Đen)', w: 240, h: 210, lightBg: true, url: FLOURISH_D_DARK_SVG },
+  { id: 'gfx_flourish_i_dark', name: 'Chữ I thư pháp uốn lượn', w: 180, h: 150, lightBg: true, url: FLOURISH_I_DARK_SVG },
   { id: 'gfx_hairline_h', name: 'Đường kẻ ngang mảnh Editorial', w: 600, h: 12, url: HAIRLINE_H_SVG },
   { id: 'gfx_hairline_v', name: 'Đường kẻ dọc mảnh Editorial', w: 12, h: 600, url: HAIRLINE_V_SVG },
   { id: 'gfx_brush_beige', name: 'Vệt cọ màu Be (Be My Light)', w: 360, h: 220, url: BRUSH_BEIGE_SVG },
@@ -1852,8 +1863,6 @@ const dA = (n, st, name, m, f) => ({ n, st, name, m, r: 0, f });
 const SMART_ALBUM_COLLECTION = [
   /* 1 ẢNH */
   dA(1, 'panorama', 'SA 1.01: Toàn cảnh tràn viền hai trang (Full Spread)', 0, [[0, 0, 1, 1]]),
-  dA(1, 'panorama', 'SA 1.02: Panorama ngang xuyên gáy', 0, [[0, .14, 1, .72]]),
-  dA(1, 'panorama', 'SA 1.03: Panorama dải điện ảnh 21:9', 0, [[0, .24, 1, .52]]),
   dA(1, 'classic', 'SA 1.04: Khung tranh cổ điển có lề đều', 14, [[.04, .06, .92, .88]]),
   dA(1, 'classic', 'SA 1.05: Chân dung đứng chính giữa trang', 0, [[.28, 0, .44, 1]]),
   dA(1, 'classic', 'SA 1.06: Chân dung đứng có viền thở trung tâm', 12, [[.30, .06, .40, .88]]),
@@ -1867,7 +1876,6 @@ const SMART_ALBUM_COLLECTION = [
   /* 2 ẢNH */
   dA(2, 'classic', 'SA 2.01: Đôi ảnh đối xứng tràn viền qua gáy', 0, [[0, 0, .496, 1], [.504, 0, .496, 1]]),
   dA(2, 'classic', 'SA 2.02: Đôi ảnh đối xứng có viền trắng', 12, [[.03, .06, .455, .88], [.515, .06, .455, .88]]),
-  dA(2, 'classic', 'SA 2.03: Hai ảnh ngang xếp tầng trên – dưới', 10, [[.04, .05, .92, .43], [.04, .52, .92, .43]]),
   dA(2, 'classic', 'SA 2.04: Trái lớn 62% + phải vừa 38%', 0, [[0, 0, .615, 1], [.623, 0, .377, 1]]),
   dA(2, 'classic', 'SA 2.05: Trái vừa 38% + phải lớn 62%', 0, [[0, 0, .377, 1], [.385, 0, .615, 1]]),
   dA(2, 'editorial', 'SA 2.06: Tràn trái + khung đứng lơ lửng phải', 0, [[0, 0, .50, 1], [.585, .17, .33, .66]]),
@@ -1878,35 +1886,20 @@ const SMART_ALBUM_COLLECTION = [
   dA(2, 'editorial', 'SA 2.11: Dọc sát đáy trái + dọc sát đỉnh phải so le', 0, [[.035, .14, .445, .86], [.52, 0, .445, .86]]),
   dA(2, 'editorial', 'SA 2.12: Hai khung dọc đặt lệch tầng nhẹ', 0, [[.045, .05, .42, .76], [.535, .19, .42, .76]]),
   dA(2, 'editorial', 'SA 2.13: Khung giữa trái + khung trên phải (chừa chữ)', 0, [[.15, .15, .26, .48], [.62, .07, .26, .46]]),
-  dA(2, 'panorama', 'SA 2.14: Panorama lớn trên + dải ngang dưới', 0, [[0, 0, 1, .64], [0, .655, 1, .345]]),
-  dA(2, 'panorama', 'SA 2.15: Dải ngang trên + Panorama lớn dưới', 0, [[0, 0, 1, .345], [0, .36, 1, .64]]),
   dA(2, 'gallery', 'SA 2.16: Hai khung dọc cách xa ở hai bên', 0, [[0, 0, .42, 1], [.58, 0, .42, 1]]),
   dA(2, 'gallery', 'SA 2.17: Hai khung vuông đối xứng có lề rộng', 14, [[.06, .14, .40, .72], [.54, .14, .40, .72]]),
   dA(2, 'editorial', 'SA 2.18: Dọc lớn trái + ngang lơ lửng giữa phải', 0, [[0, 0, .50, 1], [.54, .22, .42, .56]]),
   dA(2, 'editorial', 'SA 2.19: Ngang phần trên trái (chừa chữ đáy) + dọc lề phải', 0, [[.002, .17, .496, .505], [.55, .055, .395, .89]]),
-  dA(2, 'panorama', 'SA 2.20: Dải ngang bất đối xứng 31% trái + 67% phải giữa trang', 0, [[.008, .158, .308, .668], [.320, .158, .672, .668]]),
 
   /* 3 ẢNH */
-  dA(3, 'classic', 'SA 3.01: Ba cột ảnh dọc bằng nhau', 10, [[.02, .04, .308, .92], [.346, .04, .308, .92], [.672, .04, .308, .92]]),
-  dA(3, 'classic', 'SA 3.02: 1 dọc lớn trái + 2 ngang xếp chồng phải', 0, [[0, 0, .496, 1], [.504, 0, .496, .494], [.504, .506, .496, .494]]),
-  dA(3, 'classic', 'SA 3.03: 2 ngang xếp chồng trái + 1 dọc lớn phải', 0, [[0, 0, .496, .494], [0, .506, .496, .494], [.504, 0, .496, 1]]),
-  dA(3, 'classic', 'SA 3.04: 1 ngang lớn trên + 2 khung cân đối dưới', 8, [[.03, .04, .94, .52], [.03, .58, .46, .38], [.51, .58, .46, .38]]),
-  dA(3, 'classic', 'SA 3.05: 2 khung cân đối trên + 1 ngang lớn dưới', 8, [[.03, .04, .46, .38], [.51, .04, .46, .38], [.03, .44, .94, .52]]),
-  dA(3, 'editorial', 'SA 3.06: 2 dải dọc song song trái + dọc lớn phải', 0, [[.045, .06, .15, .88], [.295, .06, .15, .88], [.56, .12, .38, .76]]),
-  dA(3, 'editorial', 'SA 3.07: Dọc lớn trái + 2 dải dọc song song phải', 0, [[.06, .12, .38, .76], [.555, .06, .15, .88], [.805, .06, .15, .88]]),
-  dA(3, 'editorial', 'SA 3.08: Dải hẹp sát mép trái + khung nhỏ + dọc phải', 0, [[0, 0, .12, 1], [.20, .24, .20, .50], [.56, .07, .38, .86]]),
   dA(3, 'editorial', 'SA 3.09: 2 khung nhỏ bậc thang trái + dọc lớn phải', 0, [[.26, .12, .16, .34], [.08, .53, .16, .34], [.54, .07, .40, .86]]),
   dA(3, 'editorial', 'SA 3.10: Dọc lớn trái + 2 khung nhỏ bậc thang phải', 0, [[.06, .07, .40, .86], [.58, .12, .16, .34], [.76, .53, .16, .34]]),
   dA(3, 'editorial', 'SA 3.11: Dọc lớn trái + 2 vuông chéo góc phải', 0, [[0, 0, .498, 1], [.504, 0, .245, .496], [.755, .504, .245, .496]]),
   dA(3, 'editorial', 'SA 3.12: Dọc lớn trái + 2 dọc nhỏ nửa dưới phải', 0, [[0, 0, .498, 1], [.51, .46, .235, .54], [.755, .46, .235, .54]]),
   dA(3, 'editorial', 'SA 3.13: 2 dọc bậc thang trái + 1 dọc tràn phải', 0, [[.02, .22, .28, .64], [.315, .46, .175, .40], [.506, 0, .494, 1]]),
-  dA(3, 'editorial', 'SA 3.14: Dọc tràn trái + 1 dọc giữa + 1 ngang nhỏ phải', 0, [[0, 0, .46, 1], [.485, .10, .28, .80], [.785, .32, .20, .36]]),
   dA(3, 'editorial', 'SA 3.15: 1 dọc lớn trái + 2 dọc lệch bậc phải', 6, [[.02, .05, .46, .90], [.505, .05, .225, .68], [.75, .27, .23, .68]]),
-  dA(3, 'gallery', 'SA 3.16: Bộ ba khung đứng có lề thở đều nhau', 12, [[.04, .10, .285, .80], [.357, .10, .285, .80], [.675, .10, .285, .80]]),
   dA(3, 'gallery', 'SA 3.17: 2 vuông nhỏ trên trái + 1 đứng lớn phải', 10, [[.04, .08, .205, .40], [.265, .08, .205, .40], [.53, .08, .43, .84]]),
   dA(3, 'gallery', 'SA 3.18: 1 đứng lớn trái + 2 vuông nhỏ dưới phải', 10, [[.04, .08, .43, .84], [.53, .52, .205, .40], [.755, .52, .205, .40]]),
-  dA(3, 'panorama', 'SA 3.19: 1 ngang toàn cảnh trên + 2 ngang dưới', 0, [[0, 0, 1, .56], [0, .572, .496, .428], [.504, .572, .496, .428]]),
-  dA(3, 'classic', 'SA 3.20: 1 dọc giữa lớn + 2 dọc nhỏ đối xứng hai bên', 8, [[.03, .14, .22, .72], [.27, .05, .46, .90], [.75, .14, .22, .72]]),
   dA(3, 'editorial', 'SA 3.21: 2 khung đứng cạnh nhau giữa trái (chừa chữ) + dọc lớn phải', 0, [[.002, .236, .246, .525], [.251, .236, .246, .525], [.55, .055, .39, .89]]),
   dA(3, 'editorial', 'SA 3.22: 1 dọc có lề trái + 2 ngang phải tách dải chữ ở giữa', 0, [[.062, .08, .376, .84], [.50, .005, .498, .435], [.50, .55, .498, .445]]),
   dA(3, 'editorial', 'SA 3.23: 2 khung nửa dưới trái (chừa tiêu đề trên) + dọc cao phải', 0, [[.004, .36, .495, .50], [.516, .36, .23, .50], [.766, .14, .23, .50]]),
@@ -1918,11 +1911,8 @@ const SMART_ALBUM_COLLECTION = [
   dA(4, 'classic', 'SA 4.02: Bốn cột dọc đều nhau xuyên trang', 8, [[.02, .05, .225, .90], [.265, .05, .225, .90], [.51, .05, .225, .90], [.755, .05, .225, .90]]),
   dA(4, 'classic', 'SA 4.03: Dọc lớn trái + 3 ảnh xếp lưới phải', 0, [[0, 0, .498, 1], [.506, 0, .494, .494], [.506, .506, .243, .494], [.757, .506, .243, .494]]),
   dA(4, 'classic', 'SA 4.04: 3 ảnh xếp lưới trái + dọc lớn phải', 0, [[0, 0, .494, .494], [0, .506, .243, .494], [.251, .506, .243, .494], [.502, 0, .498, 1]]),
-  dA(4, 'classic', 'SA 4.05: Ngang lớn trên + 3 khung dọc đều dưới', 8, [[.03, .04, .94, .48], [.03, .545, .30, .415], [.35, .545, .30, .415], [.67, .545, .30, .415]]),
-  dA(4, 'classic', 'SA 4.06: 3 khung dọc đều trên + ngang lớn dưới', 8, [[.03, .04, .30, .415], [.35, .04, .30, .415], [.67, .04, .30, .415], [.03, .48, .94, .48]]),
   dA(4, 'editorial', 'SA 4.07: 3 khung chữ L trái + 1 dọc đứng phải', 0, [[.05, .07, .17, .37], [.24, .07, .17, .37], [.24, .48, .17, .45], [.55, .07, .38, .86]]),
   dA(4, 'editorial', 'SA 4.08: 1 dọc đứng trái + 3 khung chữ L phải', 0, [[.07, .07, .38, .86], [.59, .07, .17, .37], [.78, .07, .17, .37], [.59, .48, .17, .45]]),
-  dA(4, 'editorial', 'SA 4.09: Dải 4 ảnh ngang đều giữa trang (Filmstrip)', 0, [[.02, .18, .228, .54], [.264, .18, .228, .54], [.508, .18, .228, .54], [.752, .18, .228, .54]]),
   dA(4, 'editorial', 'SA 4.10: 4 khung dọc xếp bậc thang xuyên trang', 0, [[.02, .05, .225, .70], [.265, .14, .225, .70], [.51, .21, .225, .70], [.755, .30, .225, .70]]),
   dA(4, 'editorial', 'SA 4.11: 4 cột dọc cao thấp xen kẽ nhịp điệu', 8, [[.03, .05, .215, .78], [.265, .17, .215, .78], [.50, .05, .215, .78], [.735, .17, .215, .78]]),
   dA(4, 'editorial', 'SA 4.12: Trái ngang + 2 dọc, phải dọc có lề', 0, [[.02, .04, .46, .46], [.02, .52, .222, .44], [.258, .52, .222, .44], [.54, .07, .42, .86]]),
@@ -1930,8 +1920,6 @@ const SMART_ALBUM_COLLECTION = [
   dA(4, 'editorial', 'SA 4.14: Editorial 1 lớn trái + 3 nhỏ lệch nhịp phải', 8, [[.02, .04, .52, .92], [.565, .04, .415, .34], [.565, .405, .195, .555], [.785, .405, .195, .555]]),
   dA(4, 'gallery', 'SA 4.15: Lưới 2×2 khung nhỏ tập trung giữa trang', 14, [[.16, .12, .32, .36], [.52, .12, .32, .36], [.16, .52, .32, .36], [.52, .52, .32, .36]]),
   dA(4, 'gallery', 'SA 4.16: 2 dọc lớn hai bên + 2 vuông nhỏ ở giữa', 8, [[.03, .06, .31, .88], [.36, .06, .28, .42], [.36, .52, .28, .42], [.66, .06, .31, .88]]),
-  dA(4, 'panorama', 'SA 4.17: 2 ngang rộng xếp tầng + 2 vuông bên phải', 6, [[.02, .04, .64, .44], [.02, .52, .64, .44], [.68, .04, .30, .44], [.68, .52, .30, .44]]),
-  dA(4, 'classic', 'SA 4.18: Dọc lớn trái + 3 dải ngang đều phải', 6, [[.02, .04, .46, .92], [.50, .04, .48, .285], [.50, .357, .48, .285], [.50, .675, .48, .285]]),
   dA(4, 'editorial', 'SA 4.19: 1 đứng giữa trái + 2 nhỏ xếp dọc cạnh gáy + tràn viền phải', 0, [[.018, .19, .29, .62], [.32, .09, .163, .345], [.32, .56, .163, .345], [.50, 0, .50, 1]]),
   dA(4, 'editorial', 'SA 4.20: 1 tràn viền trái + 2 nhỏ dọc giữa + 1 dọc phải chừa chữ trên', 0, [[0, 0, .498, 1], [.518, .205, .162, .348], [.518, .575, .162, .348], [.698, .32, .302, .603]]),
 
@@ -1939,19 +1927,9 @@ const SMART_ALBUM_COLLECTION = [
   dA(5, 'classic', 'SA 5.01: Ảnh lớn trái + lưới 2×2 cân đối phải', 0, [[0, 0, .498, 1], [.506, 0, .243, .494], [.757, 0, .243, .494], [.506, .506, .243, .494], [.757, .506, .243, .494]]),
   dA(5, 'classic', 'SA 5.02: Lưới 2×2 cân đối trái + ảnh lớn phải', 0, [[0, 0, .243, .494], [.251, 0, .243, .494], [0, .506, .243, .494], [.251, .506, .243, .494], [.502, 0, .498, 1]]),
   dA(5, 'classic', 'SA 5.03: 2 ảnh dọc lớn trái + 3 ảnh xếp tầng phải', 0, [[0, 0, .265, 1], [.275, 0, .265, 1], [.55, 0, .45, .32], [.55, .34, .22, .66], [.78, .34, .22, .66]]),
-  dA(5, 'classic', 'SA 5.04: 1 ngang lớn trên + 4 khung đều hàng dưới', 8, [[.03, .04, .94, .49], [.03, .555, .22, .405], [.27, .555, .22, .405], [.51, .555, .22, .405], [.75, .555, .22, .405]]),
-  dA(5, 'classic', 'SA 5.05: 4 khung đều hàng trên + 1 ngang lớn dưới', 8, [[.03, .04, .22, .405], [.27, .04, .22, .405], [.51, .04, .22, .405], [.75, .04, .22, .405], [.03, .47, .94, .49]]),
-  dA(5, 'gallery', 'SA 5.06: 1 ảnh trung tâm lớn + 4 khung vệ tinh 4 góc', 10, [[.27, .22, .46, .56], [.02, .04, .22, .42], [.76, .04, .22, .42], [.02, .54, .22, .42], [.76, .54, .22, .42]]),
   dA(5, 'gallery', 'SA 5.07: 2 dọc lớn hai bên + 3 khung nhỏ ở giữa', 8, [[.02, .04, .24, .92], [.74, .04, .24, .92], [.285, .06, .43, .28], [.285, .37, .205, .57], [.51, .37, .205, .57]]),
-  dA(5, 'editorial', 'SA 5.08: 5 cột dọc đều nhau xuyên hai trang', 8, [[.02, .06, .176, .88], [.216, .06, .176, .88], [.412, .06, .176, .88], [.608, .06, .176, .88], [.804, .06, .176, .88]]),
   dA(5, 'editorial', 'SA 5.09: 2 khung trên trái + 3 khung dưới phải đối xứng', 8, [[.03, .05, .45, .43], [.52, .05, .45, .43], [.03, .52, .295, .43], [.352, .52, .295, .43], [.675, .52, .295, .43]]),
-  dA(5, 'editorial', 'SA 5.10: 3 khung hàng trên + 2 khung hàng dưới', 8, [[.03, .05, .295, .43], [.352, .05, .295, .43], [.675, .05, .295, .43], [.03, .52, .45, .43], [.52, .52, .45, .43]]),
-  dA(5, 'editorial', 'SA 5.11: 1 dọc lớn trái + 1 dọc vừa giữa + 3 nhỏ phải', 6, [[.02, .04, .38, .92], [.42, .04, .30, .92], [.74, .04, .24, .285], [.74, .357, .24, .285], [.74, .675, .24, .285]]),
-  dA(5, 'editorial', 'SA 5.12: 3 nhỏ trái + 1 dọc vừa giữa + 1 dọc lớn phải', 6, [[.02, .04, .24, .285], [.02, .357, .24, .285], [.02, .675, .24, .285], [.28, .04, .30, .92], [.60, .04, .38, .92]]),
-  dA(5, 'gallery', 'SA 5.13: 1 dọc trung tâm + 4 vuông nhỏ hai bên', 10, [[.31, .06, .38, .88], [.04, .06, .24, .41], [.04, .53, .24, .41], [.72, .06, .24, .41], [.72, .53, .24, .41]]),
-  dA(5, 'classic', 'SA 5.14: 2 ngang trái + 3 ngang phải xếp cột', 8, [[.03, .05, .45, .43], [.03, .52, .45, .43], [.52, .05, .45, .28], [.52, .36, .45, .28], [.52, .67, .45, .28]]),
-  dA(5, 'classic', 'SA 5.15: 3 ngang trái + 2 ngang phải xếp cột', 8, [[.03, .05, .45, .28], [.03, .36, .45, .28], [.03, .67, .45, .28], [.52, .05, .45, .43], [.52, .52, .45, .43]]),
-  dA(5, 'editorial', 'SA 5.16: 5 khung bậc thang nghệ thuật từ trái sang phải', 6, [[.02, .04, .18, .62], [.215, .11, .18, .62], [.41, .19, .18, .62], [.605, .27, .18, .62], [.80, .34, .18, .62]])
+  dA(5, 'editorial', 'SA 5.10: 3 khung hàng trên + 2 khung hàng dưới', 8, [[.03, .05, .295, .43], [.352, .05, .295, .43], [.675, .05, .295, .43], [.03, .52, .45, .43], [.52, .52, .45, .43]])
 ];
 
 /* =====================================================================
@@ -2907,14 +2885,11 @@ const LEGACY_ALB_LAYOUTS = [
   dA(2, 'gallery', 'Dọc lớn có lề trái + dọc nhỏ cân đối phải', 0, [[.045, .055, .415, .891], [.622, .201, .279, .600]]),
   dA(2, 'editorial', 'Dọc lớn sát trái + dọc nhỏ có lề phải', 0, [[0, 0, .589, 1], [.616, .177, .363, .720]]),
   dA(2, 'editorial', 'Ngang nổi trái + dọc tràn viền phải', 0, [[.027, .223, .570, .544], [.600, .065, .388, .831]]),
-  dA(2, 'editorial', 'So le góc trên trái – dưới phải', 0, [[0, 0, .60, .493], [.347, .498, .653, .502]]),
   dA(2, 'editorial', 'Dọc trái + ngang dưới phải', 0, [[0, 0, .499, 1], [.50, .499, .50, .501]]),
   dA(2, 'editorial', 'Dọc lớn trái + khung dọc nhỏ đặt lệch đáy phải', 6, [[.02, .04, .52, .92], [.575, .36, .395, .60]]),
-  dA(3, 'editorial', '2 ngang trái + 1 dọc lơ lửng phải', 0, [[0, 0, .499, .498], [0, .504, .499, .496], [.579, .135, .352, .738]]),
   dA(3, 'editorial', 'Dọc lớn trái + 2 khung tầng phải', 0, [[0, 0, .54, 1], [.57, .08, .39, .38], [.61, .52, .35, .40]]),
   dA(3, 'editorial', '2 khung ngang trái + 1 dọc lớn phải', 0, [[.02, .06, .45, .42], [.06, .52, .41, .42], [.50, 0, .50, 1]]),
   dA(4, 'editorial', 'Dọc lớn trái + 3 ảnh phải (chừa ô trống)', 0, [[0, 0, .501, 1], [.758, 0, .242, .497], [.503, .503, .253, .497], [.758, .503, .242, .497]]),
-  dA(4, 'panorama', 'Dải 4 ảnh dọc ngang phần trên (chừa chữ đáy)', 0, [[.001, .103, .246, .534], [.250, .103, .247, .534], [.501, .103, .247, .534], [.752, .103, .248, .534]]),
   dA(4, 'editorial', 'Trái ngang + 2 dọc, phải dọc có lề', 0, [[.013, 0, .470, .494], [.015, .506, .227, .494], [.255, .506, .228, .494], [.543, .076, .420, .860]]),
   dA(5, 'editorial', '2 ảnh dọc lớn trái (1 khung lơ lửng) + 3 ảnh phải', 0, [[0, 0, .27, 1], [.28, .08, .25, .84], [.55, .04, .43, .31], [.55, .37, .205, .59], [.775, .37, .205, .59]])
 ];
@@ -2929,7 +2904,7 @@ const S = {
   photos: {}, rate: {}, urls: {}, order: [],
   userGfx: [],
   gfxUrls: {},
-  sel: null, selDeco: null, previewDeco: null, panId: null, ts: new Set(),
+  sel: null, selSet: new Set(), selDeco: null, selDecoSet: new Set(), previewDeco: null, panId: null, ts: new Set(),
   clip: null, // Bộ nhớ tạm Copy/Paste { kind: 'deco'|'photo', data, photoId, z, x, y, srcPageId }
   zoom: 1, // Mức thu phóng vùng làm việc (1 = 100% vừa màn hình)
   cats: [{ id: 'default', name: 'Ảnh chung' }], curCat: 'all', photoCat: {},
@@ -2939,6 +2914,28 @@ const S = {
 };
 const CACHE = new Map();
 const curPage = () => S.pages[S.cur];
+
+function clearSelection() {
+  S.sel = null;
+  S.selSet.clear();
+  S.selDeco = null;
+  S.selDecoSet.clear();
+  S.panId = null;
+}
+
+function getValidSelection(pg = curPage()) {
+  if (!pg) return { cellIds: [], decoIndices: [], total: 0 };
+  const cellIds = [...S.selSet].filter(id => pg.tree && findLeaf(pg.tree, id) && S.rects[id]);
+  if (!cellIds.length && S.sel && pg.tree && findLeaf(pg.tree, S.sel) && S.rects[S.sel]) {
+    cellIds.push(S.sel);
+  }
+  const decoLen = Array.isArray(pg.deco) ? pg.deco.length : 0;
+  const decoIndices = [...S.selDecoSet].filter(idx => Number.isInteger(idx) && idx >= 0 && idx < decoLen && pg.deco[idx]);
+  if (!decoIndices.length && S.selDeco !== null && S.selDeco >= 0 && S.selDeco < decoLen && pg.deco[S.selDeco]) {
+    decoIndices.push(S.selDeco);
+  }
+  return { cellIds, decoIndices, total: cellIds.length + decoIndices.length };
+}
 
 function safeShowModal(dlg) {
   if (!dlg) return;
@@ -3273,7 +3270,7 @@ function updUR() { $('#bUndo').disabled = !H.u.length; $('#bRedo').disabled = !H
 function restore(str) {
   const o = JSON.parse(str);
   S.name = o.name; S.size = o.size; S.pages = o.pages; S.cur = clamp(o.cur, 0, o.pages.length - 1);
-  prunePages(); S.sel = null; S.selDeco = null; S.panId = null; syncHeader(); renderAll(); save();
+  prunePages(); clearSelection(); syncHeader(); renderAll(); save();
 }
 function undo() { if (!H.u.length) return; H.r.push(snap()); restore(H.u.pop()); updUR(); }
 function redo() { if (!H.r.length) return; H.u.push(snap()); restore(H.r.pop()); updUR(); }
@@ -3371,7 +3368,9 @@ function pasteClipboard() {
     }
     pg.deco.push(copy);
     S.selDeco = pg.deco.length - 1;
+    S.selDecoSet = new Set([S.selDeco]);
     S.sel = null;
+    S.selSet.clear();
     S.panId = null;
     renderAll();
     save();
@@ -3406,16 +3405,24 @@ function pasteClipboard() {
 function duplicateSelection() {
   const pg = curPage();
   if (!pg) return;
-  if (S.selDeco !== null && Array.isArray(pg.deco) && pg.deco[S.selDeco]) {
+  const selInfo = getValidSelection(pg);
+  if (selInfo.decoIndices.length > 0 && Array.isArray(pg.deco)) {
     pushHistory();
-    const copy = JSON.parse(JSON.stringify(pg.deco[S.selDeco]));
-    copy.x = clamp((copy.x || 0.2) + 0.03, -0.2, 1.1);
-    copy.y = clamp((copy.y || 0.2) + 0.03, -0.2, 1.1);
-    pg.deco.push(copy);
-    S.selDeco = pg.deco.length - 1;
+    const newIndices = [];
+    for (const idx of selInfo.decoIndices) {
+      const copy = JSON.parse(JSON.stringify(pg.deco[idx]));
+      copy.x = clamp((copy.x || 0.2) + 0.03, -0.2, 1.1);
+      copy.y = clamp((copy.y || 0.2) + 0.03, -0.2, 1.1);
+      pg.deco.push(copy);
+      newIndices.push(pg.deco.length - 1);
+    }
+    S.sel = null;
+    S.selSet.clear();
+    S.selDecoSet = new Set(newIndices);
+    S.selDeco = newIndices[newIndices.length - 1];
     renderAll();
     save();
-    toast('Đã nhân đôi đối tượng (Ctrl+D).');
+    toast(newIndices.length > 1 ? `Đã nhân đôi ${newIndices.length} đối tượng (Ctrl+D).` : 'Đã nhân đôi đối tượng (Ctrl+D).');
     return;
   }
   if (S.sel) {
@@ -4127,7 +4134,7 @@ async function flowPages(ids, modeVal) {
     }
   }
 
-  S.sel = null; S.selDeco = null; S.panId = null; S.ts.clear(); S.ak = null; renderAll(); save();
+  clearSelection(); S.ts.clear(); S.ak = null; renderAll(); save();
   const totalPlaced = chunks.reduce((acc, ch) => acc + ch.length, 0);
   if (useConceptSplit && conceptGroups.length > 1) {
     toast(`Đã tách riêng ${conceptGroups.length} concept màu sắc & dàn ${totalPlaced} ảnh thành ${chunks.length} trang chuẩn khung dọc/ngang.`);
@@ -4171,7 +4178,7 @@ async function addPhotosToPage(idx, ids) {
         freeSlot.z = 1; freeSlot.x = 0.5; freeSlot.y = 0.5;
       }
       toast(`Đã điền ${incoming.length} ảnh khớp chiều dọc/ngang vào trang ${idx + 1}.`);
-      S.cur = idx; S.sel = null; S.selDeco = null; S.panId = null; S.ts.clear(); S.ak = null; renderAll(); save();
+      S.cur = idx; clearSelection(); S.ts.clear(); S.ak = null; renderAll(); save();
       return;
     }
   }
@@ -4195,7 +4202,7 @@ async function addPhotosToPage(idx, ids) {
         return p;
       });
       S.pages.splice(idx + 1, 0, ...np);
-      S.cur = idx; S.sel = null; S.selDeco = null; S.panId = null; S.ts.clear(); S.ak = null; renderAll(); save();
+      S.cur = idx; clearSelection(); S.ts.clear(); S.ak = null; renderAll(); save();
       toast(`Phát hiện ${groups.length} concept khác nhau — đã tách riêng thành ${allChunks.length} trang chuẩn khung dọc/ngang.`);
       return;
     }
@@ -4220,7 +4227,7 @@ async function addPhotosToPage(idx, ids) {
     S.pages.splice(idx + 1, 0, ...np);
     toast(`Đã chia thông minh thành ${chunks.length} trang.`);
   }
-  S.cur = idx; S.sel = null; S.selDeco = null; S.panId = null; S.ts.clear(); S.ak = null; renderAll(); save();
+  S.cur = idx; clearSelection(); S.ts.clear(); S.ak = null; renderAll(); save();
 }
 
 function usageMap() {
@@ -4241,12 +4248,41 @@ function removeFromPage(id) {
   pg.tree = removeLeaf(pg.tree, id);
   pg.pick = -1;
   pg.albKey = null;
-  if (S.sel === id) S.sel = null;
+  S.selSet.delete(id);
+  if (S.sel === id) S.sel = S.selSet.size ? [...S.selSet].pop() : null;
   if (S.panId === id) S.panId = null;
   S.ak = null;
   renderAll();
   save();
   toast('Đã bỏ khung khỏi trang.');
+}
+
+function removeMultipleSelection() {
+  const pg = curPage();
+  if (!pg) return;
+  const { cellIds, decoIndices, total } = getValidSelection(pg);
+  if (!total) return;
+  pushHistory();
+  if (cellIds.length && pg.tree) {
+    animate();
+    for (const id of cellIds) {
+      if (findLeaf(pg.tree, id)) pg.tree = removeLeaf(pg.tree, id);
+    }
+    pg.pick = -1;
+    pg.albKey = null;
+  }
+  if (decoIndices.length && Array.isArray(pg.deco)) {
+    const sortedDesc = [...decoIndices].sort((a, b) => b - a);
+    for (const idx of sortedDesc) {
+      if (pg.deco[idx] && !pg.deco[idx].lock) pg.deco.splice(idx, 1);
+    }
+    if (!pg.deco.length) pg.deco = null;
+  }
+  clearSelection();
+  S.ak = null;
+  renderAll();
+  save();
+  toast(`Đã xóa ${total} đối tượng đang chọn khỏi trang.`);
 }
 
 function doSwap(idA, idB) {
@@ -4340,7 +4376,9 @@ function addGfxToPage(gid, pos) {
   }
   pg.deco.push(d);
   S.selDeco = pg.deco.length - 1;
+  S.selDecoSet = new Set([S.selDeco]);
   S.sel = null;
+  S.selSet.clear();
   S.panId = null;
   renderAll();
   save();
@@ -4532,7 +4570,9 @@ function addTextBox(preset, pos) {
   pg.deco.push(d);
   S.previewDeco = null;
   S.selDeco = pg.deco.length - 1;
+  S.selDecoSet = new Set([S.selDeco]);
   S.sel = null;
+  S.selSet.clear();
   S.panId = null;
   renderAll();
   save();
@@ -4541,17 +4581,20 @@ function addTextBox(preset, pos) {
 
 function addDeco(host, pg) {
   const isMain = host.id === 'page';
+  const totalSel = isMain ? (S.selSet.size + S.selDecoSet.size) : 0;
+  const isMulti = totalSel > 1;
   if (pg && Array.isArray(pg.deco) && pg.deco.length) {
     pg.deco.forEach((d, idx) => {
       if (!d) return;
+      const isDecoSel = isMain && (S.selDeco === idx || S.selDecoSet.has(idx));
       if (d.t === 'g') {
         const e = document.createElement('div');
-        e.className = 'dc gfx' + (isMain && S.selDeco === idx ? ' on' : '');
+        e.className = 'dc gfx' + (isDecoSel ? ' on' : '') + (isDecoSel && isMulti ? ' multi-sel' : '');
         e.dataset.i = idx;
         const img = new Image();
         img.draggable = false;
         e.appendChild(img);
-        if (isMain) {
+        if (isMain && !isMulti) {
           const hd = document.createElement('div');
           hd.className = 'tx-hd';
           hd.innerHTML = '<i data-th="nw"></i><i data-th="ne"></i><i data-th="se"></i><i data-th="sw"></i><i class="rot" data-th="rot" title="Xoay hình thiết kế">↻</i><i class="mov" data-th="mv" title="Kéo để di chuyển hình thiết kế">✥</i>';
@@ -4573,12 +4616,12 @@ function addDeco(host, pg) {
 
       if (d.t === 't') {
         const e = document.createElement('div');
-        e.className = 'dc tx' + (isMain && S.selDeco === idx ? ' on' : '');
+        e.className = 'dc tx' + (isDecoSel ? ' on' : '') + (isDecoSel && isMulti ? ' multi-sel' : '');
         e.dataset.i = idx;
         const inner = document.createElement('div');
         inner.className = 'tx-in';
         e.appendChild(inner);
-        if (isMain) {
+        if (isMain && !isMulti) {
           const hd = document.createElement('div');
           hd.className = 'tx-hd';
           hd.innerHTML = '<i data-th="nw"></i><i data-th="ne"></i><i data-th="se"></i><i data-th="sw"></i><i class="rot" data-th="rot" title="Xoay khung chữ">↻</i><i class="mov" data-th="mv" title="Kéo để di chuyển khung chữ">✥</i>';
@@ -4647,34 +4690,193 @@ function startDecoTransform(e, idx, mode) {
   e.stopPropagation();
   const pg = curPage(), d = pg.deco && pg.deco[idx];
   if (!d || d.lock) return;
-  const sz = S.size, m = pg.margin, W = Math.max(10, sz.w - 2 * m), H = Math.max(10, sz.h - 2 * m);
+  const sz = S.size, m = pg.margin, gap = pg.gap, W = Math.max(10, sz.w - 2 * m), H = Math.max(10, sz.h - 2 * m);
   const pe = $('#page'), r0 = pe.getBoundingClientRect();
   const sc = S.sc || (r0.width / sz.w) || 1;
+  const tol = 8 / sc;
   const o = {
     x: d.x, y: d.y, w: d.w, h: d.h, fs: d.fs || 14, rot: d.rot || 0,
+    px: m + d.x * W, py: m + d.y * H, pw: d.w * W, ph: d.h * H,
     runGap: d.runGap !== undefined ? d.runGap : 1.1,
     runs: Array.isArray(d.runs) ? d.runs.map(r => ({ fs: r.fs || d.fs || 11, ls: r.ls || 0 })) : null
   };
   const st = { x: e.clientX, y: e.clientY };
-  const cx = r0.left + ((m + (o.x + o.w / 2) * W) / sz.w) * r0.width;
-  const cy = r0.top + ((m + (o.y + o.h / 2) * H) / sz.h) * r0.height;
+  const cx = r0.left + ((o.px + o.pw / 2) / sz.w) * r0.width;
+  const cy = r0.top + ((o.py + o.ph / 2) / sz.h) * r0.height;
   const a0 = Math.atan2(st.y - cy, st.x - cx);
+
+  // Tập hợp các mốc đường gióng thông minh (mép trang, lề, đường gáy, 1/4, 3/4, khung ảnh và chữ/đồ họa khác)
+  const xs = [0, m, sz.w / 4, sz.w / 2, sz.w * 0.75, sz.w - m, sz.w];
+  const ys = [0, m, sz.h / 2, sz.h - m, sz.h];
+  const otherRects = [];
+
+  for (const k in S.rects) {
+    const r = S.rects[k];
+    if (!r) continue;
+    otherRects.push(r);
+    xs.push(r.x, r.x + r.w / 2, r.x + r.w);
+    ys.push(r.y, r.y + r.h / 2, r.y + r.h);
+    if (gap > 0) {
+      xs.push(r.x - gap, r.x + r.w + gap);
+      ys.push(r.y - gap, r.y + r.h + gap);
+    }
+  }
+
+  if (Array.isArray(pg.deco)) {
+    pg.deco.forEach((other, oIdx) => {
+      if (oIdx === idx || !other || other.hid) return;
+      const dx0 = m + other.x * W, dy0 = m + other.y * H, dw = other.w * W, dh = other.h * H;
+      otherRects.push({ x: dx0, y: dy0, w: dw, h: dh });
+      xs.push(dx0, dx0 + dw / 2, dx0 + dw);
+      ys.push(dy0, dy0 + dh / 2, dy0 + dh);
+      if (gap > 0) {
+        xs.push(dx0 - gap, dx0 + dw + gap);
+        ys.push(dy0 - gap, dy0 + dh + gap);
+      }
+    });
+  }
+
+  const sd = (vs, c) => {
+    let r = 0, bd = tol;
+    for (const v of c) for (const q of vs) {
+      const diff = v - q;
+      if (Math.abs(diff) < bd) { bd = Math.abs(diff); r = diff; }
+    }
+    return r;
+  };
+  const hit = (vs, c) => [...new Set(c.filter(v => vs.some(q => Math.abs(v - q) < 0.45)))];
+
+  const snapEqualGapX = (nx, nw, ny, nh) => {
+    let bestDelta = 0, bestDiff = tol, badges = [];
+    const rowNeighbors = otherRects.filter(r => Math.min(ny + nh, r.y + r.h) - Math.max(ny, r.y) > 4);
+    for (const r of rowNeighbors) {
+      if (gap > 0) {
+        const dRight = (r.x + r.w + gap) - nx;
+        if (Math.abs(dRight) < bestDiff) {
+          bestDiff = Math.abs(dRight);
+          bestDelta = dRight;
+          badges = [{ x: r.x + r.w, y: Math.max(ny, r.y), w: gap, h: Math.min(ny + nh, r.y + r.h) - Math.max(ny, r.y), txt: gap + 'mm' }];
+        }
+        const dLeft = (r.x - gap - nw) - nx;
+        if (Math.abs(dLeft) < bestDiff) {
+          bestDiff = Math.abs(dLeft);
+          bestDelta = dLeft;
+          badges = [{ x: r.x - gap, y: Math.max(ny, r.y), w: gap, h: Math.min(ny + nh, r.y + r.h) - Math.max(ny, r.y), txt: gap + 'mm' }];
+        }
+      }
+    }
+    const lefts = rowNeighbors.filter(r => r.x + r.w <= nx + nw / 2).sort((a, b) => (b.x + b.w) - (a.x + a.w));
+    const rights = rowNeighbors.filter(r => r.x >= nx + nw / 2).sort((a, b) => a.x - b.x);
+    if (lefts.length && rights.length) {
+      const L = lefts[0], R = rights[0];
+      const freeSpace = R.x - (L.x + L.w) - nw;
+      if (freeSpace >= 0) {
+        const targetX = (L.x + L.w) + freeSpace / 2;
+        const dMid = targetX - nx;
+        if (Math.abs(dMid) < bestDiff) {
+          bestDiff = Math.abs(dMid);
+          bestDelta = dMid;
+          const eqG = +(freeSpace / 2).toFixed(1);
+          const by = Math.max(ny, Math.min(L.y, R.y));
+          const bh = Math.max(12, Math.min(ny + nh, Math.max(L.y + L.h, R.y + R.h)) - by);
+          badges = [
+            { x: L.x + L.w, y: by, w: eqG, h: bh, txt: eqG + 'mm' },
+            { x: targetX + nw, y: by, w: eqG, h: bh, txt: eqG + 'mm' }
+          ];
+        }
+      }
+    }
+    return { delta: bestDelta, badges };
+  };
+
+  const snapEqualGapY = (ny, nh, nx, nw) => {
+    let bestDelta = 0, bestDiff = tol, badges = [];
+    const colNeighbors = otherRects.filter(r => Math.min(nx + nw, r.x + r.w) - Math.max(nx, r.x) > 4);
+    for (const r of colNeighbors) {
+      if (gap > 0) {
+        const dBot = (r.y + r.h + gap) - ny;
+        if (Math.abs(dBot) < bestDiff) {
+          bestDiff = Math.abs(dBot);
+          bestDelta = dBot;
+          badges = [{ x: Math.max(nx, r.x), y: r.y + r.h, w: Math.min(nx + nw, r.x + r.w) - Math.max(nx, r.x), h: gap, txt: gap + 'mm' }];
+        }
+        const dTop = (r.y - gap - nh) - ny;
+        if (Math.abs(dTop) < bestDiff) {
+          bestDiff = Math.abs(dTop);
+          bestDelta = dTop;
+          badges = [{ x: Math.max(nx, r.x), y: r.y - gap, w: Math.min(nx + nw, r.x + r.w) - Math.max(nx, r.x), h: gap, txt: gap + 'mm' }];
+        }
+      }
+    }
+    const tops = colNeighbors.filter(r => r.y + r.h <= ny + nh / 2).sort((a, b) => (b.y + b.h) - (a.y + a.h));
+    const bots = colNeighbors.filter(r => r.y >= ny + nh / 2).sort((a, b) => a.y - b.y);
+    if (tops.length && bots.length) {
+      const T = tops[0], B = bots[0];
+      const freeSpace = B.y - (T.y + T.h) - nh;
+      if (freeSpace >= 0) {
+        const targetY = (T.y + T.h) + freeSpace / 2;
+        const dMid = targetY - ny;
+        if (Math.abs(dMid) < bestDiff) {
+          bestDiff = Math.abs(dMid);
+          bestDelta = dMid;
+          const eqG = +(freeSpace / 2).toFixed(1);
+          const bx = Math.max(nx, Math.min(T.x, B.x));
+          const bw = Math.max(12, Math.min(nx + nw, Math.max(T.x + T.w, B.x + B.w)) - bx);
+          badges = [
+            { x: bx, y: T.y + T.h, w: bw, h: eqG, txt: eqG + 'mm' },
+            { x: bx, y: targetY + nh, w: bw, h: eqG, txt: eqG + 'mm' }
+          ];
+        }
+      }
+    }
+    return { delta: bestDelta, badges };
+  };
+
+  const draw = (gx, gy, gapBadges = []) => {
+    let h = $('#sg');
+    if (!h) { h = document.createElement('div'); h.id = 'sg'; pe.appendChild(h); }
+    h.innerHTML =
+      gx.map(v => '<i class="gl v' + (Math.abs(v - sz.w / 2) < 0.4 ? ' sp' : '') + '" style="left:' + v / sz.w * 100 + '%"></i>').join('') +
+      gy.map(v => '<i class="gl h' + (Math.abs(v - sz.h / 2) < 0.4 ? ' sp' : '') + '" style="top:' + v / sz.h * 100 + '%"></i>').join('') +
+      gapBadges.filter(b => b.w > 0.2 && b.h > 0.2).map(b =>
+        '<div class="gl-gap" style="left:' + (b.x / sz.w * 100) + '%;top:' + (b.y / sz.h * 100) + '%;width:' + (b.w / sz.w * 100) + '%;height:' + (b.h / sz.h * 100) + '%"><span>' + esc(b.txt) + '</span></div>'
+      ).join('');
+  };
+
   let pushed = false;
 
   const mv = ev => {
     ev.preventDefault();
-    const dx = (ev.clientX - st.x) / sc / W, dy = (ev.clientY - st.y) / sc / H;
+    const dxMm = (ev.clientX - st.x) / sc, dyMm = (ev.clientY - st.y) / sc;
+    const dx = dxMm / W, dy = dyMm / H;
     if (!pushed && (Math.abs(ev.clientX - st.x) + Math.abs(ev.clientY - st.y) >= 1)) {
       pushHistory();
       pushed = true;
+      pe.classList.add('gd');
     }
     if (!pushed) return;
+
+    let vx = [], vy = [], badges = [];
+
     if (mode === 'mv') {
-      let nx = clamp(o.x + dx, -0.5, 1.5 - o.w);
-      let ny = clamp(o.y + dy, -0.5, 1.5 - o.h);
-      if (Math.abs((nx + o.w / 2) - 0.5) < 0.012) { nx = 0.5 - o.w / 2; pe.classList.add('gd'); }
-      else pe.classList.remove('gd');
-      d.x = nx; d.y = ny;
+      let nx = clamp(o.px + dxMm, -o.pw * 0.5, sz.w - o.pw * 0.5);
+      let ny = clamp(o.py + dyMm, -o.ph * 0.5, sz.h - o.ph * 0.5);
+      const sxEdge = sd([nx, nx + o.pw / 2, nx + o.pw], xs);
+      const syEdge = sd([ny, ny + o.ph / 2, ny + o.ph], ys);
+      const gxInfo = snapEqualGapX(nx, o.pw, ny, o.ph);
+      const gyInfo = snapEqualGapY(ny, o.ph, nx, o.pw);
+
+      nx += sxEdge !== 0 ? sxEdge : gxInfo.delta;
+      ny += syEdge !== 0 ? syEdge : gyInfo.delta;
+      if (sxEdge === 0 && gxInfo.delta !== 0) badges.push(...gxInfo.badges);
+      if (syEdge === 0 && gyInfo.delta !== 0) badges.push(...gyInfo.badges);
+
+      nx = clamp(nx, -o.pw * 0.5, sz.w - o.pw * 0.5);
+      ny = clamp(ny, -o.ph * 0.5, sz.h - o.ph * 0.5);
+      d.x = (nx - m) / W;
+      d.y = (ny - m) / H;
+      vx = [nx, nx + o.pw / 2, nx + o.pw];
+      vy = [ny, ny + o.ph / 2, ny + o.ph];
     } else if (mode === 'rot') {
       let ang = o.rot + (Math.atan2(ev.clientY - cy, ev.clientX - cx) - a0) * 180 / Math.PI;
       ang = ((ang + 180) % 360 + 360) % 360 - 180;
@@ -4690,6 +4892,9 @@ function startDecoTransform(e, idx, mode) {
       d.h = clamp(o.h * scF, 0.02, 1.5);
       if (mode.includes('w')) d.x = o.x + (o.w - d.w);
       if (mode.includes('n')) d.y = o.y + (o.h - d.h);
+      const rx0 = m + d.x * W, ry0 = m + d.y * H, rx1 = rx0 + d.w * W, ry1 = ry0 + d.h * H;
+      vx = [mode.includes('w') ? rx0 : rx1];
+      vy = [mode.includes('n') ? ry0 : ry1];
     } else {
       const scX = mode.includes('e') ? (o.w + dx) / o.w : (o.w - dx) / o.w;
       const scY = mode.includes('s') ? (o.h + dy) / o.h : (o.h - dy) / o.h;
@@ -4708,7 +4913,12 @@ function startDecoTransform(e, idx, mode) {
       fitTextBox(d, pg);
       if (mode.includes('w')) d.x = o.x + (o.w - d.w);
       if (mode.includes('n')) d.y = o.y + (o.h - d.h);
+      const rx0 = m + d.x * W, ry0 = m + d.y * H, rx1 = rx0 + d.w * W, ry1 = ry0 + d.h * H;
+      vx = [mode.includes('w') ? rx0 : rx1];
+      vy = [mode.includes('n') ? ry0 : ry1];
     }
+
+    draw(hit(vx, xs), hit(vy, ys), badges);
     const dcEl = pe.querySelector('.dc[data-i="' + idx + '"]');
     if (dcEl) syncDecoDom(dcEl, d, pg);
     syncPropPanels();
@@ -4719,6 +4929,8 @@ function startDecoTransform(e, idx, mode) {
     window.removeEventListener('pointerup', up, true);
     window.removeEventListener('pointercancel', up, true);
     pe.classList.remove('gd');
+    const h = $('#sg');
+    if (h) h.remove();
     if (pushed) { renderStage(); save(); renderThumbCur(); }
   };
   window.addEventListener('pointermove', mv, true);
@@ -4835,13 +5047,16 @@ function renderStage() {
     const im = c.firstChild, u = (!L.lf.empty && id) ? S.urls[id] : null, src = u ? (u.p || u.t) : '';
     if (im && im.dataset.s !== src) { im.dataset.s = src; im.src = src; }
     placeCell(c, L.lf, L.x, L.y, L.w, L.h, true);
-    c.style.zIndex = S.sel === id ? '' : String(1 + Lidx);
-    c.classList.toggle('sel', S.sel === id);
-    c.classList.toggle('pan-mode', S.panId === id && !L.lf.empty);
+    const isMulti = (S.selSet.size + S.selDecoSet.size) > 1;
+    const isCellSel = S.sel === id || S.selSet.has(id);
+    c.style.zIndex = isCellSel ? '' : String(1 + Lidx);
+    c.classList.toggle('sel', isCellSel);
+    c.classList.toggle('multi-sel', isMulti && isCellSel);
+    c.classList.toggle('pan-mode', !isMulti && S.panId === id && !L.lf.empty);
     c.classList.toggle('sm', L.w * sc < 130 || L.h * sc < 56);
     let bar = c.querySelector('.bar');
-    if (S.sel === id && !bar) { bar = document.createElement('div'); bar.className = 'bar'; bar.innerHTML = BAR; c.appendChild(bar); }
-    else if (S.sel !== id && bar) bar.remove();
+    if (S.sel === id && !isMulti && !bar) { bar = document.createElement('div'); bar.className = 'bar'; bar.innerHTML = BAR; c.appendChild(bar); }
+    else if ((S.sel !== id || isMulti) && bar) bar.remove();
   });
   el.querySelectorAll('.cell').forEach(c => { if (!keep.has(c.dataset.id)) c.remove(); });
   el.querySelectorAll('.dv').forEach(d => d.remove());
@@ -4862,11 +5077,40 @@ function renderStage() {
     el.appendChild(d);
   }
 
-  el.querySelectorAll('.dc,.gbox,.hbox').forEach(d => d.remove());
+  el.querySelectorAll('.dc,.gbox,.hbox,.multi-box').forEach(d => d.remove());
   addDeco(el, pg);
 
+  const selInfo = getValidSelection(pg);
+  if (selInfo.total > 1) {
+    const m0 = pg.margin, W0 = Math.max(10, sz.w - 2 * m0), H0 = Math.max(10, sz.h - 2 * m0);
+    let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+    for (const id of selInfo.cellIds) {
+      const r = S.rects[id];
+      minX = Math.min(minX, r.x); minY = Math.min(minY, r.y);
+      maxX = Math.max(maxX, r.x + r.w); maxY = Math.max(maxY, r.y + r.h);
+    }
+    for (const idx of selInfo.decoIndices) {
+      const d = pg.deco[idx];
+      if (!d) continue;
+      const dx0 = m0 + d.x * W0, dy0 = m0 + d.y * H0, dw = d.w * W0, dh = d.h * H0;
+      minX = Math.min(minX, dx0); minY = Math.min(minY, dy0);
+      maxX = Math.max(maxX, dx0 + dw); maxY = Math.max(maxY, dy0 + dh);
+    }
+    if (minX < Infinity) {
+      const mb = document.createElement('div');
+      mb.className = 'multi-box';
+      mb.style.left = (minX / sz.w * 100) + '%';
+      mb.style.top = (minY / sz.h * 100) + '%';
+      mb.style.width = ((maxX - minX) / sz.w * 100) + '%';
+      mb.style.height = ((maxY - minY) / sz.h * 100) + '%';
+      const labelNoun = selInfo.decoIndices.length === 0 ? 'hình' : 'đối tượng';
+      mb.innerHTML = '<span>Đang chọn ' + selInfo.total + ' ' + labelNoun + ' · Kéo để di chuyển nhóm</span>';
+      el.appendChild(mb);
+    }
+  }
+
   const sl = S.sel && findLeaf(pg.tree, S.sel), rs = sl && S.rects[S.sel], ph0 = (sl && !sl.empty) ? S.photos[S.sel] : null;
-  if (sl && rs) {
+  if (sl && rs && selInfo.total <= 1) {
     const mk = cls => { const d = document.createElement('div'), q = d.style; d.className = cls; q.left = rs.x / sz.w * 100 + '%'; q.top = rs.y / sz.h * 100 + '%'; q.width = rs.w / sz.w * 100 + '%'; q.height = rs.h / sz.h * 100 + '%'; el.appendChild(d); return d; };
     if (ph0 && (S.gh === S.sel || S.panId === S.sel)) {
       const g = mk('gbox'), im = new Image(), b = imgBox(rs.w, rs.h, ph0.w / ph0.h, sl.z, sl.x, sl.y), is = im.style;
@@ -4921,7 +5165,21 @@ function syncSel() {
   if (tbCrop) tbCrop.disabled = !(canCropCell || canCropGfx);
   if (tbCenter) tbCenter.disabled = !decoObj;
 
-  if (!lf) { S.sel = null; $('#selSec').style.display = 'none'; return; }
+  const selInfo = getValidSelection(pg);
+  if (selInfo.total > 1) {
+    $('#txtSec').hidden = true;
+    $('#gfxSec').hidden = true;
+    $('#selSec').style.display = '';
+    $('#selImg').style.display = 'none';
+    $('#selRate').style.display = 'none';
+    $('#zoomRow').style.display = 'none';
+    $('#bCropCell').style.display = 'none';
+    $('#bRs').style.display = 'none';
+    const labelNoun = selInfo.decoIndices.length === 0 ? 'khung hình' : 'đối tượng';
+    $('#selInfo').textContent = `Đang chọn ${selInfo.total} ${labelNoun} — kéo thả chuột hoặc dùng phím mũi tên ↑↓←→ để di chuyển cùng lúc.`;
+    return;
+  }
+  if (!lf) { S.sel = null; S.selSet.clear(); $('#selSec').style.display = 'none'; return; }
   $('#selSec').style.display = '';
   if (lf.empty) {
     $('#selImg').style.display = 'none';
@@ -5018,7 +5276,7 @@ function renderLayers() {
     const d = decos[i];
     if (!d) continue;
     const row = document.createElement('div');
-    row.className = 'ly' + (S.selDeco === i ? ' on' : '');
+    row.className = 'ly' + ((S.selDeco === i || S.selDecoSet.has(i)) ? ' on' : '');
     row.dataset.ti = i;
     if (d.t === 'g') {
       const src = getGfxSrcById(d.gid);
@@ -5050,7 +5308,7 @@ function renderLayers() {
     const ph = (!lf.empty && id) ? S.photos[id] : null;
     const u = (!lf.empty && id) ? S.urls[id] : null;
     const row = document.createElement('div');
-    row.className = 'ly' + (S.sel === id ? ' on' : '');
+    row.className = 'ly' + ((S.sel === id || S.selSet.has(id)) ? ' on' : '');
     row.dataset.id = id;
     const thumbSrc = (u && (u.t || u.p)) || '';
     const title = ph ? (ph.name || ('Ảnh ' + (idx + 1))) : ('Khung trống ' + (idx + 1));
@@ -5156,10 +5414,10 @@ function parseT(s) { let i = 0; const P = () => { if (s[i] === 'p') { i++; retur
 const idxT = (n, c = { i: 0 }) => { if (n.k === 'p') { n.i = c.i++; n.asp = 1; return n; } idxT(n.a, c); idxT(n.b, c); return n; };
 const TPL_SRC = {
   1: ['p'],
-  2: ['v.5(p,p)', 'h.5(p,p)', 'v.62(p,p)', 'v.38(p,p)', 'h.62(p,p)'],
-  3: ['v.5(p,h.5(p,p))', 'v.6(p,h.5(p,p))', 'v.4(h.5(p,p),p)', 'h.6(p,v.5(p,p))', 'v.34(p,v.5(p,p))', 'h.34(p,h.5(p,p))'],
-  4: ['v.5(h.5(p,p),h.5(p,p))', 'v.5(p,h.34(p,h.5(p,p)))', 'v.6(p,h.34(p,h.5(p,p)))', 'h.6(p,v.34(p,v.5(p,p)))', 'v.25(p,h.34(p,h.5(p,p)))', 'h.25(p,h.34(p,h.5(p,p)))'],
-  5: ['v.5(h.5(p,p),h.34(p,h.5(p,p)))', 'h.58(v.5(p,p),v.34(p,v.5(p,p)))', 'v.4(p,h.5(v.5(p,p),v.5(p,p)))', 'v.5(p,h.25(p,h.34(p,h.5(p,p))))', 'h.5(v.5(p,p),v.34(p,v.5(p,p)))']
+  2: ['v.5(p,p)', 'v.62(p,p)', 'v.38(p,p)'],
+  3: [],
+  4: ['v.5(h.5(p,p),h.5(p,p))', 'v.5(p,h.34(p,h.5(p,p)))', 'v.6(p,h.34(p,h.5(p,p)))'],
+  5: ['v.5(h.5(p,p),h.34(p,h.5(p,p)))', 'h.58(v.5(p,p),v.34(p,v.5(p,p)))', 'v.4(p,h.5(v.5(p,p),v.5(p,p)))', 'h.5(v.5(p,p),v.34(p,v.5(p,p)))']
 };
 const TPLS = {}; for (const n in TPL_SRC) TPLS[n] = TPL_SRC[n].map(s => ({ s, n: +n, tree: idxT(parseT(s)) }));
 const TPL_ALL = Object.values(TPLS).flat();
@@ -5378,7 +5636,7 @@ function applyMergedItem(item, targetPageIdx = S.cur, silent = false) {
     pushHistory(); animate();
     pg.tree = tplTree(t.tree, ids); pg.pick = -1; pg.albKey = item.key;
     pg.margin = t.margin ?? pg.margin; pg.gap = t.gap ?? pg.gap; pg.radius = t.radius ?? pg.radius;
-    S.cur = targetPageIdx; S.sel = null; S.selDeco = null; S.panId = null; S.ts.clear(); S.ak = null;
+    S.cur = targetPageIdx; clearSelection(); S.ts.clear(); S.ak = null;
     renderAll(); save();
     if (!silent) toast('Đã áp dụng ' + t.name + '.');
     return;
@@ -5391,7 +5649,7 @@ function applyMergedItem(item, targetPageIdx = S.cur, silent = false) {
   pg.radius = 0;
   pg.pick = -1;
   pg.albKey = item.key;
-  S.cur = targetPageIdx; S.sel = null; S.selDeco = null; S.panId = null; S.ts.clear(); S.ak = null;
+  S.cur = targetPageIdx; clearSelection(); S.ts.clear(); S.ak = null;
   renderAll(); save();
   if (!silent) {
     if (ids.length < item.n) {
@@ -5540,7 +5798,7 @@ function albRank(ids) {
 }
 function albApply(a, pg) {
   pushHistory(); animate(); pg.tree = a.tr; pg.margin = a.t.m; pg.radius = 0; pg.pick = -1; pg.albKey = a.t.key;
-  S.sel = null; S.selDeco = null; S.panId = null; renderAll(); save();
+  clearSelection(); renderAll(); save();
 }
 
 /* =====================================================================
@@ -6112,6 +6370,50 @@ function nudgeSelection(dxMm, dyMm) {
   if (!pg) return false;
   const sz = S.size, m = pg.margin;
   const W = Math.max(10, sz.w - 2 * m), H = Math.max(10, sz.h - 2 * m);
+  const selInfo = getValidSelection(pg);
+
+  if (selInfo.total > 1) {
+    let actualDx = dxMm, actualDy = dyMm;
+    if (selInfo.cellIds.length) {
+      let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+      for (const id of selInfo.cellIds) {
+        const r = S.rects[id];
+        minX = Math.min(minX, r.x); minY = Math.min(minY, r.y);
+        maxX = Math.max(maxX, r.x + r.w); maxY = Math.max(maxY, r.y + r.h);
+      }
+      actualDx = clamp(dxMm, -minX, sz.w - maxX);
+      actualDy = clamp(dyMm, -minY, sz.h - maxY);
+    }
+    if (Math.abs(actualDx) < 1e-6 && Math.abs(actualDy) < 1e-6) return true;
+    coalesce();
+    if (selInfo.cellIds.length) {
+      toFree(pg);
+      for (const id of selInfo.cellIds) {
+        const lf = findLeaf(pg.tree, id);
+        const rc = S.rects[id];
+        if (!lf || !rc) continue;
+        const nx = rc.x + actualDx, ny = rc.y + actualDy;
+        lf.fx = (nx - m) / W;
+        lf.fy = (ny - m) / H;
+        lf.fw = rc.w / W;
+        lf.fh = rc.h / H;
+        rc.x = nx; rc.y = ny;
+      }
+      pg.pick = -1;
+    }
+    for (const idx of selInfo.decoIndices) {
+      const d = pg.deco[idx];
+      if (!d || d.lock) continue;
+      d.x = clamp(+(d.x + actualDx / W).toFixed(5), -0.5, 1.5 - (d.w || 0.1));
+      d.y = clamp(+(d.y + actualDy / H).toFixed(5), -0.5, 1.5 - (d.h || 0.1));
+      const dcEl = $('#page').querySelector('.dc[data-i="' + idx + '"]');
+      if (dcEl) syncDecoDom(dcEl, d, pg);
+    }
+    requestStage();
+    renderThumbCur();
+    save();
+    return true;
+  }
 
   if (S.selDeco !== null && Array.isArray(pg.deco) && pg.deco[S.selDeco]) {
     const d = pg.deco[S.selDeco];
@@ -6348,6 +6650,60 @@ function alignSelectedItem(mode) {
   if (!pg) return;
   const sz = S.size, m = pg.margin, gap = pg.gap;
   const W = Math.max(10, sz.w - 2 * m), H = Math.max(10, sz.h - 2 * m);
+  const selInfo = getValidSelection(pg);
+
+  if (selInfo.total > 1) {
+    pushHistory();
+    if (selInfo.cellIds.length) {
+      animate();
+      toFree(pg);
+    }
+    let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+    for (const id of selInfo.cellIds) {
+      const r = S.rects[id];
+      minX = Math.min(minX, r.x); minY = Math.min(minY, r.y);
+      maxX = Math.max(maxX, r.x + r.w); maxY = Math.max(maxY, r.y + r.h);
+    }
+    for (const idx of selInfo.decoIndices) {
+      const d = pg.deco[idx];
+      if (!d || d.lock) continue;
+      const dx0 = m + d.x * W, dy0 = m + d.y * H, dw = d.w * W, dh = d.h * H;
+      minX = Math.min(minX, dx0); minY = Math.min(minY, dy0);
+      maxX = Math.max(maxX, dx0 + dw); maxY = Math.max(maxY, dy0 + dh);
+    }
+    const grpCx = (minX + maxX) / 2, grpCy = (minY + maxY) / 2;
+    for (const id of selInfo.cellIds) {
+      const r = S.rects[id], lf = findLeaf(pg.tree, id);
+      if (!r || !lf) continue;
+      let nx = r.x, ny = r.y;
+      if (mode === 'left') nx = minX;
+      else if (mode === 'cx') nx = clamp(grpCx - r.w / 2, 0, sz.w - r.w);
+      else if (mode === 'right') nx = maxX - r.w;
+      else if (mode === 'top') ny = minY;
+      else if (mode === 'cy') ny = clamp(grpCy - r.h / 2, 0, sz.h - r.h);
+      else if (mode === 'bottom') ny = maxY - r.h;
+      lf.fx = (nx - m) / W;
+      lf.fy = (ny - m) / H;
+    }
+    for (const idx of selInfo.decoIndices) {
+      const d = pg.deco[idx];
+      if (!d || d.lock) continue;
+      const dw = d.w * W, dh = d.h * H;
+      let nx = m + d.x * W, ny = m + d.y * H;
+      if (mode === 'left') nx = minX;
+      else if (mode === 'cx') nx = grpCx - dw / 2;
+      else if (mode === 'right') nx = maxX - dw;
+      else if (mode === 'top') ny = minY;
+      else if (mode === 'cy') ny = grpCy - dh / 2;
+      else if (mode === 'bottom') ny = maxY - dh;
+      d.x = (nx - m) / W;
+      d.y = (ny - m) / H;
+    }
+    if (selInfo.cellIds.length) pg.pick = -1;
+    renderAll();
+    save();
+    return;
+  }
 
   // Nếu chọn đối tượng chữ hoặc đồ họa PNG
   if (S.selDeco !== null && Array.isArray(pg.deco) && pg.deco[S.selDeco]) {
@@ -6652,24 +7008,191 @@ function startSwap(e, id) {
   addEventListener('pointermove', mv); addEventListener('pointerup', up);
 }
 
-function selectLeaf(id) {
-  if (S.sel === id && S.selDeco === null) return;
-  S.sel = id;
-  S.selDeco = null;
-  if (S.panId && S.panId !== id) S.panId = null;
+function selectLeaf(id, additive = false) {
+  if (!id) return;
+  if (additive) {
+    if (S.sel && !S.selSet.has(S.sel)) S.selSet.add(S.sel);
+    if (S.selDeco !== null && !S.selDecoSet.has(S.selDeco)) S.selDecoSet.add(S.selDeco);
+    const totalNow = S.selSet.size + S.selDecoSet.size;
+    if (S.selSet.has(id)) {
+      if (totalNow > 1) {
+        S.selSet.delete(id);
+        if (S.sel === id) S.sel = S.selSet.size ? [...S.selSet].pop() : null;
+      }
+    } else {
+      S.selSet.add(id);
+      S.sel = id;
+    }
+    S.panId = null;
+  } else {
+    if (S.sel === id && S.selSet.size === 1 && S.selDeco === null && S.selDecoSet.size === 0) return;
+    S.sel = id;
+    S.selSet = new Set([id]);
+    S.selDeco = null;
+    S.selDecoSet.clear();
+    if (S.panId && S.panId !== id) S.panId = null;
+  }
   renderStage();
   syncSel();
 }
 
-function selectDeco(i, runIdx = -1) {
-  S.selDeco = i;
+function selectDeco(i, runIdx = -1, additive = false) {
   activeRunIdx = runIdx;
-  S.sel = null;
   S.panId = null;
-  $('#page').querySelectorAll('.cell.sel,.cell.pan-mode').forEach(c => c.classList.remove('sel', 'pan-mode'));
-  $('#page').querySelectorAll('.gbox,.hbox,.bar').forEach(x => x.remove());
-  $('#page').querySelectorAll('.dc').forEach(el => el.classList.toggle('on', +el.dataset.i === i));
+  if (additive) {
+    if (S.sel && !S.selSet.has(S.sel)) S.selSet.add(S.sel);
+    if (S.selDeco !== null && !S.selDecoSet.has(S.selDeco)) S.selDecoSet.add(S.selDeco);
+    const totalNow = S.selSet.size + S.selDecoSet.size;
+    if (S.selDecoSet.has(i)) {
+      if (totalNow > 1) {
+        S.selDecoSet.delete(i);
+        if (S.selDeco === i) S.selDeco = S.selDecoSet.size ? [...S.selDecoSet].pop() : null;
+      }
+    } else {
+      S.selDecoSet.add(i);
+      S.selDeco = i;
+    }
+    renderStage();
+    syncSel();
+    return;
+  }
+  S.selDeco = i;
+  S.selDecoSet = new Set([i]);
+  S.sel = null;
+  S.selSet.clear();
+  renderStage();
   syncSel();
+}
+
+function startMultiGroupMove(e, cellIds, decoIndices) {
+  e.preventDefault(); e.stopPropagation();
+  const pg = curPage(); if (!pg) return;
+  const validCells = [...new Set(cellIds)].filter(id => S.rects[id]);
+  const validDecos = [...new Set(decoIndices)].filter(idx => Array.isArray(pg.deco) && pg.deco[idx] && !pg.deco[idx].lock);
+  if (validCells.length + validDecos.length < 2) {
+    if (validCells[0]) startFrame(e, validCells[0], 'mv');
+    else if (validDecos[0] !== undefined) startDecoTransform(e, validDecos[0], 'mv');
+    return;
+  }
+
+  const sz = S.size, m = pg.margin, W = Math.max(10, sz.w - 2 * m), H = Math.max(10, sz.h - 2 * m);
+  const st = { x: e.clientX, y: e.clientY }, tol = 8 / S.sc, pe = $('#page');
+
+  const origCells = {};
+  const origDecos = {};
+  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+
+  for (const id of validCells) {
+    const r = S.rects[id];
+    origCells[id] = { x: r.x, y: r.y, w: r.w, h: r.h };
+    minX = Math.min(minX, r.x); minY = Math.min(minY, r.y);
+    maxX = Math.max(maxX, r.x + r.w); maxY = Math.max(maxY, r.y + r.h);
+  }
+  for (const idx of validDecos) {
+    const d = pg.deco[idx];
+    const dx0 = m + d.x * W, dy0 = m + d.y * H, dw = d.w * W, dh = d.h * H;
+    origDecos[idx] = { x: d.x, y: d.y, dx0, dy0, dw, dh };
+    minX = Math.min(minX, dx0); minY = Math.min(minY, dy0);
+    maxX = Math.max(maxX, dx0 + dw); maxY = Math.max(maxY, dy0 + dh);
+  }
+
+  const grpW = maxX - minX, grpH = maxY - minY;
+  const cellSet = new Set(validCells);
+  const decoSet = new Set(validDecos);
+
+  const xs = [0, m, sz.w / 4, sz.w / 2, sz.w * 0.75, sz.w - m, sz.w];
+  const ys = [0, m, sz.h / 2, sz.h - m, sz.h];
+  for (const k in S.rects) {
+    if (!cellSet.has(k)) {
+      const r = S.rects[k];
+      xs.push(r.x, r.x + r.w / 2, r.x + r.w);
+      ys.push(r.y, r.y + r.h / 2, r.y + r.h);
+    }
+  }
+  if (Array.isArray(pg.deco)) {
+    pg.deco.forEach((d, idx) => {
+      if (!d || d.hid || decoSet.has(idx)) return;
+      const dx0 = m + d.x * W, dy0 = m + d.y * H, dw = d.w * W, dh = d.h * H;
+      xs.push(dx0, dx0 + dw / 2, dx0 + dw);
+      ys.push(dy0, dy0 + dh / 2, dy0 + dh);
+    });
+  }
+
+  const sd = (vs, c) => {
+    let r = 0, bd = tol;
+    for (const v of c) for (const q of vs) {
+      const d = v - q;
+      if (Math.abs(d) < bd) { bd = Math.abs(d); r = d; }
+    }
+    return r;
+  };
+  const hit = (vs, c) => [...new Set(c.filter(v => vs.some(q => Math.abs(v - q) < 0.45)))];
+
+  const draw = (gx, gy) => {
+    let h = $('#sg'); if (!h) { h = document.createElement('div'); h.id = 'sg'; pe.appendChild(h); }
+    h.innerHTML =
+      gx.map(v => '<i class="gl v' + (Math.abs(v - sz.w / 2) < 0.4 ? ' sp' : '') + '" style="left:' + v / sz.w * 100 + '%"></i>').join('') +
+      gy.map(v => '<i class="gl h' + (Math.abs(v - sz.h / 2) < 0.4 ? ' sp' : '') + '" style="top:' + v / sz.h * 100 + '%"></i>').join('');
+  };
+
+  let pushed = false;
+  const mv = ev => {
+    const rawDx = (ev.clientX - st.x) / S.sc;
+    const rawDy = (ev.clientY - st.y) / S.sc;
+    if (!pushed) {
+      if (Math.abs(rawDx) + Math.abs(rawDy) < 0.6) return;
+      pushHistory();
+      if (validCells.length) toFree(pg);
+      pushed = true;
+      pe.classList.add('gd');
+    }
+    const minClampX = validCells.length ? -minX : -sz.w;
+    const maxClampX = validCells.length ? (sz.w - maxX) : sz.w;
+    const minClampY = validCells.length ? -minY : -sz.h;
+    const maxClampY = validCells.length ? (sz.h - maxY) : sz.h;
+
+    let dx = clamp(rawDx, minClampX, maxClampX);
+    let dy = clamp(rawDy, minClampY, maxClampY);
+    const gx0 = minX + dx, gy0 = minY + dy;
+    dx = clamp(dx + sd([gx0, gx0 + grpW / 2, gx0 + grpW], xs), minClampX, maxClampX);
+    dy = clamp(dy + sd([gy0, gy0 + grpH / 2, gy0 + grpH], ys), minClampY, maxClampY);
+
+    const sx0 = minX + dx, sy0 = minY + dy;
+    draw(hit([sx0, sx0 + grpW / 2, sx0 + grpW], xs), hit([sy0, sy0 + grpH / 2, sy0 + grpH], ys));
+
+    for (const id of validCells) {
+      const lf = findLeaf(pg.tree, id);
+      const o = origCells[id];
+      if (!lf || !o) continue;
+      const fx0 = o.x + dx, fy0 = o.y + dy;
+      lf.fx = (fx0 - m) / W;
+      lf.fy = (fy0 - m) / H;
+      lf.fw = o.w / W;
+      lf.fh = o.h / H;
+      S.rects[id] = { x: fx0, y: fy0, w: o.w, h: o.h };
+    }
+    for (const idx of validDecos) {
+      const d = pg.deco[idx];
+      const o = origDecos[idx];
+      if (!d || !o) continue;
+      d.x = o.x + dx / W;
+      d.y = o.y + dy / H;
+      const dcEl = pe.querySelector('.dc[data-i="' + idx + '"]');
+      if (dcEl) syncDecoDom(dcEl, d, pg);
+    }
+    if (validCells.length) pg.pick = -1;
+    requestStage();
+  };
+
+  const up = () => {
+    removeEventListener('pointermove', mv);
+    removeEventListener('pointerup', up);
+    pe.classList.remove('gd');
+    const h = $('#sg'); if (h) h.remove();
+    if (pushed) { renderStage(); save(); renderThumbCur(); }
+  };
+  addEventListener('pointermove', mv);
+  addEventListener('pointerup', up);
 }
 
 (function bindStage() {
@@ -6705,8 +7228,8 @@ function selectDeco(i, runIdx = -1) {
       addEventListener('pointerup', up, true);
       return;
     }
-    if (e.target === st && (S.sel || S.panId || S.selDeco !== null)) {
-      S.sel = null; S.panId = null; S.selDeco = null; renderStage(); syncSel();
+    if (e.target === st && (S.sel || S.selSet.size || S.panId || S.selDeco !== null || S.selDecoSet.size)) {
+      clearSelection(); renderStage(); syncSel();
     }
   }, true);
 
@@ -6774,7 +7297,47 @@ function selectDeco(i, runIdx = -1) {
       e.preventDefault(); e.stopPropagation();
       const runHit = e.target.closest('.tx-run');
       const nextRun = (S.selDeco === idx && runHit) ? (+runHit.dataset.ri) : (S.selDeco === idx ? activeRunIdx : -1);
-      selectDeco(idx, nextRun);
+
+      if (e.shiftKey) {
+        selectDeco(idx, nextRun, true);
+        const selInfo = getValidSelection();
+        if (selInfo.total > 1) {
+          const sx = e.clientX, sy = e.clientY;
+          const mv = ev => {
+            if (Math.hypot(ev.clientX - sx, ev.clientY - sy) > 4) {
+              removeEventListener('pointermove', mv); removeEventListener('pointerup', up);
+              startMultiGroupMove(ev, selInfo.cellIds, selInfo.decoIndices);
+            }
+          };
+          const up = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); };
+          addEventListener('pointermove', mv); addEventListener('pointerup', up);
+        }
+        return;
+      }
+
+      const preSel = getValidSelection();
+      if (preSel.total > 1 && preSel.decoIndices.includes(idx)) {
+        S.selDeco = idx;
+        renderStage();
+        syncSel();
+        const sx = e.clientX, sy = e.clientY;
+        let dragging = false;
+        const mv = ev => {
+          if (!dragging && Math.hypot(ev.clientX - sx, ev.clientY - sy) > 4) {
+            dragging = true;
+            removeEventListener('pointermove', mv); removeEventListener('pointerup', up);
+            startMultiGroupMove(ev, preSel.cellIds, preSel.decoIndices);
+          }
+        };
+        const up = () => {
+          removeEventListener('pointermove', mv); removeEventListener('pointerup', up);
+          if (!dragging) selectDeco(idx, nextRun, false);
+        };
+        addEventListener('pointermove', mv); addEventListener('pointerup', up);
+        return;
+      }
+
+      selectDeco(idx, nextRun, false);
       startDecoTransform(e, idx, 'mv');
       return;
     }
@@ -6791,12 +7354,56 @@ function selectDeco(i, runIdx = -1) {
     if (e.target.closest('.bar')) return;
     const cell = e.target.closest('.cell');
     if (!cell) {
-      if (S.sel || S.panId || S.selDeco !== null) { S.sel = null; S.panId = null; S.selDeco = null; renderStage(); syncSel(); }
+      if (S.sel || S.selSet.size || S.panId || S.selDeco !== null || S.selDecoSet.size) {
+        clearSelection(); renderStage(); syncSel();
+      }
       return;
     }
     e.preventDefault();
     const id = cell.dataset.id;
-    selectLeaf(id);
+
+    // Giữ Shift + click để chọn / bỏ chọn nhiều khung hình cùng lúc
+    if (e.shiftKey) {
+      selectLeaf(id, true);
+      const selInfo = getValidSelection();
+      if (selInfo.total > 1) {
+        const sx = e.clientX, sy = e.clientY;
+        const mv = ev => {
+          if (Math.hypot(ev.clientX - sx, ev.clientY - sy) > 4) {
+            removeEventListener('pointermove', mv); removeEventListener('pointerup', up);
+            startMultiGroupMove(ev, selInfo.cellIds, selInfo.decoIndices);
+          }
+        };
+        const up = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); };
+        addEventListener('pointermove', mv); addEventListener('pointerup', up);
+      }
+      return;
+    }
+
+    // Nếu đang chọn nhiều đối tượng và nắm kéo 1 hình trong nhóm -> di chuyển cả nhóm cùng lúc
+    const preSel = getValidSelection();
+    if (preSel.total > 1 && preSel.cellIds.includes(id)) {
+      S.sel = id;
+      renderStage();
+      syncSel();
+      const sx = e.clientX, sy = e.clientY;
+      let dragging = false;
+      const mv = ev => {
+        if (!dragging && Math.hypot(ev.clientX - sx, ev.clientY - sy) > 4) {
+          dragging = true;
+          removeEventListener('pointermove', mv); removeEventListener('pointerup', up);
+          startMultiGroupMove(ev, preSel.cellIds, preSel.decoIndices);
+        }
+      };
+      const up = () => {
+        removeEventListener('pointermove', mv); removeEventListener('pointerup', up);
+        if (!dragging) selectLeaf(id, false);
+      };
+      addEventListener('pointermove', mv); addEventListener('pointerup', up);
+      return;
+    }
+
+    selectLeaf(id, false);
     if (e.altKey) { startFrame(e, id, 'mv'); return; }
     const lf = findLeaf(curPage().tree, id);
     if (S.panId === id && lf && !lf.empty) { startPan(e, cell); return; }
@@ -6989,9 +7596,7 @@ bindPages($('#pgList')); bindPages($('#gridBox'));
 
 function go(i) {
   S.cur = clamp(i, 0, S.pages.length - 1);
-  S.sel = null;
-  S.selDeco = null;
-  S.panId = null;
+  clearSelection();
   S.ak = null;
   renderAll();
   save();
@@ -7062,7 +7667,7 @@ function renderGfxLibrary() {
         '<div class="gfx-card" draggable="true" data-gid="' + esc(g.id) + '" title="Nhấn để chèn · Bấm ✂ để cắt vùng ảnh: ' + esc(g.name) + '">' +
         '<button type="button" class="gfx-crop" data-cropgfx="' + esc(g.id) + '" title="Cắt (Crop) hình thiết kế này">✂ Crop</button>' +
         '<button type="button" class="gfx-del" data-delgfx="' + esc(g.id) + '" title="Xóa khỏi kho">✕</button>' +
-        '<img src="' + esc(S.gfxUrls[g.id] || '') + '" alt="">' +
+        '<div class="gfx-thumb"><img src="' + esc(S.gfxUrls[g.id] || '') + '" alt=""></div>' +
         '<span class="gfx-lbl">' + esc(g.name) + '</span></div>'
       ).join('');
     }
@@ -7072,7 +7677,7 @@ function renderGfxLibrary() {
     bBox.innerHTML = BUILTIN_GFX.map(g =>
       '<div class="gfx-card" draggable="true" data-gid="' + esc(g.id) + '" title="Nhấn để chèn · Bấm ✂ để cắt vùng ảnh: ' + esc(g.name) + '">' +
       '<button type="button" class="gfx-crop" data-cropgfx="' + esc(g.id) + '" title="Cắt (Crop) hình thiết kế này">✂ Crop</button>' +
-      '<img src="' + esc(g.url) + '" alt="">' +
+      '<div class="gfx-thumb' + (g.lightBg ? ' light-chk' : '') + '"><img src="' + esc(g.url) + '" alt=""></div>' +
       '<span class="gfx-lbl">' + esc(g.name) + '</span></div>'
     ).join('');
   }
@@ -7339,7 +7944,7 @@ async function loadProjectFromPc(file) {
     for (const id of Object.keys(S.photos)) if (!validOrder.includes(id)) validOrder.push(id);
     S.order = validOrder;
     prunePages();
-    S.sel = null; S.selDeco = null; S.panId = null; S.ts.clear(); S.zoom = 1;
+    clearSelection(); S.ts.clear(); S.zoom = 1;
     H.u.length = 0; H.r.length = 0;
     await saveNow();
     syncHeader(); updZoomLabel(); renderGfxLibrary(); renderAll();
@@ -7541,7 +8146,7 @@ function setSize(w, h) {
     }
   }
 
-  S.sel = null; S.selDeco = null; S.panId = null;
+  clearSelection();
   syncHeader(); renderAll(); save();
   toast('Đã chuyển khổ trang sang ' + +(w / 10).toFixed(1) + ' × ' + +(h / 10).toFixed(1) + ' cm và khớp toàn bộ hình & chữ.');
 }
@@ -7656,10 +8261,10 @@ function setView(v) {
   $('#bDup').onclick = () => { pushHistory(); const c = JSON.parse(JSON.stringify(curPage())); c.id = uid(); S.pages.splice(S.cur + 1, 0, c); go(S.cur + 1); };
   $('#bClearPg').onclick = () => {
     const pg = curPage(); if (!pg.tree && !pg.deco) return;
-    pushHistory(); pg.tree = null; pg.deco = null; pg.pick = 0; pg.albKey = null; S.sel = null; S.selDeco = null; S.panId = null; S.ak = null;
+    pushHistory(); pg.tree = null; pg.deco = null; pg.pick = 0; pg.albKey = null; clearSelection(); S.ak = null;
     renderAll(); save(); toast('Đã đưa trang ' + (S.cur + 1) + ' về trang trống.');
   };
-  $('#bDel').onclick = () => { if (S.pages.length < 2) return; pushHistory(); S.pages.splice(S.cur, 1); S.cur = Math.min(S.cur, S.pages.length - 1); S.sel = null; S.selDeco = null; S.panId = null; S.ak = null; renderAll(); save(); };
+  $('#bDel').onclick = () => { if (S.pages.length < 2) return; pushHistory(); S.pages.splice(S.cur, 1); S.cur = Math.min(S.cur, S.pages.length - 1); clearSelection(); S.ak = null; renderAll(); save(); };
 
   $('#bAuto').onclick = async () => {
     const pg = curPage(), ids = leafIds(pg.tree);
@@ -7775,6 +8380,7 @@ function setView(v) {
     pg.deco.splice(S.selDeco, 1);
     if (!pg.deco.length) pg.deco = null;
     S.selDeco = null;
+    S.selDecoSet.clear();
     renderAll(); save();
     toast('Đã xóa hình thiết kế khỏi trang.');
   };
@@ -7871,6 +8477,7 @@ function setView(v) {
     pg.deco.splice(S.selDeco, 1);
     if (!pg.deco.length) pg.deco = null;
     S.selDeco = null;
+    S.selDecoSet.clear();
     activeRunIdx = -1;
     renderAll(); save();
     toast('Đã xóa khung chữ.');
@@ -8021,7 +8628,7 @@ function setView(v) {
     if (!S.pages.some(p => p.tree || p.deco)) { toast('Tất cả các trang đều đang trống.'); return; }
     pushHistory();
     S.pages.forEach(p => { p.tree = null; p.deco = null; p.pick = 0; p.albKey = null; });
-    S.sel = null; S.selDeco = null; S.panId = null; S.ak = null; renderAll(); save();
+    clearSelection(); S.ak = null; renderAll(); save();
     toast('Đã trả tất cả các trang về trang trống (bấm ↶ để hoàn tác).');
   };
   $('#bSelAll').onclick = () => { S.order.forEach(id => { if (S.photos[id]) S.ts.add(id); }); renderTray(); };
@@ -8035,7 +8642,7 @@ function setView(v) {
       S.mem.delete(id);
       if (DB.ok) { try { await DB.del('photos', id); await DB.del('origs', id); } catch (e) {} }
     }
-    S.ts.clear(); S.sel = null; S.selDeco = null; S.panId = null; H.u.length = 0; H.r.length = 0; renderAll(); save();
+    S.ts.clear(); clearSelection(); H.u.length = 0; H.r.length = 0; renderAll(); save();
     toast('Đã xóa ' + ids.length + ' ảnh khỏi khay.');
   };
 
@@ -8353,10 +8960,10 @@ function setView(v) {
         renderStage(); renderLayers(); save();
         return;
       }
-      selectDeco(idx);
+      selectDeco(idx, -1, e.shiftKey);
       return;
     }
-    if (e.target.closest('[data-rm]')) { S.sel = r.dataset.id; removeFromPage(r.dataset.id); } else selectLeaf(r.dataset.id);
+    if (e.target.closest('[data-rm]')) { S.sel = r.dataset.id; removeFromPage(r.dataset.id); } else selectLeaf(r.dataset.id, e.shiftKey);
   };
 
   const setRate = n => {
@@ -8450,13 +9057,15 @@ addEventListener('keydown', e => {
   // Hoàn tác / Làm lại / Xóa / Nhích đối tượng & Điều hướng trang
   if (mod && k === 'z') { e.preventDefault(); e.shiftKey ? redo() : undo(); }
   else if (mod && k === 'y') { e.preventDefault(); redo(); }
-  else if ((e.key === 'Delete' || e.key === 'Backspace') && (S.sel || S.selDeco !== null)) {
+  else if ((e.key === 'Delete' || e.key === 'Backspace') && (S.sel || S.selSet.size || S.selDeco !== null || S.selDecoSet.size)) {
     e.preventDefault();
-    if (S.selDeco !== null) {
+    if (getValidSelection().total > 1) {
+      removeMultipleSelection();
+    } else if (S.selDeco !== null) {
       const pg = curPage(), d = pg && pg.deco && pg.deco[S.selDeco];
       if (d && d.t === 'g') $('#bDelGfxObj').click(); else $('#bDelTxt').click();
     } else removeFromPage(S.sel);
-  } else if ((e.key === 'ArrowUp' || e.key === 'ArrowDown' || e.key === 'ArrowLeft' || e.key === 'ArrowRight') && (S.sel || S.selDeco !== null)) {
+  } else if ((e.key === 'ArrowUp' || e.key === 'ArrowDown' || e.key === 'ArrowLeft' || e.key === 'ArrowRight') && (S.sel || S.selSet.size || S.selDeco !== null || S.selDecoSet.size)) {
     e.preventDefault();
     const step = e.altKey ? 0.1 : (e.shiftKey ? 2.5 : 0.5);
     const dx = e.key === 'ArrowLeft' ? -step : (e.key === 'ArrowRight' ? step : 0);
@@ -8464,8 +9073,8 @@ addEventListener('keydown', e => {
     nudgeSelection(dx, dy);
   } else if (e.key === 'ArrowRight' || e.key === 'PageDown') { go(S.cur + 1); }
   else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { go(S.cur - 1); }
-  else if (e.key === 'Escape' && (S.sel || S.panId || S.selDeco !== null)) {
-    S.sel = null; S.panId = null; S.selDeco = null; renderStage(); syncSel();
+  else if (e.key === 'Escape' && (S.sel || S.selSet.size || S.panId || S.selDeco !== null || S.selDecoSet.size)) {
+    clearSelection(); renderStage(); syncSel();
   }
 });
 
