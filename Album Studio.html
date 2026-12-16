@@ -7024,8 +7024,18 @@ function buildMagazinePagePreview(tpl, ids) {
 
 function applyMagazineTemplate(tpl, targetPageIdx = S.cur, explicitIds = null, silent = false) {
   if (!tpl) return;
-  const pg = S.pages[targetPageIdx];
+  ensureCoverPageExists();
+  let idx = (typeof targetPageIdx === 'number' && targetPageIdx >= 0 && targetPageIdx < S.pages.length) ? targetPageIdx : S.cur;
+  let pg = S.pages[idx];
   if (!pg) return;
+  if (pg.isCover) {
+    if (S.pages.filter(p => !p.isCover).length === 0) {
+      S.pages.unshift(newPage());
+      ensureCoverPageExists();
+    }
+    idx = 0;
+    pg = S.pages[0];
+  }
   if (S.view !== 'edit') setView('edit');
 
   let ids = Array.isArray(explicitIds) ? explicitIds.filter(id => S.photos[id]) : null;
@@ -7058,12 +7068,8 @@ function applyMagazineTemplate(tpl, targetPageIdx = S.cur, explicitIds = null, s
   pg.tree = buildTreeFromFrames(tpl.frames, res.assignment, false);
   pg.deco = cloneMagazineDecos(tpl.decos);
 
-  S.cur = targetPageIdx;
-  ensureCoverPageExists();
-  if (curPg.isCover && S.pages.length > 1) S.cur = 0;
-  S.sel = null;
-  S.selDeco = null;
-  S.panId = null;
+  S.cur = idx;
+  clearSelection();
   S.ts.clear();
   S.ak = null;
   renderAll();
@@ -7168,9 +7174,9 @@ async function autoFlowMagazineTemplates() {
     S.pages.splice(ins++, 0, p);
   }
 
-  S.sel = null;
-  S.selDeco = null;
-  S.panId = null;
+  ensureCoverPageExists();
+  if (curPg && curPg.isCover && S.pages.length > 1) S.cur = 0;
+  clearSelection();
   S.ts.clear();
   S.ak = null;
   renderAll();
@@ -10274,10 +10280,31 @@ function setView(v) {
     $('#coverFilterBar').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
     renderCoverTemplates();
   };
+  let covDown = null, lastCovApplied = 0;
+  const triggerCovCard = cvid => {
+    if (!cvid) return;
+    const now = Date.now();
+    if (now - lastCovApplied < 180) return;
+    lastCovApplied = now;
+    const tpl = COVER_TEMPLATES.find(x => x.id === cvid);
+    if (tpl) applyCoverTemplateToPage(tpl, getCoverIndex());
+  };
+  $('#coverTplGrid').addEventListener('pointerdown', e => {
+    if (e.button !== 0) return;
+    const card = e.target.closest('[data-cvid]');
+    covDown = card ? { x: e.clientX, y: e.clientY, id: card.dataset.cvid } : null;
+  });
+  $('#coverTplGrid').addEventListener('pointerup', e => {
+    if (!covDown) return;
+    const d = covDown; covDown = null;
+    const card = e.target.closest('[data-cvid]');
+    if (card && card.dataset.cvid === d.id && Math.hypot(e.clientX - d.x, e.clientY - d.y) < 8) {
+      triggerCovCard(d.id);
+    }
+  });
   $('#coverTplGrid').onclick = e => {
     const card = e.target.closest('[data-cvid]'); if (!card) return;
-    const tpl = COVER_TEMPLATES.find(x => x.id === card.dataset.cvid);
-    if (tpl) applyCoverTemplateToPage(tpl, getCoverIndex());
+    triggerCovCard(card.dataset.cvid);
   };
   $('#rCovSpine').oninput = e => {
     const pg = curPage(); if (!pg || !pg.isCover) return;
@@ -10354,10 +10381,31 @@ function setView(v) {
     $('#magFilterBar').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
     renderMagazineTemplates();
   };
+  let magDown = null, lastMagApplied = 0;
+  const triggerMagCard = mtid => {
+    if (!mtid) return;
+    const now = Date.now();
+    if (now - lastMagApplied < 180) return;
+    lastMagApplied = now;
+    const tpl = MAGAZINE_TEMPLATES.find(x => x.id === mtid);
+    if (tpl) applyMagazineTemplate(tpl, S.cur);
+  };
+  $('#magTplGrid').addEventListener('pointerdown', e => {
+    if (e.button !== 0) return;
+    const card = e.target.closest('[data-mtid]');
+    magDown = card ? { x: e.clientX, y: e.clientY, id: card.dataset.mtid } : null;
+  });
+  $('#magTplGrid').addEventListener('pointerup', e => {
+    if (!magDown) return;
+    const d = magDown; magDown = null;
+    const card = e.target.closest('[data-mtid]');
+    if (card && card.dataset.mtid === d.id && Math.hypot(e.clientX - d.x, e.clientY - d.y) < 8) {
+      triggerMagCard(d.id);
+    }
+  });
   $('#magTplGrid').onclick = e => {
     const card = e.target.closest('[data-mtid]'); if (!card) return;
-    const tpl = MAGAZINE_TEMPLATES.find(x => x.id === card.dataset.mtid);
-    if (tpl) applyMagazineTemplate(tpl, S.cur);
+    triggerMagCard(card.dataset.mtid);
   };
   $('#magTplGrid').ondragstart = e => {
     const card = e.target.closest('[data-mtid]'); if (!card) return;
