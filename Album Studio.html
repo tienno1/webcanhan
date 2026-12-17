@@ -174,6 +174,35 @@ header{
 .tx-stock-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .tx-stock-grid .tx-pre{min-width:0;padding:10px 8px;min-height:66px;display:flex;flex-direction:column;justify-content:center;align-items:center}
 
+/* Hộp Ghép chữ tự động & Phân loại vai trò (Tựa / Chữ dài / Design) */
+.auto-typo-box{
+  background:linear-gradient(135deg,rgba(99,102,241,.15),rgba(16,185,129,.08));
+  border:1px solid rgba(99,102,241,.42);border-radius:9px;padding:9px 10px;margin-bottom:10px;
+}
+.auto-typo-box h5{margin:0 0 4px;font-size:11.5px;font-weight:700;color:#e0e7ff;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.auto-typo-box p{margin:0 0 8px;font-size:10.5px;color:#c7d2fe;line-height:1.4;opacity:.92}
+.auto-typo-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:6px}
+.auto-typo-grid select{font-size:11px;padding:4px 6px;width:100%}
+.auto-typo-grid .full{grid-column:1/-1}
+.auto-typo-btns{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:6px}
+.auto-typo-btns .full{grid-column:1/-1}
+.tx-role-bar{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 10px}
+.tx-role-bar button{border:1px solid var(--line);background:#17171c;color:var(--muted);border-radius:12px;padding:2.5px 8px;font-size:10.5px;transition:all .15s}
+.tx-role-bar button:hover{color:var(--text);border-color:#4b4b57}
+.tx-role-bar button.on{background:#312e81;border-color:#6366f1;color:#e0e7ff;font-weight:600}
+.tx-role-pill{display:inline-block;font:700 8.5px/1.2 Inter,system-ui,sans-serif;padding:1.5px 5px;border-radius:6px;letter-spacing:.35px;text-transform:uppercase;margin-left:5px;vertical-align:middle}
+.tx-role-pill.r-title{background:rgba(99,102,241,.22);color:#c7d2fe;border:1px solid rgba(99,102,241,.45)}
+.tx-role-pill.r-body{background:rgba(16,185,129,.20);color:#6ee7b7;border:1px solid rgba(16,185,129,.42)}
+.tx-role-pill.r-design{background:rgba(245,158,11,.20);color:#fcd34d;border:1px solid rgba(245,158,11,.42)}
+.tx-pre.light-paper .tx-role-pill.r-title{background:#e0e7ff;color:#3730a3;border-color:#c7d2fe}
+.tx-pre.light-paper .tx-role-pill.r-body{background:#d1fae5;color:#065f46;border-color:#a7f3d0}
+.tx-pre.light-paper .tx-role-pill.r-design{background:#fef3c7;color:#92400e;border-color:#fde68a}
+.tx-pre.teen-paper .tx-role-pill.r-title{background:#e0e7ff;color:#3730a3;border-color:#c7d2fe}
+.tx-pre.teen-paper .tx-role-pill.r-body{background:#d1fae5;color:#065f46;border-color:#a7f3d0}
+.tx-pre.teen-paper .tx-role-pill.r-design{background:#fef3c7;color:#92400e;border-color:#fde68a}
+#tbAutoTypoBtn{background:rgba(99,102,241,.18);border-color:rgba(99,102,241,.5);color:#e0e7ff;font-weight:600}
+#tbAutoTypoBtn:hover:not(:disabled){background:var(--accent);border-color:var(--accent);color:#fff}
+
 /* Kho Đồ họa / PNG & JPG thiết kế tự do */
 .gfx-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
 .gfx-card{
@@ -330,7 +359,23 @@ header{
 /* Đối tượng tự do trên trang: Khung chữ (tx) & Ảnh thiết kế PNG/JPG (gfx) */
 .dc{position:absolute;z-index:9;pointer-events:none;overflow:visible;line-height:1.25;white-space:pre;touch-action:none}
 .dc.under{z-index:0}
-.dc.tx{display:inline-flex;flex-direction:column;justify-content:center;padding:3px 6px;border-radius:4px}
+.dc.tx{display:inline-flex;flex-direction:column;justify-content:center;padding:3px 6px;border-radius:4px;box-sizing:border-box}
+.dc.tx.wrap-box{display:flex;flex-direction:column;padding:0;overflow:visible}
+.dc.tx.wrap-box.va-top{justify-content:flex-start}
+.dc.tx.wrap-box.va-middle{justify-content:center}
+.dc.tx.wrap-box.va-bottom{justify-content:flex-end}
+.dc.tx.wrap-box.va-spread{justify-content:space-between}
+.dc.tx.wrap-box .tx-in{width:100%;max-width:100%;box-sizing:border-box;white-space:pre-wrap;overflow-wrap:break-word;word-break:normal}
+.dc.tx.wrap-box.bm-char .tx-in{word-break:break-all;overflow-wrap:anywhere}
+.dc.tx.wrap-box.va-spread .tx-in{height:100%;display:flex;flex-direction:column;justify-content:space-between;align-items:stretch}
+.dc.tx.wrap-box .tx-vl{display:block;width:100%;box-sizing:border-box;white-space:pre;line-height:inherit}
+.dc.tx.wrap-box .tx-vl.has-slash{position:relative}
+.dc.tx.wrap-box .tx-vl.has-slash::after{content:"";position:absolute;left:50%;top:10%;width:calc(var(--mm)*24);height:calc(var(--mm)*0.45);background:currentColor;transform:translate(-50%,-50%) rotate(-36deg);pointer-events:none;opacity:.92}
+.dc.tx.wrap-box .tx-vl.vl-just-char{display:flex;justify-content:space-between;align-items:baseline;width:100%;white-space:pre}
+.dc.tx.wrap-box .tx-vl.vl-just-word{display:flex;justify-content:space-between;align-items:baseline;width:100%;white-space:pre}
+.dc.tx.wrap-box.ed .tx-in{display:block!important;height:auto!important;white-space:pre-wrap!important;overflow-wrap:break-word!important}
+.dc.tx.wrap-box.bm-char.ed .tx-in{word-break:break-all!important;overflow-wrap:anywhere!important}
+.dc.tx .tx-dim-tip{position:absolute;left:50%;top:-46px;transform:translateX(-50%);background:rgba(15,15,20,.94);color:#e0e7ff;border:1px solid rgba(99,102,241,.55);font:600 10.5px/1.2 Inter,system-ui,sans-serif;padding:3px 9px;border-radius:999px;white-space:nowrap;pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,.5);z-index:26}
 .dc.gfx{display:block;padding:0}
 .dc.gfx img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;user-select:none;-webkit-user-drag:none}
 #page .dc{pointer-events:auto;cursor:move;user-select:none}
@@ -369,7 +414,7 @@ header{
 .tx-line-pill.on{background:var(--accent);border-color:var(--accent);color:#fff}
 
 .dc.tx.ed .tx-qbar{display:none!important}
-.tx-qbar{position:absolute;left:50%;top:calc(100% + 8px);transform:translateX(-50%);display:none;align-items:center;gap:5px;background:rgba(20,20,24,.96);border:1px solid #383842;padding:5px 8px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.55);z-index:20;pointer-events:auto;white-space:nowrap;cursor:default}
+.tx-qbar{position:absolute;left:50%;top:calc(100% + 11px);transform:translateX(-50%);display:none;align-items:center;gap:4px;background:rgba(20,20,24,.96);border:1px solid #383842;padding:4px 8px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.55);z-index:20;pointer-events:auto;white-space:nowrap;cursor:default}
 .dc.on .tx-qbar{display:flex}
 .dc.qbar-top .tx-qbar{top:auto;bottom:calc(100% + 32px)}
 .tx-qbar i{width:15px;height:15px;border-radius:50%;border:1.5px solid rgba(255,255,255,.35);cursor:pointer;display:inline-block;transition:transform .12s}
@@ -380,16 +425,31 @@ header{
 .tx-qbar button{border:0;background:transparent;color:#e8e8ea;font:600 11px/1 system-ui;padding:3px 5px;border-radius:4px}
 .tx-qbar button:hover{background:#ffffff22}
 
-/* Tay nắm điều khiển chung cho Chữ & Đồ họa PNG */
+/* Tay nắm điều khiển chung cho Chữ (kiểu Canva: 4 góc + 4 thanh cạnh) & Đồ họa PNG */
 .tx-hd{position:absolute;inset:0;pointer-events:none;display:none}
 .dc.on .tx-hd{display:block}
-.tx-hd i{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;background:var(--accent);border:2px solid #dfe0ff;border-radius:50%;pointer-events:auto}
+.tx-hd i{position:absolute;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;background:#fff;border:2px solid var(--accent);border-radius:50%;pointer-events:auto;box-shadow:0 1px 4px rgba(0,0,0,.4);transition:transform .1s,background .1s}
+.tx-hd i:hover{background:var(--accent);transform:scale(1.18)}
 .tx-hd [data-th=nw]{left:0;top:0;cursor:nwse-resize}
 .tx-hd [data-th=ne]{left:100%;top:0;cursor:nesw-resize}
 .tx-hd [data-th=se]{left:100%;top:100%;cursor:nwse-resize}
 .tx-hd [data-th=sw]{left:0;top:100%;cursor:nesw-resize}
+.tx-hd i.tx-side-h{width:22px;height:6px;margin:-3px 0 0 -11px;border-radius:999px;background:#fff;border:1.8px solid var(--accent)}
+.tx-hd i.tx-side-v{width:6px;height:22px;margin:-11px 0 0 -3px;border-radius:999px;background:#fff;border:1.8px solid var(--accent)}
+.tx-hd i.tx-side-h::after{content:"";position:absolute;inset:-6px -4px}
+.tx-hd i.tx-side-v::after{content:"";position:absolute;inset:-4px -6px}
+.tx-hd i.tx-side-h:hover,.tx-hd i.tx-side-v:hover{background:var(--accent);transform:scale(1.12)}
+.tx-hd [data-th=n]{left:50%;top:0;cursor:ns-resize}
+.tx-hd [data-th=s]{left:50%;top:100%;cursor:ns-resize}
+.tx-hd [data-th=w]{left:0;top:50%;cursor:ew-resize}
+.tx-hd [data-th=e]{left:100%;top:50%;cursor:ew-resize}
+.dc.tx.hide-ns .tx-hd [data-th=n],.dc.tx.hide-ns .tx-hd [data-th=s]{display:none}
+.dc.tx.hide-ew .tx-hd [data-th=w],.dc.tx.hide-ew .tx-hd [data-th=e]{display:none}
+.dc.tx.ed .tx-hd{display:block}
+.dc.tx.ed .tx-hd [data-th=nw],.dc.tx.ed .tx-hd [data-th=ne],.dc.tx.ed .tx-hd [data-th=se],.dc.tx.ed .tx-hd [data-th=sw],.dc.tx.ed .tx-hd .rot,.dc.tx.ed .tx-hd .mov{display:none}
 .tx-hd .rot{left:calc(50% - 14px);top:-24px;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:var(--accent);border:2px solid #fff;color:#fff;font:700 11px/1 system-ui;display:grid;place-items:center;cursor:grab}
 .tx-hd .mov{left:calc(50% + 14px);top:-24px;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:#18181b;border:2px solid #fff;color:#fff;font:700 12px/1 system-ui;display:grid;place-items:center;cursor:move}
+.tx-qbar button.q-on{background:var(--accent);color:#fff}
 
 .gbox,.hbox{position:absolute;pointer-events:none}
 .gbox{z-index:3}
@@ -768,6 +828,34 @@ dialog .act{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
         </div>
       </div>
 
+      <div class="auto-typo-box">
+        <h5><span>Aa Ghép chữ tự động (1–3 mục)</span><span class="mut" style="font-size:10px;font-weight:500">Theo ô trống</span></h5>
+        <p>Tự dò ô trống trên trang, lấy chữ từ <b>Stock chữ</b> (<b>Tựa</b> · <b>Chữ dài</b> · <b>Design</b>) và xếp theo layout tạp chí không đè lên ảnh.</p>
+        <div class="auto-typo-grid">
+          <select id="sAutoTypoCount" class="in" title="Số mục chữ khác nhau trong 1 layout">
+            <option value="auto" selected>Tự động (1–3 mục)</option>
+            <option value="1">1 mục chữ</option>
+            <option value="2">2 mục chữ</option>
+            <option value="3">3 mục chữ</option>
+          </select>
+          <select id="sAutoTypoStyle" class="in" title="Chọn phong cách stock chữ ưu tiên">
+            <option value="filter" selected>Theo bộ lọc hiện tại</option>
+            <option value="all">Mọi phong cách</option>
+            <option value="luxury_ed">Luxury &amp; Editorial</option>
+            <option value="script">Script / Lãng mạn</option>
+            <option value="teen">Teen / Trẻ trung</option>
+            <option value="vi">Tiếng Việt</option>
+          </select>
+          <select id="sAutoTypoLayout" class="in full" title="Chọn kiểu bố cục layout chữ hoặc để tự động đổi"></select>
+        </div>
+        <label class="chk" style="font-size:11px;color:#d4d4dc"><input type="checkbox" id="cAutoTypoReplace" checked> Thay bộ chữ tự ghép cũ (giữ chữ tự thêm)</label>
+        <div class="auto-typo-btns">
+          <button type="button" class="btn sm primary" id="bAutoTypoPage" title="Tự ghép chữ vào ô trống trang này (bấm tiếp để đổi mẫu khác)">✨ Ghép trang này</button>
+          <button type="button" class="btn sm" id="bAutoTypoAll" title="Tự ghép chữ cho toàn bộ các trang ruột có ảnh">📚 Ghép tất cả ruột</button>
+          <button type="button" class="btn sm danger full" id="bAutoTypoClear" title="Chỉ gỡ các khung chữ được ghép tự động trên trang này">✕ Gỡ chữ tự ghép trên trang này</button>
+        </div>
+      </div>
+
       <input id="txSearch" class="in wide" placeholder="Tìm kiểu chữ (VD: Luxury, Teen, Cưới, Korea…)" spellcheck="false">
       <div class="tx-filter-bar" id="txCatBar">
         <button type="button" class="on" data-cat="all">Tất cả</button>
@@ -776,6 +864,12 @@ dialog .act{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
         <button type="button" data-cat="editorial">Editorial</button>
         <button type="button" data-cat="script">Script</button>
         <button type="button" data-cat="vi">Việt hóa</button>
+      </div>
+      <div class="tx-role-bar" id="txRoleBar">
+        <button type="button" class="on" data-role="all">Mọi vai trò</button>
+        <button type="button" data-role="title">Chữ làm tựa</button>
+        <button type="button" data-role="body">Chữ dài (Plain)</button>
+        <button type="button" data-role="design">Chữ Design</button>
       </div>
       <h4 id="txMainTitle">Kiểu chữ kết hợp thiết kế sẵn</h4>
       <div class="tx-presets" id="txStockMain"></div>
@@ -790,6 +884,7 @@ dialog .act{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
     <span class="mut" id="tbPg"></span><b id="stat"></b>
     <span class="sep"></span>
     <button class="btn sm" id="tbMagTplBtn" title="Mở thư viện Layout Mẫu có sẵn chữ & bố cục hình">✨ Layout Mẫu</button>
+    <button class="btn sm" id="tbAutoTypoBtn" title="Ghép chữ tự động từ Stock chữ vào ô trống trang này (bấm tiếp để đổi mẫu khác)">Aa Ghép chữ</button>
     <button class="btn sm" id="tbCopyBtn" disabled title="Sao chép đối tượng đang chọn (Ctrl+C)">❐ Copy</button>
     <button class="btn sm" id="tbPasteBtn" disabled title="Dán đối tượng đã sao chép (Ctrl+V)">📋 Paste</button>
     <button class="btn sm" id="tbCropBtn" disabled title="Cắt vùng ảnh của khung đang chọn">✂ Crop</button>
@@ -840,6 +935,9 @@ dialog .act{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
       <div class="btns g2">
         <button class="btn sm primary" id="bAutoAlignRows" title="Tự động căn thẳng hàng, đồng bộ chi tiết nhỏ và khớp đều khoảng cách giữa các hình">⊞ Căn hàng đều</button>
         <button class="btn sm" id="bSelAllPage" title="Chọn tất cả khung hình &amp; chữ trên trang để di chuyển hoặc kéo to/nhỏ đồng loạt (Ctrl+A)">⬚ Chọn tất cả</button>
+      </div>
+      <div class="btns" style="margin-top:-2px">
+        <button type="button" class="btn sm wide" id="bPropsAutoTypo" style="background:rgba(99,102,241,.14);border-color:rgba(99,102,241,.42);color:#e0e7ff" title="Tự ghép 1–3 mục chữ từ Stock chữ vào ô trống của trang này">Aa Ghép chữ tự động (1–3 mục)</button>
       </div>
       <div class="btns g4" id="alignBar" title="Căn chỉnh khung hình / đối tượng đang chọn (hoặc nhích bằng phím mũi tên ↑↓←→)">
         <button type="button" class="btn sm" data-aln="left" title="Căn thẳng mép trái">⇤ Trái</button>
@@ -940,12 +1038,28 @@ dialog .act{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
         <button type="button" data-st="u" title="Gạch chân"><u>U</u></button>
         <button type="button" data-st="up" title="Viết hoa toàn bộ">AA</button>
       </div>
+      <div class="mut" style="font-size:10.5px;margin-bottom:4px">Căn ngang (kéo cạnh Trái / Phải để dàn dòng)</div>
       <div class="fmt-bar" id="tAlignBar">
         <button type="button" data-al="left" title="Căn trái">⇤</button>
         <button type="button" data-al="center" title="Căn giữa">⇔</button>
         <button type="button" data-al="right" title="Căn phải">⇥</button>
+        <button type="button" data-al="justify" title="Căn đều 2 biên theo chiều rộng khung chữ (như Canva)">≡</button>
       </div>
-      <div class="rg"><span>Cỡ chữ</span><input type="range" id="rTSize" min="4" max="60" step="0.5"><span id="vTSize"></span></div>
+      <div class="mut" style="font-size:10.5px;margin-bottom:4px">Căn / Dàn dọc (kéo cạnh Trên / Dưới)</div>
+      <div class="fmt-bar" id="tVAlignBar">
+        <button type="button" data-va="top" title="Căn sát cạnh trên khung">⤒ Trên</button>
+        <button type="button" data-va="middle" title="Căn giữa theo chiều dọc khung">⇕ Giữa</button>
+        <button type="button" data-va="bottom" title="Căn sát cạnh dưới khung">⤓ Dưới</button>
+        <button type="button" data-va="spread" title="Dàn đều các dòng chữ từ trên xuống dưới khung">↕ Dàn</button>
+      </div>
+      <div class="fmt-bar" id="tWrapBar" title="Chế độ ngắt dòng theo khung chữ">
+        <button type="button" data-bm="word" title="Ngắt dòng theo từng từ (tự tách chữ nếu khung hẹp hơn 1 từ)">Theo từ</button>
+        <button type="button" data-bm="char" title="Dàn &amp; xếp theo từng ký tự (dễ xếp dọc L/O/V/E)">Từng chữ</button>
+        <button type="button" data-bm="fit" title="Thu gọn khung ôm sát lại nội dung chữ">⤢ Ôm sát</button>
+      </div>
+      <div class="rg"><span>Rộng khung</span><input type="range" id="rTW" min="4" max="100" step="0.5"><span id="vTW"></span></div>
+      <div class="mut" id="tBoxDim" style="font-size:10px;margin:-3px 0 6px;text-align:right"></div>
+      <div class="rg"><span>Cỡ chữ</span><input type="range" id="rTSize" min="2.5" max="60" step="0.5"><span id="vTSize"></span></div>
       <div class="rg"><span>Giãn chữ</span><input type="range" id="rTLs" min="-2" max="10" step="0.2"><span id="vTLs"></span></div>
       <div class="rg"><span>Giãn dòng</span><input type="range" id="rTLh" min="0.8" max="2.5" step="0.05"><span id="vTLh"></span></div>
       <div class="rg"><span>Độ mờ</span><input type="range" id="rTOp" min="5" max="100" step="1"><span id="vTOp"></span></div>
@@ -2263,6 +2377,46 @@ const TX_STOCK_MAIN = [
       { s: 'Về Chung Một Nhà', f: '"Dancing Script", cursive', fs: 17.5, ls: 0.3, lh: 1.15, c: '#2b2620', b: true },
       { s: 'KHỞI ĐẦU HÀNH TRÌNH MỚI', f: '"Quicksand", sans-serif', fs: 6.4, ls: 2.0, lh: 1.2, c: '#8c6d46', b: true, up: true }
     ]
+  },
+  {
+    group: 'editorial', paper: 'light', role: 'body', cat: 'Plain · Tự sự tiếng Anh', lb: 'Happiness is waking up beside you…',
+    s: 'Happiness is waking up beside you and knowing that no matter what challenges arise, we will tackle them as a team. It is the shared dreams and late-night conversations that make our love story unique.',
+    f: '"Cormorant Garamond", serif', fw: '400', fs: 5.2, ls: 0.15, lh: 1.42, c: '#3f3f46', a: 'left'
+  },
+  {
+    group: 'luxury', paper: 'light', role: 'body', cat: 'Plain · Tạp chí tối giản', lb: 'Love is not just a feeling; it is a choice…',
+    s: 'Love is not just a feeling; it is a choice we make every single day. It is about supporting each other through quiet mornings and grand adventures, building a life filled with warmth and grace.',
+    f: '"Plus Jakarta Sans", sans-serif', fw: '400', fs: 4.4, ls: 0.15, lh: 1.46, c: '#3f3f46', a: 'left'
+  },
+  {
+    group: 'editorial', paper: 'light', role: 'body', cat: 'Plain · Lời nhắn nhẹ nhàng', lb: 'Every day with you is a new chapter…',
+    s: 'Every day with you is a new chapter worth remembering. Together we turn ordinary moments into timeless keepsakes—a walk at dusk, a shared glance, a quiet promise kept forever.',
+    f: '"Montserrat", sans-serif', fw: '400', fs: 4.2, ls: 0.2, lh: 1.48, c: '#52525b', a: 'left'
+  },
+  {
+    group: 'luxury', paper: 'light', role: 'body', cat: 'Plain · Thơ tình cổ điển', lb: 'I love you without knowing how, or when…',
+    s: 'I love you without knowing how, or when, or from where. I love you simply, without problems or pride: so close that your hand on my chest is my hand, so close that your eyes close as I fall asleep.',
+    f: '"Cormorant Garamond", serif', fw: '400', fs: 5.0, ls: 0.15, lh: 1.44, c: '#3f3f46', a: 'center', it: true
+  },
+  {
+    group: 'editorial', paper: 'light', role: 'body', cat: 'Plain · Trích dẫn ngắn', lb: 'Whatever our souls are made of…',
+    s: 'Whatever our souls are made of, yours and mine are the same. In every room, in every season, my heart still searches for yours first.',
+    f: '"Montserrat", sans-serif', fw: '400', fs: 4.4, ls: 0.25, lh: 1.46, c: '#52525b', a: 'center'
+  },
+  {
+    group: 'vi', paper: 'light', role: 'body', cat: 'Plain · Tự sự tiếng Việt', lb: 'Hạnh phúc không phải là những điều quá lớn lao…',
+    s: 'Hạnh phúc không phải là những điều quá lớn lao, mà là có một người cùng đi qua những ngày nắng đẹp lẫn những chiều mưa giông. Cảm ơn em đã đến và biến mọi khoảnh khắc bình dị trở nên đáng nhớ suốt đời.',
+    f: '"Lora", serif', fw: '400', fs: 4.6, ls: 0.1, lh: 1.48, c: '#3f3f46', a: 'left'
+  },
+  {
+    group: 'vi', paper: 'light', role: 'body', cat: 'Plain · Lời chúc tiếng Việt', lb: 'Từ hôm nay, hai con đường nhỏ hòa làm một…',
+    s: 'Từ hôm nay, hai con đường nhỏ hòa làm một hành trình dài phía trước. Dù thời gian có trôi qua bao nhiêu mùa, mong đôi tay này vẫn nắm chặt và ánh mắt vẫn vẹn nguyên như thuở ban đầu.',
+    f: '"Be Vietnam Pro", sans-serif', fw: '400', fs: 4.0, ls: 0.1, lh: 1.5, c: '#52525b', a: 'center'
+  },
+  {
+    group: 'teen', paper: 'teen', role: 'body', cat: 'Plain · Thanh xuân', lb: 'We did not even realize we were making memories…',
+    s: 'We did not even realize we were making memories, we just knew we were having the best time together. Here is to late-night laughter, spontaneous trips, and growing old without ever growing bored.',
+    f: '"Plus Jakarta Sans", sans-serif', fw: '400', fs: 4.2, ls: 0.15, lh: 1.46, c: '#4b5563', a: 'left'
   }
 ];
 
@@ -2280,6 +2434,61 @@ const TX_STOCK_TAGS = [
   { group: 'teen', paper: 'teen', cat: 'Teen', lb: '100% LOVE', s: '100% LOVE', f: '"Space Grotesk", sans-serif', fs: 9.5, ls: 1.4, lh: 1.15, c: '#4f46e5', b: true, up: true },
   { group: 'vi', paper: 'light', cat: 'Việt hóa', lb: 'YÊU THƯƠNG', s: 'YÊU THƯƠNG', f: '"Philosopher", serif', fs: 9.5, ls: 1.8, lh: 1.15, c: '#7a6345', up: true }
 ];
+
+/* Phân loại tự động Stock chữ thành 3 nhóm vai trò cho Ghép chữ tự động:
+   - title: Chữ làm tựa chính
+   - body: Chữ dài dòng không thiết kế (đoạn văn / trích dẫn / tự sự)
+   - design: Chữ Design / Tag / Chữ ký / Monogram / Chữ dọc nghệ thuật */
+const STOCK_ROLE_META = {
+  title:  { lbl: 'Tựa',     full: 'Chữ làm tựa',     cls: 'r-title' },
+  body:   { lbl: 'Chữ dài', full: 'Chữ dài (Plain)', cls: 'r-body' },
+  design: { lbl: 'Design',  full: 'Chữ Design',      cls: 'r-design' }
+};
+
+const STOCK_BODY_LABELS = new Set([
+  'EVERY LOVE STORY IS BEAUTIFUL…',
+  'Being deeply loved by someone gives you strength…',
+  'Darling, let me tell you a secret…',
+  'JUST FOR TODAY I WILL BE HAPPY…',
+  'EVERYTHING TURNS BRIGHT WHEN YOU SMILE…',
+  '"You\'re the best thing I never knew I needed…"',
+  'Jonathan Coulton · "You Ruined Everything"',
+  'It\'s a miracle · Just like the sunshine',
+  '"You think you\'re one of millions…"'
+]);
+
+const STOCK_DESIGN_LABELS = new Set([
+  'Welcome TO THE Wedding',
+  'Forever starts here · KARLA STUDIO',
+  'KARLA DRESS · BY K.O.M PHOTOGRAPHY',
+  'CELEB RATING · romance',
+  'YOU’RE my Queen',
+  'Love of flowey',
+  'L’AMOUR (Dọc 90° khổ lớn)',
+  'LUXURY CONCEPT · 2026',
+  'be my light · A million stars (Dọc)',
+  'A & N · EST. 2026',
+  'NOW PLAYING · Our Love Song',
+  'Luxury Wedding · Just the two of us'
+]);
+
+function getStockRole(item, isTag = false) {
+  if (!item) return 'title';
+  if (item.role === 'title' || item.role === 'body' || item.role === 'design') return item.role;
+  if (isTag) return 'design';
+  const lb = item.lb || '';
+  if (STOCK_BODY_LABELS.has(lb)) return 'body';
+  if (STOCK_DESIGN_LABELS.has(lb)) return 'design';
+  if (item.rot && Math.abs(item.rot) >= 45) return 'design';
+  const plainLen = String(item.s || '').replace(/\n+/g, ' ').trim().length;
+  if (plainLen >= 72 && !(/Italiana|Bodoni|Cinzel|Alex Brush|Great Vibes|Pinyon/i.test((item.runs && item.runs[0] && item.runs[0].f) || item.f || ''))) {
+    return 'body';
+  }
+  return 'title';
+}
+
+TX_STOCK_MAIN.forEach(it => { it.role = getStockRole(it, false); });
+TX_STOCK_TAGS.forEach(it => { it.role = 'design'; });
 
 /* =====================================================================
    THƯ VIỆN TRỌN BỘ SMART ALBUMS (1 → 5 ẢNH — ĐÃ XÓA CÁC MẪU >= 6 HÌNH)
@@ -4057,7 +4266,7 @@ const S = {
   clip: null, // Bộ nhớ tạm Copy/Paste { kind: 'deco'|'photo', data, photoId, z, x, y, srcPageId }
   zoom: 1, // Mức thu phóng vùng làm việc (1 = 100% vừa màn hình)
   cats: [{ id: 'default', name: 'Ảnh chung' }], curCat: 'all', photoCat: {},
-  cfg: { auto: true, per: 4, all: true, gutter: true, unused: false, conceptSplit: true },
+  cfg: { auto: true, per: 4, all: true, gutter: true, unused: false, conceptSplit: true, autoTypoCount: 'auto', autoTypoStyle: 'filter', autoTypoLayout: 'auto', autoTypoReplace: true },
   tpls: [], favs: new Set(), tn: 0, view: 'edit', gw: 220, tf: 'all', albStyle: 'all', bgl: true, fb: 0, mem: new Map(), sc: 1, rects: {},
   ak: null, af: false, as: true, gh: null
 };
@@ -5905,12 +6114,202 @@ function applyColorToTextBox(d, color, coal = false) {
   requestStage(); syncPropPanels(); renderThumbCur(); save();
 }
 
-function fitTextBox(d, pg) {
+const _graphemeSeg = (typeof Intl !== 'undefined' && Intl.Segmenter)
+  ? new Intl.Segmenter(undefined, { granularity: 'grapheme' })
+  : null;
+
+function splitGraphemes(str) {
+  const s = String(str || '');
+  if (!s) return [];
+  if (_graphemeSeg) {
+    return Array.from(_graphemeSeg.segment(s), seg => seg.segment);
+  }
+  return Array.from(s);
+}
+
+function measureTextLineMm(str, font, fw, it, fsMm, lsMm, up, noPad = false) {
+  const raw = up ? String(str || '').toUpperCase() : String(str || '');
+  if (!raw) return 0;
+  const ctx = getTypoMeasureCtx();
+  const BASE = 100;
+  const wVal = fw || '400';
+  ctx.font = (it ? 'italic ' : '') + wVal + ' ' + BASE + 'px ' + (font || DF);
+  const baseW = ctx.measureText(raw).width * (fsMm / BASE);
+  const grLen = splitGraphemes(raw).length;
+  const extraLs = Math.max(0, grLen - 1) * (lsMm || 0);
+  if (noPad) return baseW + extraLs;
+  const cursivePad = /cursive/i.test(font || '') ? fsMm * 0.28 : fsMm * 0.08;
+  return baseW + extraLs + cursivePad;
+}
+
+function wrapParagraphToLines(rawText, maxWidthMm, font, fw, it, fsMm, lsMm, up, breakMode = 'word') {
+  const src = String(rawText ?? '').replace(/\r/g, '');
+  const paras = src.split('\n');
+  const out = [];
+  const limitW = Math.max(1, maxWidthMm);
+
+  for (const paraRaw of paras) {
+    if (!paraRaw.trim()) {
+      out.push({ text: '', isLastOfPara: true });
+      continue;
+    }
+    if (breakMode === 'char') {
+      const graphemes = splitGraphemes(paraRaw.trim());
+      let cur = '';
+      for (let i = 0; i < graphemes.length; i++) {
+        const ch = graphemes[i];
+        const next = cur + ch;
+        if (!cur || measureTextLineMm(next, font, fw, it, fsMm, lsMm, up, true) <= limitW) {
+          cur = next;
+        } else {
+          out.push({ text: cur.replace(/\s+$/, ''), isLastOfPara: false });
+          cur = ch.trim() ? ch : '';
+        }
+      }
+      if (cur || !out.length) out.push({ text: cur.trimEnd(), isLastOfPara: true });
+      else out[out.length - 1].isLastOfPara = true;
+      continue;
+    }
+
+    // Chế độ ngắt theo từng từ (word wrap); nếu 1 từ dài hơn cả chiều rộng khung thì tự tách từng ký tự (như Canva)
+    const words = paraRaw.trim().split(/\s+/).filter(Boolean);
+    let cur = '';
+    const flushWordByChars = word => {
+      const gr = splitGraphemes(word);
+      let chunk = '';
+      for (let k = 0; k < gr.length; k++) {
+        const next = chunk + gr[k];
+        if (!chunk || measureTextLineMm(next, font, fw, it, fsMm, lsMm, up, true) <= limitW) {
+          chunk = next;
+        } else {
+          out.push({ text: chunk, isLastOfPara: false });
+          chunk = gr[k];
+        }
+      }
+      return chunk;
+    };
+
+    for (let i = 0; i < words.length; i++) {
+      const wd = words[i];
+      if (!cur) {
+        if (measureTextLineMm(wd, font, fw, it, fsMm, lsMm, up, true) <= limitW) {
+          cur = wd;
+        } else {
+          cur = flushWordByChars(wd);
+        }
+      } else {
+        const cand = cur + ' ' + wd;
+        if (measureTextLineMm(cand, font, fw, it, fsMm, lsMm, up, true) <= limitW) {
+          cur = cand;
+        } else {
+          out.push({ text: cur, isLastOfPara: false });
+          if (measureTextLineMm(wd, font, fw, it, fsMm, lsMm, up, true) <= limitW) {
+            cur = wd;
+          } else {
+            cur = flushWordByChars(wd);
+          }
+        }
+      }
+    }
+    if (cur) out.push({ text: cur, isLastOfPara: true });
+    else if (out.length) out[out.length - 1].isLastOfPara = true;
+  }
+
+  return out.length ? out : [{ text: '', isLastOfPara: true }];
+}
+
+function computeWrappedTextLayout(d, boxWMm) {
+  const breakMode = d.breakMode === 'char' ? 'char' : 'word';
+  const safeW = Math.max(4, boxWMm);
+  const lines = [];
+  let maxW = 0;
+  let totH = 0;
+
+  if (Array.isArray(d.runs) && d.runs.length) {
+    const gapMm = d.runGap !== undefined ? d.runGap : 1.1;
+    d.runs.forEach((r, rIdx) => {
+      const fs = r.fs || d.fs || 11;
+      const lh = r.lh || d.lh || 1.2;
+      const ls = r.ls || 0;
+      const fw = r.fw || (r.b ? '700' : '400');
+      const it = !!r.it;
+      const up = !!r.up;
+      const u = !!r.u;
+      const f = r.f || d.f || DF;
+      const c = r.c || d.c || '#1a1a1a';
+      const wrapped = wrapParagraphToLines(r.s || '', safeW, f, fw, it, fs, ls, up, breakMode);
+      wrapped.forEach((lnObj, lIdx) => {
+        const lw = measureTextLineMm(lnObj.text, f, fw, it, fs, ls, up, true);
+        if (lw > maxW) maxW = lw;
+        const gapBefore = (lIdx === 0 && rIdx > 0) ? gapMm : 0;
+        const lhh = fs * lh;
+        totH += gapBefore + lhh;
+        lines.push({
+          text: lnObj.text,
+          f, fw, fs, ls, lh, c, it, u, up,
+          slash: !!(r.slash && lIdx === 0),
+          gapBefore,
+          lineH: lhh,
+          isLastOfPara: lnObj.isLastOfPara,
+          runIdx: rIdx
+        });
+      });
+    });
+    return { lines, neededW: Math.max(4, maxW), neededH: Math.max(4, totH + 1.2) };
+  }
+
+  const fs = d.fs || 11;
+  const lh = d.lh || 1.25;
+  const ls = d.ls || 0;
+  const fw = d.fw || (d.b ? '700' : '400');
+  const it = !!d.it;
+  const up = !!d.up;
+  const u = !!d.u;
+  const f = d.f || DF;
+  const c = d.c || '#1a1a1a';
+  const wrapped = wrapParagraphToLines(d.s || '', safeW, f, fw, it, fs, ls, up, breakMode);
+  wrapped.forEach((lnObj, lIdx) => {
+    const lw = measureTextLineMm(lnObj.text, f, fw, it, fs, ls, up, true);
+    if (lw > maxW) maxW = lw;
+    const lhh = fs * lh;
+    totH += lhh;
+    lines.push({
+      text: lnObj.text,
+      f, fw, fs, ls, lh, c, it, u, up,
+      slash: false,
+      gapBefore: 0,
+      lineH: lhh,
+      isLastOfPara: lnObj.isLastOfPara,
+      runIdx: -1
+    });
+  });
+  return { lines, neededW: Math.max(4, maxW), neededH: Math.max(4, totH + 1.2) };
+}
+
+function getMinTextBoxWMm(d) {
+  const fs = Array.isArray(d.runs) && d.runs.length
+    ? Math.max(...d.runs.map(r => r.fs || d.fs || 11))
+    : (d.fs || 11);
+  return Math.max(8, fs * 1.15);
+}
+
+function fitTextBox(d, pg, opts = {}) {
   if (!d || d.t !== 't') return;
   const pageObj = pg || curPage();
   const m = pageObj ? pageObj.margin : 10;
   const W = Math.max(20, S.size.w - 2 * m);
   const H = Math.max(20, S.size.h - 2 * m);
+
+  // Khi khung đang ở chế độ tự dàn chữ theo khung (wrap), GIỮ NGUYÊN chiều rộng d.w và tự tính lại chiều cao
+  if (d.wrap && !opts.forceUnwrap) {
+    const curWMm = Math.max(getMinTextBoxWMm(d), (d.w || 0.25) * W);
+    const curHMm = Math.max(4, (d.h || 0.1) * H);
+    const res = computeWrappedTextLayout(d, curWMm);
+    const keepTall = (d.va === 'spread' || opts.preserveTallH) ? Math.max(curHMm, res.neededH) : res.neededH;
+    d.w = clamp(curWMm / W, 0.02, 1.4);
+    d.h = clamp(keepTall / H, 0.02, 1.4);
+    return;
+  }
 
   if (Array.isArray(d.runs) && d.runs.length) {
     let maxW = 0, totH = 0;
@@ -5976,9 +6375,110 @@ function syncDecoDom(el, d, pg) {
   }
 
   el.style.transform = d.rot ? 'rotate(' + d.rot + 'deg)' : '';
+  const isWrap = !!d.wrap;
+  const va = d.va || 'middle';
+  const bm = d.breakMode === 'char' ? 'char' : 'word';
+  el.classList.toggle('wrap-box', isWrap);
+  el.classList.toggle('bm-char', isWrap && bm === 'char');
+  el.classList.remove('va-top', 'va-middle', 'va-bottom', 'va-spread');
+  if (isWrap) el.classList.add('va-' + va);
+
+  // Ẩn bớt pill cạnh nếu khung quá nhỏ trên màn hình để không đè vào nút tròn góc
+  const scNow = S.sc || 1;
+  const pxW = d.w * W * scNow;
+  const pxH = d.h * H * scNow;
+  el.classList.toggle('hide-ns', pxW < 34);
+  el.classList.toggle('hide-ew', pxH < 24);
 
   const inner = el.querySelector('.tx-in');
   if (!inner) return;
+
+  // Cập nhật trạng thái nút nhanh trên thanh .tx-qbar
+  const qb = el.querySelector('.tx-qbar');
+  if (qb) {
+    const bmBtn = qb.querySelector('[data-qact="bm"]');
+    if (bmBtn) { bmBtn.textContent = bm === 'char' ? 'Chữ' : 'Từ'; bmBtn.classList.toggle('q-on', bm === 'char'); }
+    const jBtn = qb.querySelector('[data-qact="just"]');
+    if (jBtn) jBtn.classList.toggle('q-on', (d.a || 'center') === 'justify');
+    const vaBtn = qb.querySelector('[data-qact="va"]');
+    if (vaBtn) {
+      const vaLbl = { top: '⤒', middle: '⇕', bottom: '⤓', spread: '↕ Dàn' }[va] || '⇕';
+      vaBtn.textContent = vaLbl;
+      vaBtn.classList.toggle('q-on', va === 'spread');
+    }
+  }
+
+  // CHẾ ĐỘ TỰ DÀN CHỮ THEO KHUNG (CANVA REFLOW): render từng dòng trực quan khớp 1-1 với xuất ảnh 300 DPI
+  if (isWrap && !el.classList.contains('ed')) {
+    el.classList.toggle('tx-multi', Array.isArray(d.runs) && d.runs.length > 0);
+    const boxWMm = Math.max(4, d.w * W);
+    const layoutRes = computeWrappedTextLayout(d, boxWMm);
+    const align = d.a || 'center';
+    const isJustify = align === 'justify';
+    inner.style.fontFamily = d.f || DF;
+    inner.style.fontSize = '';
+    inner.style.color = '';
+    inner.style.letterSpacing = '';
+    inner.style.lineHeight = '';
+    inner.style.fontWeight = '';
+    inner.style.fontStyle = '';
+    inner.style.textDecoration = '';
+    inner.style.textTransform = '';
+    inner.style.textAlign = isJustify ? 'left' : align;
+    inner.style.gap = '0px';
+    inner.style.height = (va === 'spread' && layoutRes.lines.length > 1) ? '100%' : 'auto';
+    inner.style.display = 'flex';
+    inner.style.flexDirection = 'column';
+    inner.style.justifyContent = (va === 'spread' && layoutRes.lines.length > 1) ? 'space-between' : 'flex-start';
+    inner.style.alignItems = 'stretch';
+
+    inner.innerHTML = layoutRes.lines.map(ln => {
+      const fontVal = String(ln.f || DF).replace(/"/g, "'");
+      const rawTxt = ln.up ? String(ln.text || '').toUpperCase() : String(ln.text || '');
+      const baseSt = [
+        'font-family:' + fontVal,
+        'font-size:calc(var(--mm)*' + ln.fs + ')',
+        'color:' + ln.c,
+        'letter-spacing:calc(var(--mm)*' + (ln.ls || 0) + ')',
+        'line-height:' + ln.lh,
+        'font-weight:' + ln.fw,
+        'font-style:' + (ln.it ? 'italic' : 'normal'),
+        'text-decoration:' + (ln.u ? 'underline' : 'none'),
+        (ln.gapBefore > 0 && va !== 'spread') ? ('margin-top:calc(var(--mm)*' + ln.gapBefore + ')') : ''
+      ].filter(Boolean).join(';');
+      const riAttr = ln.runIdx >= 0 ? (' data-ri="' + ln.runIdx + '"') : '';
+      const slashCls = ln.slash ? ' has-slash' : '';
+      const runCls = ln.runIdx >= 0 ? ' tx-run' : '';
+
+      if (isJustify && rawTxt.length > 1) {
+        const hasSpaces = /\s/.test(rawTxt.trim());
+        const shouldSpreadChars = (bm === 'char') || (!hasSpaces && rawTxt.trim().length >= 2);
+        if (shouldSpreadChars) {
+          const chars = splitGraphemes(rawTxt.trim());
+          if (chars.length >= 2) {
+            return '<span class="tx-vl vl-just-char' + runCls + slashCls + '"' + riAttr + ' style="' + esc(baseSt) + ';letter-spacing:0px">' +
+              chars.map(ch => '<span>' + esc(ch === ' ' ? '\u00A0' : ch) + '</span>').join('') +
+              '</span>';
+          }
+        } else if (hasSpaces && !ln.isLastOfPara) {
+          const words = rawTxt.trim().split(/\s+/);
+          if (words.length >= 2) {
+            return '<span class="tx-vl vl-just-word' + runCls + slashCls + '"' + riAttr + ' style="' + esc(baseSt) + '">' +
+              words.map(wd => '<span>' + esc(wd) + '</span>').join('') +
+              '</span>';
+          }
+        }
+      }
+      return '<span class="tx-vl' + runCls + slashCls + '"' + riAttr + ' style="' + esc(baseSt) + ';text-align:' + (isJustify ? 'left' : align) + '">' + esc(rawTxt || '\u00A0') + '</span>';
+    }).join('');
+    return;
+  }
+
+  // Đặt lại flex style khi không ở chế độ wrap
+  inner.style.height = '';
+  inner.style.display = '';
+  inner.style.flexDirection = '';
+  inner.style.justifyContent = '';
 
   if (Array.isArray(d.runs) && d.runs.length) {
     el.classList.add('tx-multi');
@@ -6012,7 +6512,7 @@ function syncDecoDom(el, d, pg) {
   inner.style.fontSize = 'calc(var(--mm)*' + (d.fs || 11) + ')';
   inner.style.color = d.c || '#1a1a1a';
   inner.style.fontFamily = d.f || DF;
-  inner.style.textAlign = d.a || 'center';
+  inner.style.textAlign = d.a === 'justify' ? 'left' : (d.a || 'center');
   inner.style.letterSpacing = 'calc(var(--mm)*' + (d.ls || 0) + ')';
   inner.style.lineHeight = d.lh || 1.25;
   inner.style.fontWeight = d.fw || (d.b ? '700' : '400');
@@ -6117,7 +6617,17 @@ function addDeco(host, pg) {
         if (isMain && !isMulti) {
           const hd = document.createElement('div');
           hd.className = 'tx-hd';
-          hd.innerHTML = '<i data-th="nw"></i><i data-th="ne"></i><i data-th="se"></i><i data-th="sw"></i><i class="rot" data-th="rot" title="Xoay khung chữ">↻</i><i class="mov" data-th="mv" title="Kéo để di chuyển khung chữ">✥</i>';
+          hd.innerHTML =
+            '<i data-th="nw" title="Kéo góc để phóng to/thu nhỏ cỡ chữ"></i>' +
+            '<i data-th="ne" title="Kéo góc để phóng to/thu nhỏ cỡ chữ"></i>' +
+            '<i data-th="se" title="Kéo góc để phóng to/thu nhỏ cỡ chữ"></i>' +
+            '<i data-th="sw" title="Kéo góc để phóng to/thu nhỏ cỡ chữ"></i>' +
+            '<i class="tx-side-h" data-th="n" title="Kéo cạnh trên để chỉnh chiều cao khung &amp; căn/dàn dọc"></i>' +
+            '<i class="tx-side-h" data-th="s" title="Kéo cạnh dưới để chỉnh chiều cao khung &amp; căn/dàn dọc"></i>' +
+            '<i class="tx-side-v" data-th="w" title="Kéo cạnh trái để dàn chữ ngang / xuống dòng"></i>' +
+            '<i class="tx-side-v" data-th="e" title="Kéo cạnh phải để dàn chữ ngang / xuống dòng"></i>' +
+            '<i class="rot" data-th="rot" title="Xoay khung chữ">↻</i>' +
+            '<i class="mov" data-th="mv" title="Kéo để di chuyển khung chữ">✥</i>';
           e.appendChild(hd);
 
           const qb = document.createElement('div');
@@ -6130,7 +6640,11 @@ function addDeco(host, pg) {
             '<label title="Chọn màu bất kỳ"><input type="color" data-qcp="1" value="' + safeHex + '"></label>' +
             '<span class="q-sep"></span>' +
             '<button type="button" data-qact="sm" title="Giảm cỡ chữ">A−</button>' +
-            '<button type="button" data-qact="lg" title="Tăng cỡ chữ">A+</button>';
+            '<button type="button" data-qact="lg" title="Tăng cỡ chữ">A+</button>' +
+            '<span class="q-sep"></span>' +
+            '<button type="button" data-qact="bm" title="Chuyển chế độ ngắt dòng: Theo từ ↔ Từng chữ">Từ</button>' +
+            '<button type="button" data-qact="just" title="Căn đều 2 biên theo chiều rộng khung">≡</button>' +
+            '<button type="button" data-qact="va" title="Chuyển căn dọc: Giữa → Dàn đều trên-dưới → Trên → Dưới">⇕</button>';
           e.appendChild(qb);
         }
         syncDecoDom(e, d, pg);
@@ -6388,25 +6902,117 @@ function startDecoTransform(e, idx, mode) {
       const rx0 = m + d.x * W, ry0 = m + d.y * H, rx1 = rx0 + d.w * W, ry1 = ry0 + d.h * H;
       vx = [mode.includes('w') ? rx0 : rx1];
       vy = [mode.includes('n') ? ry0 : ry1];
+    } else if (mode === 'e' || mode === 'w' || mode === 'n' || mode === 's') {
+      // KÉO CẠNH KIỂU CANVA: giữ nguyên cỡ chữ, tự dàn dòng ngang/dọc theo kích thước khung chữ
+      if (!d.wrap) {
+        d.wrap = true;
+        if (!d.va) d.va = 'middle';
+        if (!d.breakMode) d.breakMode = 'word';
+      }
+      const rad = (o.rot || 0) * Math.PI / 180;
+      const cosR = Math.cos(rad), sinR = Math.sin(rad);
+      const isRotZero = Math.abs(o.rot || 0) < 0.5;
+      const ldx = dxMm * cosR + dyMm * sinR;
+      const ldy = -dxMm * sinR + dyMm * cosR;
+      const cx0 = o.px + o.pw / 2, cy0 = o.py + o.ph / 2;
+      const minW = getMinTextBoxWMm(d);
+      const maxW = Math.max(W * 1.4, sz.w * 1.2);
+      const maxH = Math.max(H * 1.4, sz.h * 1.2);
+
+      let newW = o.pw, newH = o.ph;
+      let newCx = cx0, newCy = cy0;
+      let lineCount = 1;
+
+      if (mode === 'e' || mode === 'w') {
+        const rawW = mode === 'e' ? (o.pw + ldx) : (o.pw - ldx);
+        newW = clamp(rawW, minW, maxW);
+        if (isRotZero) {
+          const edgeX = mode === 'e' ? (o.px + newW) : (o.px + o.pw - newW);
+          const snapD = sd([edgeX], xs);
+          if (snapD !== 0) {
+            newW = clamp(mode === 'e' ? (newW + snapD) : (newW - snapD), minW, maxW);
+          }
+        }
+        const res = computeWrappedTextLayout(d, newW);
+        lineCount = res.lines.length;
+        // Kéo hẹp -> tự nới cao chứa đủ dòng; kéo rộng -> tự co gọn (giữ cao nếu đang bật dàn đều dọc)
+        newH = (d.va === 'spread') ? Math.max(o.ph, res.neededH) : res.neededH;
+        const dW = newW - o.pw;
+        if (mode === 'e') { newCx = cx0 + (dW / 2) * cosR; newCy = cy0 + (dW / 2) * sinR; }
+        else              { newCx = cx0 - (dW / 2) * cosR; newCy = cy0 - (dW / 2) * sinR; }
+        if (isRotZero) {
+          const rx0 = newCx - newW / 2, rx1 = rx0 + newW;
+          vx = [mode === 'e' ? rx1 : rx0];
+        }
+      } else {
+        const res = computeWrappedTextLayout(d, o.pw);
+        lineCount = res.lines.length;
+        const minH = Math.max(5, res.neededH);
+        const rawH = mode === 's' ? (o.ph + ldy) : (o.ph - ldy);
+        newH = clamp(rawH, minH, maxH);
+        if (isRotZero) {
+          const edgeY = mode === 's' ? (o.py + newH) : (o.py + o.ph - newH);
+          const snapD = sd([edgeY], ys);
+          if (snapD !== 0) {
+            newH = clamp(mode === 's' ? (newH + snapD) : (newH - snapD), minH, maxH);
+          }
+        }
+        const dH = newH - o.ph;
+        if (mode === 's') { newCx = cx0 - (dH / 2) * sinR; newCy = cy0 + (dH / 2) * cosR; }
+        else              { newCx = cx0 + (dH / 2) * sinR; newCy = cy0 - (dH / 2) * cosR; }
+        if (isRotZero) {
+          const ry0 = newCy - newH / 2, ry1 = ry0 + newH;
+          vy = [mode === 's' ? ry1 : ry0];
+        }
+      }
+
+      d.w = clamp(newW / W, 0.02, 1.5);
+      d.h = clamp(newH / H, 0.02, 1.5);
+      d.x = (newCx - newW / 2 - m) / W;
+      d.y = (newCy - newH / 2 - m) / H;
+
+      const dcElTip = pe.querySelector('.dc[data-i="' + idx + '"]');
+      if (dcElTip) {
+        let tip = dcElTip.querySelector('.tx-dim-tip');
+        if (!tip) { tip = document.createElement('div'); tip.className = 'tx-dim-tip'; dcElTip.appendChild(tip); }
+        const bmLbl = d.breakMode === 'char' ? 'Từng chữ' : 'Theo từ';
+        const vaLbl = { top: 'Trên', middle: 'Giữa', bottom: 'Dưới', spread: 'Dàn dọc đều' }[d.va || 'middle'];
+        tip.textContent = Math.round(newW) + ' × ' + Math.round(newH) + ' mm · ' + lineCount + ' dòng · ' + ((mode === 'e' || mode === 'w') ? bmLbl : vaLbl);
+      }
     } else {
-      const scX = mode.includes('e') ? (o.w + dx) / o.w : (o.w - dx) / o.w;
-      const scY = mode.includes('s') ? (o.h + dy) / o.h : (o.h - dy) / o.h;
+      // KÉO 4 GÓC: phóng to / thu nhỏ đồng tỷ lệ cỡ chữ & khung (giữ nguyên bố cục ngắt dòng hiện tại)
+      const rad = (o.rot || 0) * Math.PI / 180;
+      const cosR = Math.cos(rad), sinR = Math.sin(rad);
+      const ldx = dxMm * cosR + dyMm * sinR;
+      const ldy = -dxMm * sinR + dyMm * cosR;
+      const scX = mode.includes('e') ? (o.pw + ldx) / Math.max(1, o.pw) : (o.pw - ldx) / Math.max(1, o.pw);
+      const scY = mode.includes('s') ? (o.ph + ldy) / Math.max(1, o.ph) : (o.ph - ldy) / Math.max(1, o.ph);
       const scF = clamp(Math.max(scX, scY), 0.25, 4);
-      d.fs = clamp(+(o.fs * scF).toFixed(1), 3, 60);
+      d.fs = clamp(+(o.fs * scF).toFixed(1), 2.5, 80);
       if (Array.isArray(d.runs) && o.runs) {
         d.runGap = +(o.runGap * scF).toFixed(2);
         d.runs.forEach((r, rIdx) => {
           const base = o.runs[rIdx];
           if (base) {
-            r.fs = clamp(+(base.fs * scF).toFixed(1), 3, 60);
+            r.fs = clamp(+(base.fs * scF).toFixed(1), 2.5, 80);
             r.ls = +(base.ls * scF).toFixed(2);
           }
         });
       }
-      fitTextBox(d, pg);
-      if (mode.includes('w')) d.x = o.x + (o.w - d.w);
-      if (mode.includes('n')) d.y = o.y + (o.h - d.h);
-      const rx0 = m + d.x * W, ry0 = m + d.y * H, rx1 = rx0 + d.w * W, ry1 = ry0 + d.h * H;
+      if (d.wrap) {
+        const newW = clamp(o.pw * scF, getMinTextBoxWMm(d), Math.max(W * 1.5, sz.w * 1.3));
+        const newH = clamp(o.ph * scF, 5, Math.max(H * 1.5, sz.h * 1.3));
+        d.w = newW / W;
+        d.h = newH / H;
+        fitTextBox(d, pg, { preserveTallH: true });
+      } else {
+        fitTextBox(d, pg);
+      }
+      const rx0 = mode.includes('w') ? (o.px + o.pw - d.w * W) : o.px;
+      const ry0 = mode.includes('n') ? (o.py + o.ph - d.h * H) : o.py;
+      d.x = (rx0 - m) / W;
+      d.y = (ry0 - m) / H;
+      const rx1 = rx0 + d.w * W, ry1 = ry0 + d.h * H;
       vx = [mode.includes('w') ? rx0 : rx1];
       vy = [mode.includes('n') ? ry0 : ry1];
     }
@@ -6424,6 +7030,7 @@ function startDecoTransform(e, idx, mode) {
     pe.classList.remove('gd');
     const h = $('#sg');
     if (h) h.remove();
+    pe.querySelectorAll('.tx-dim-tip').forEach(t => t.remove());
     if (pushed) { renderStage(); save(); renderThumbCur(); }
   };
   window.addEventListener('pointermove', mv, true);
@@ -7024,6 +7631,26 @@ function syncPropPanels() {
   $('#tAlignBar').querySelectorAll('[data-al]').forEach(b => {
     b.classList.toggle('on', (d.a || 'center') === b.dataset.al);
   });
+  if ($('#tVAlignBar')) {
+    const curVa = d.va || 'middle';
+    $('#tVAlignBar').querySelectorAll('[data-va]').forEach(b => {
+      b.classList.toggle('on', !!d.wrap && curVa === b.dataset.va);
+    });
+  }
+  if ($('#tWrapBar')) {
+    const curBm = d.breakMode === 'char' ? 'char' : 'word';
+    $('#tWrapBar').querySelectorAll('[data-bm]').forEach(b => {
+      b.classList.toggle('on', !!d.wrap && curBm === b.dataset.bm);
+    });
+  }
+  const mP = pg.margin || 0, WP = Math.max(10, S.size.w - 2 * mP), HP = Math.max(10, S.size.h - 2 * mP);
+  const wPct = clamp(Math.round((d.w || 0.2) * 100), 4, 100);
+  if ($('#rTW')) $('#rTW').value = wPct;
+  if ($('#vTW')) $('#vTW').textContent = wPct + '%';
+  if ($('#tBoxDim')) {
+    const modeTxt = d.wrap ? (d.breakMode === 'char' ? 'Khung tự dàn · Từng chữ' : 'Khung tự dàn · Theo từ') : 'Khung ôm sát (kéo cạnh để dàn dòng)';
+    $('#tBoxDim').textContent = modeTxt + ' · ' + Math.round((d.w || 0.2) * WP) + ' × ' + Math.round((d.h || 0.1) * HP) + ' mm';
+  }
   const fs = target.fs || d.fs || 11, ls = target.ls || 0, lh = target.lh || d.lh || 1.25, op = Math.round(((d.op ?? 1)) * 100), rot = d.rot || 0;
   $('#rTSize').value = fs; $('#vTSize').textContent = fs + ' mm';
   $('#rTLs').value = ls; $('#vTLs').textContent = ls;
@@ -7062,8 +7689,9 @@ function renderLayers() {
         '<button type="button" class="del" data-rmt="1" title="Xóa">✕</button>' +
         '</span>';
     } else {
-      const label = String(d.s || 'Khung chữ').replace(/\n+/g, ' ') || 'Khung chữ';
-      row.innerHTML = '<span class="ly-ic">T</span>' +
+      const autoTag = d.autoTypo && d.autoRole && STOCK_ROLE_META[d.autoRole] ? ('[' + STOCK_ROLE_META[d.autoRole].lbl + '] ') : '';
+      const label = autoTag + (String(d.s || 'Khung chữ').replace(/\n+/g, ' ') || 'Khung chữ');
+      row.innerHTML = '<span class="ly-ic"' + (d.autoTypo ? ' style="background:#312e81;color:#c7d2fe"' : '') + '>T</span>' +
         '<span class="ly-nm">' + esc(label) + '</span>' +
         '<span class="ly-act">' +
         '<button type="button" data-up="1" title="Đưa lên 1 lớp">↑</button>' +
@@ -7829,6 +8457,822 @@ function renderMagazineTemplates() {
     );
     box.appendChild(card);
   }
+}
+
+/* =====================================================================
+   6C. GHÉP CHỮ TỰ ĐỘNG TỪ KHO STOCK CHỮ THEO Ô TRỐNG & LAYOUT TẠP CHÍ
+   ===================================================================== */
+const AUTO_TYPO_LAYOUTS = [
+  // --- 1 MỤC CHỮ ---
+  { id: 't1_hero_title',     count: 1, name: '1 mục · Tựa chính tối giản',             roles: ['title'],                    mode: 'stack',  zonePref: 'best',  alignPref: 'center' },
+  { id: 't1_accent_design',  count: 1, name: '1 mục · Chữ Design điểm nhấn',           roles: ['design'],                   mode: 'stack',  zonePref: 'best',  alignPref: 'center' },
+  { id: 't1_plain_quote',    count: 1, name: '1 mục · Chữ dài trích dẫn tối giản',     roles: ['body'],                     mode: 'stack',  zonePref: 'best',  alignPref: 'auto' },
+  // --- 2 MỤC CHỮ ---
+  { id: 't2_title_body',     count: 2, name: '2 mục · Tựa trên + Chữ dài dưới',        roles: ['title', 'body'],            mode: 'stack',  zonePref: 'best',  alignPref: 'auto' },
+  { id: 't2_title_body_sp',  count: 2, name: '2 mục · Tựa đầu ô + Chữ dài đáy ô',      roles: ['title', 'body'],            mode: 'split',  zonePref: 'tall',  alignPref: 'auto' },
+  { id: 't2_title_body_lr',  count: 2, name: '2 mục · Dải ngang: Tựa trái + Chữ phải', roles: ['title', 'body'],            mode: 'hband',  zonePref: 'wide',  alignPref: 'left' },
+  { id: 't2_design_title',   count: 2, name: '2 mục · Tag Design trên + Tựa dưới',     roles: ['design', 'title'],          mode: 'stack',  zonePref: 'best',  alignPref: 'center' },
+  { id: 't2_title_design',   count: 2, name: '2 mục · Tựa trên + Chữ ký Design dưới',  roles: ['title', 'design'],          mode: 'stack',  zonePref: 'best',  alignPref: 'center' },
+  { id: 't2_body_design',    count: 2, name: '2 mục · Thư tay: Chữ dài + Chữ ký',      roles: ['body', 'design'],           mode: 'stack',  zonePref: 'best',  alignPref: 'left' },
+  { id: 't2_dual_zones',     count: 2, name: '2 mục · Tách 2 ô trống (Tựa + Chữ dài)', roles: ['title', 'body'],            mode: 'zones',  zonePref: 'multi', alignPref: 'auto' },
+  // --- 3 MỤC CHỮ ---
+  { id: 't3_classic_ed',     count: 3, name: '3 mục · Tạp chí: Design → Tựa → Chữ dài',roles: ['design', 'title', 'body'],  mode: 'stack',  zonePref: 'best',  alignPref: 'auto' },
+  { id: 't3_chapter_sig',    count: 3, name: '3 mục · Chương sách: Tựa → Chữ dài → Design', roles: ['title', 'body', 'design'], mode: 'stack', zonePref: 'best', alignPref: 'auto' },
+  { id: 't3_spread_framed',  count: 3, name: '3 mục · Giãn tầng: Tag đầu · Tựa giữa · Dài đáy', roles: ['design', 'title', 'body'], mode: 'spread', zonePref: 'tall', alignPref: 'center' },
+  { id: 't3_asymmetric',     count: 3, name: '3 mục · Bất đối xứng (Tựa trái · Dài phải · Tag góc)', roles: ['design', 'title', 'body'], mode: 'asym', zonePref: 'best', alignPref: 'left' },
+  { id: 't3_hband',          count: 3, name: '3 mục · Dải ngang: Tag · Tựa · Chữ dài', roles: ['design', 'title', 'body'],  mode: 'hband',  zonePref: 'wide',  alignPref: 'center' },
+  { id: 't3_multi_zones',    count: 3, name: '3 mục · Phân bổ đa ô trống (2–3 ô)',     roles: ['title', 'body', 'design'],  mode: 'zones',  zonePref: 'multi', alignPref: 'auto' }
+];
+
+const _autoTypoHist = new Map();
+let _typoMeasureCtx = null;
+
+function getTypoMeasureCtx() {
+  if (!_typoMeasureCtx) {
+    const cv = document.createElement('canvas');
+    cv.width = 64; cv.height = 64;
+    _typoMeasureCtx = cv.getContext('2d');
+  }
+  return _typoMeasureCtx;
+}
+
+function hexToRgb01(col) {
+  const s = String(col || '').trim();
+  const m6 = s.match(/^#([0-9a-fA-F]{6})$/);
+  if (m6) {
+    const n = parseInt(m6[1], 16);
+    return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
+  }
+  const m3 = s.match(/^#([0-9a-fA-F]{3})$/);
+  if (m3) {
+    return [parseInt(m3[1][0] + m3[1][0], 16) / 255, parseInt(m3[1][1] + m3[1][1], 16) / 255, parseInt(m3[1][2] + m3[1][2], 16) / 255];
+  }
+  const mRgb = s.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/i);
+  if (mRgb) return [+mRgb[1] / 255, +mRgb[2] / 255, +mRgb[3] / 255];
+  return [1, 1, 1];
+}
+
+function relLuminance(col) {
+  const [r, g, b] = hexToRgb01(col).map(v => v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+function contrastRatio(lum1, lum2) {
+  const hi = Math.max(lum1, lum2), lo = Math.min(lum1, lum2);
+  return (hi + 0.05) / (lo + 0.05);
+}
+
+function adaptColorForBg(col, role, isDarkBg, bgLum) {
+  const inkLum = relLuminance(col || '#18181b');
+  if (contrastRatio(bgLum, inkLum) >= 2.8) return col;
+  if (isDarkBg) {
+    if (role === 'design') return '#e5c17b';
+    if (role === 'body') return '#e4e4e7';
+    return '#ffffff';
+  }
+  if (role === 'design') return '#7a6345';
+  if (role === 'body') return '#3f3f46';
+  return '#18181b';
+}
+
+// measureTextLineMm() đã hợp nhất phía trên (dùng chung cho Canva reflow & Auto-Typo)
+
+function normalizePlainBodyText(rawStr) {
+  let s = String(rawStr || '').replace(/\r/g, '').trim();
+  // Khắc phục các dòng bị ngắt giữa từ ở trích dẫn mẫu cũ (VD: WIL\nL -> WILL)
+  s = s.replace(/\bWIL\nL\b/g, 'WILL').replace(/\bWH\nAT\b/g, 'WHAT').replace(/\bA\nRE\b/g, 'ARE');
+  const lines = s.split('\n').map(l => l.trim()).filter(Boolean);
+  if (lines.length <= 1) return s;
+  const avgLen = lines.reduce((acc, l) => acc + l.length, 0) / lines.length;
+  // Nếu là bài thơ/trích dẫn ngắn đều nhau -> giữ từng dòng; ngược lại nối thành đoạn để wrap theo ô trống
+  if (lines.length <= 4 && avgLen <= 28 && !/[.!?]$/.test(lines[0])) {
+    return lines.join('\n');
+  }
+  return lines.join(' ').replace(/\s+/g, ' ').trim();
+}
+
+function wrapPlainBodyToWidth(rawText, maxWidthMm, font, fw, it, fsMm, lsMm, up) {
+  const norm = normalizePlainBodyText(rawText);
+  const paras = norm.split('\n');
+  const out = [];
+  for (const para of paras) {
+    const words = para.trim().split(/\s+/).filter(Boolean);
+    if (!words.length) continue;
+    let cur = words[0];
+    for (let i = 1; i < words.length; i++) {
+      const next = cur + ' ' + words[i];
+      if (measureTextLineMm(next, font, fw, it, fsMm, lsMm, up) <= maxWidthMm) {
+        cur = next;
+      } else {
+        out.push(cur);
+        cur = words[i];
+      }
+    }
+    out.push(cur);
+  }
+  return out.length ? out : [''];
+}
+
+function measureDecoContentMm(d) {
+  if (!d || d.t !== 't') return { w: 40, h: 16 };
+  if (Array.isArray(d.runs) && d.runs.length) {
+    let maxW = 0, totH = 0;
+    const gapMm = d.runGap !== undefined ? d.runGap : 1.1;
+    d.runs.forEach((r, idx) => {
+      const fs = r.fs || d.fs || 11;
+      const lh = r.lh || d.lh || 1.2;
+      const ls = r.ls || 0;
+      const fw = r.fw || (r.b ? '700' : '400');
+      const lw = measureTextLineMm(r.s || '', r.f || d.f || DF, fw, !!r.it, fs, ls, !!r.up);
+      if (lw > maxW) maxW = lw;
+      totH += fs * lh + (idx > 0 ? gapMm : 0);
+    });
+    return { w: Math.max(8, maxW + (d.fs || 10) * 0.4), h: Math.max(5, totH + 1.4) };
+  }
+  const fs = d.fs || 11;
+  const lh = d.lh || 1.25;
+  const ls = d.ls || 0;
+  const fw = d.fw || (d.b ? '700' : '400');
+  const lines = String(d.s || ' ').split('\n');
+  let maxW = 0;
+  for (const ln of lines) {
+    const lw = measureTextLineMm(ln, d.f || DF, fw, !!d.it, fs, ls, !!d.up);
+    if (lw > maxW) maxW = lw;
+  }
+  return { w: Math.max(8, maxW + fs * 0.35), h: Math.max(5, lines.length * fs * lh + 1.4) };
+}
+
+function maximalEmptyRects(occ, gw, gh) {
+  const heights = new Int32Array(gw);
+  const out = [];
+  for (let y = 0; y < gh; y++) {
+    for (let x = 0; x < gw; x++) {
+      heights[x] = occ[y * gw + x] ? 0 : heights[x] + 1;
+    }
+    const stack = [];
+    for (let x = 0; x <= gw; x++) {
+      const h = x < gw ? heights[x] : 0;
+      let startX = x;
+      while (stack.length && stack[stack.length - 1].h > h) {
+        const top = stack.pop();
+        const w = x - top.x;
+        if (w > 0 && top.h > 0) {
+          out.push({ gx: top.x, gy: y - top.h + 1, gw: w, gh: top.h });
+        }
+        startX = top.x;
+      }
+      if (!stack.length || stack[stack.length - 1].h < h) {
+        stack.push({ x: startX, h });
+      }
+    }
+  }
+  return out;
+}
+
+function rectIntersectArea(a, b) {
+  const ix = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x);
+  const iy = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y);
+  return (ix > 0 && iy > 0) ? ix * iy : 0;
+}
+
+function findEmptyRegionsOnPage(pg, { ignoreAutoTypo = true, useSpineBarrier = true } = {}) {
+  const sz = S.size;
+  const GW = 64;
+  const GH = clamp(Math.round(GW * sz.h / Math.max(1, sz.w)), 24, 64);
+  const cw = sz.w / GW, ch = sz.h / GH;
+  const occ = new Uint8Array(GW * GH);
+
+  const markRectMm = (x0, y0, x1, y1) => {
+    const gx0 = clamp(Math.floor(x0 / cw), 0, GW - 1);
+    const gx1 = clamp(Math.ceil(x1 / cw) - 1, 0, GW - 1);
+    const gy0 = clamp(Math.floor(y0 / ch), 0, GH - 1);
+    const gy1 = clamp(Math.ceil(y1 / ch) - 1, 0, GH - 1);
+    for (let y = gy0; y <= gy1; y++) {
+      for (let x = gx0; x <= gx1; x++) occ[y * GW + x] = 1;
+    }
+  };
+
+  // 1. Lề an toàn mép xén
+  const edgeX = pg.isCover ? Math.max(6, (pg.bleedMm || 15) + 4) : clamp(sz.w * 0.022, 6, 12);
+  const edgeY = pg.isCover ? Math.max(6, (pg.bleedMm || 15) + 4) : clamp(sz.h * 0.026, 6, 12);
+  markRectMm(0, 0, edgeX, sz.h);
+  markRectMm(sz.w - edgeX, 0, sz.w, sz.h);
+  markRectMm(0, 0, sz.w, edgeY);
+  markRectMm(0, sz.h - edgeY, sz.w, sz.h);
+
+  // 2. Đường gáy trang đôi / gáy bìa (tránh cắt đôi chữ qua nếp gấp)
+  if (pg.isCover) {
+    const halfSp = (pg.spineMm || 18) / 2 + 4;
+    markRectMm(sz.w / 2 - halfSp, 0, sz.w / 2 + halfSp, sz.h);
+  } else if (useSpineBarrier && sz.w >= sz.h * 1.2) {
+    const halfSp = Math.max(5.5, sz.w * 0.013);
+    markRectMm(sz.w / 2 - halfSp, 0, sz.w / 2 + halfSp, sz.h);
+  }
+
+  // 3. Khung ảnh (kể cả khung trống placeholder) + vùng đệm thở quanh mép ảnh
+  const padMm = clamp(Math.min(sz.w, sz.h) * 0.014, 4, 7);
+  if (pg.tree) {
+    layoutPage(pg, (lf, x, y, w, h) => {
+      markRectMm(x - padMm, y - padMm, x + w + padMm, y + h + padMm);
+    }, null);
+  }
+
+  // 4. Các đối tượng chữ / PNG thủ công hiện có
+  if (Array.isArray(pg.deco)) {
+    const m = pg.margin || 0;
+    const W = Math.max(10, sz.w - 2 * m);
+    const H = Math.max(10, sz.h - 2 * m);
+    for (const d of pg.deco) {
+      if (!d || d.hid || d.under) continue;
+      if (ignoreAutoTypo && d.autoTypo) continue;
+      const dx = m + d.x * W, dy = m + d.y * H, dw = d.w * W, dh = d.h * H;
+      markRectMm(dx - 3, dy - 3, dx + dw + 3, dy + dh + 3);
+    }
+  }
+
+  const rawRects = maximalEmptyRects(occ, GW, GH);
+  const minW = Math.max(40, sz.w * 0.095);
+  const minH = Math.max(18, sz.h * 0.055);
+  const minArea = sz.w * sz.h * 0.020;
+
+  const scored = [];
+  for (const r of rawRects) {
+    const x = r.gx * cw, y = r.gy * ch, w = r.gw * cw, h = r.gh * ch;
+    const area = w * h;
+    if (w < minW || h < minH || area < minArea) continue;
+    const asp = w / Math.max(1, h);
+    let mult = 1.0;
+    if (asp >= 0.42 && asp <= 3.6) mult = 1.25;
+    else if (asp > 6.5 || asp < 0.24) mult = 0.55;
+    // Ưu tiên vùng trống có kích thước vừa đẹp ở một bên trang
+    const cx = x + w / 2;
+    if (!pg.isCover && sz.w >= sz.h * 1.2) {
+      const distFold = Math.abs(cx - sz.w / 2);
+      if (distFold > sz.w * 0.14) mult *= 1.08;
+    }
+    scored.push({ x, y, w, h, area, asp, score: area * mult, overPhoto: null });
+  }
+  scored.sort((a, b) => b.score - a.score);
+
+  const picked = [];
+  for (const c of scored) {
+    const overlaps = picked.some(p => rectIntersectArea(p, c) > 0.10 * Math.min(p.area, c.area));
+    if (overlaps) continue;
+    picked.push(c);
+    if (picked.length >= 4) break;
+  }
+
+  // Nếu có đường gáy làm mất dải trống tốt duy nhất (VD ảnh giữa trang), thử lại không chặn gáy
+  if (!picked.length && useSpineBarrier && !pg.isCover && sz.w >= sz.h * 1.2) {
+    return findEmptyRegionsOnPage(pg, { ignoreAutoTypo, useSpineBarrier: false });
+  }
+
+  return picked;
+}
+
+function buildFullBleedFallbackZones(pg) {
+  const sz = S.size;
+  const frames = [];
+  if (pg.tree) {
+    layoutPage(pg, (lf, x, y, w, h) => {
+      if (!lf.empty && S.photos[lf.id]) frames.push({ lf, x, y, w, h, area: w * h });
+    }, null);
+  }
+  if (!frames.length) {
+    return [{
+      x: sz.w * 0.12, y: sz.h * 0.18, w: sz.w * 0.76, h: sz.h * 0.64,
+      area: sz.w * sz.h * 0.48, asp: (sz.w * 0.76) / (sz.h * 0.64), overPhoto: null
+    }];
+  }
+  frames.sort((a, b) => b.area - a.area);
+  const f0 = frames[0];
+  const padX = Math.max(10, f0.w * 0.08);
+  const padY = Math.max(10, f0.h * 0.07);
+  const innerW = Math.max(36, f0.w - 2 * padX);
+  const zones = [
+    {
+      x: f0.x + padX, y: f0.y + padY, w: innerW, h: clamp(f0.h * 0.30, 26, f0.h * 0.38),
+      overPhoto: { photoId: f0.lf.id, frame: f0 }
+    },
+    {
+      x: f0.x + padX, y: f0.y + f0.h - padY - clamp(f0.h * 0.28, 24, f0.h * 0.36), w: innerW, h: clamp(f0.h * 0.28, 24, f0.h * 0.36),
+      overPhoto: { photoId: f0.lf.id, frame: f0 }
+    }
+  ];
+  zones.forEach(z => { z.area = z.w * z.h; z.asp = z.w / Math.max(1, z.h); });
+  return zones;
+}
+
+async function samplePhotoZoneLuminance(zone) {
+  if (!zone || !zone.overPhoto || !zone.overPhoto.photoId) return null;
+  const op = zone.overPhoto;
+  const u = S.urls[op.photoId];
+  const src = u && (u.t || u.p);
+  if (!src) return null;
+  const im = await loadImageElement(src);
+  if (!im) return null;
+  try {
+    const f = op.frame, ph = S.photos[op.photoId];
+    const b = imgBox(f.w, f.h, ph.w / ph.h, f.lf.z || 1, f.lf.x ?? 0.5, f.lf.y ?? 0.5);
+    const sx = clamp((-b.l * f.w + (zone.x - f.x)) / b.dw * im.naturalWidth, 0, im.naturalWidth - 1);
+    const sy = clamp((-b.t * f.h + (zone.y - f.y)) / b.dh * im.naturalHeight, 0, im.naturalHeight - 1);
+    const sw = clamp((zone.w / b.dw) * im.naturalWidth, 1, im.naturalWidth - sx);
+    const sh = clamp((zone.h / b.dh) * im.naturalHeight, 1, im.naturalHeight - sy);
+    const cv = document.createElement('canvas'); cv.width = 24; cv.height = 16;
+    const g = cv.getContext('2d', { willReadFrequently: true });
+    g.drawImage(im, sx, sy, sw, sh, 0, 0, 24, 16);
+    const d = g.getImageData(0, 0, 24, 16).data;
+    let sum = 0, cnt = 0;
+    for (let i = 0; i < d.length; i += 4) {
+      const r = d[i] / 255, gr = d[i + 1] / 255, bl = d[i + 2] / 255;
+      sum += 0.2126 * r + 0.7152 * gr + 0.0722 * bl;
+      cnt++;
+    }
+    return cnt ? sum / cnt : 0.5;
+  } catch (e) {
+    return 0.5;
+  }
+}
+
+function getFilteredAutoTypoPools(styleMode, uiCat = 'all') {
+  const allEntries = [
+    ...TX_STOCK_MAIN.map((item, idx) => ({ item, role: getStockRole(item, false), key: 'm:' + idx })),
+    ...TX_STOCK_TAGS.map((item, idx) => ({ item, role: 'design', key: 't:' + idx }))
+  ];
+  const matchStyle = entry => {
+    const g = entry.item.group || '';
+    if (styleMode === 'all') return true;
+    if (styleMode === 'filter') return uiCat === 'all' || g === uiCat;
+    if (styleMode === 'luxury_ed') return g === 'luxury' || g === 'editorial';
+    return g === styleMode;
+  };
+  let filtered = allEntries.filter(matchStyle);
+  const pools = { title: [], body: [], design: [] };
+  filtered.forEach(e => pools[e.role].push(e));
+  // Fallback riêng từng vai trò nếu lọc quá hẹp bị thiếu 1 vai trò (VD Teen ít body)
+  for (const r of ['title', 'body', 'design']) {
+    if (!pools[r].length) {
+      pools[r] = allEntries.filter(e => e.role === r);
+    }
+  }
+  return pools;
+}
+
+function pickDistinctStockEntry(role, pools, usedKeys, avoidKeys, zone) {
+  const pool = pools[role] || [];
+  if (!pool.length) return null;
+  const isTall = zone && zone.h > zone.w * 1.35;
+  const okOrient = pool.filter(e => {
+    const rot = Math.abs(e.item.rot || 0);
+    if (rot >= 45 && !isTall) return false;
+    return true;
+  });
+  const base = okOrient.length ? okOrient : pool;
+  const fresh = base.filter(e => !usedKeys.has(e.key) && !avoidKeys.has(e.key));
+  const cand = fresh.length ? fresh : base.filter(e => !usedKeys.has(e.key));
+  if (!cand.length) return null;
+  const chosen = cand[Math.floor(Math.random() * cand.length)];
+  usedKeys.add(chosen.key);
+  return chosen;
+}
+
+function cloneAndFitTypoItem(entry, role, boxMm, align, bgLum, pg, layoutId) {
+  const p = entry.item;
+  const isDarkBg = bgLum < 0.45;
+  const rot = p.rot || 0;
+  const isRot90 = Math.abs(rot) >= 45 && Math.abs(rot) <= 135;
+  const effMaxW = Math.max(12, isRot90 ? boxMm.h * 0.94 : boxMm.w * 0.94);
+  const effMaxH = Math.max(8, isRot90 ? boxMm.w * 0.94 : boxMm.h * 0.94);
+
+  let d = null;
+  if (role === 'body') {
+    const baseFont = (p.runs && p.runs[0] && p.runs[0].f) || p.f || '"Cormorant Garamond", serif';
+    const baseFw = (p.runs && p.runs[0] && p.runs[0].fw) || p.fw || '400';
+    const baseIt = !!(p.it || (p.runs && p.runs[0] && p.runs[0].it));
+    const baseUp = !!(p.up || (p.runs && p.runs[0] && p.runs[0].up));
+    const baseLs = clamp((p.ls !== undefined ? p.ls : (p.runs && p.runs[0] && p.runs[0].ls) || 0.15), 0, 0.5);
+    const baseLh = clamp((p.lh || 1.42), 1.28, 1.55);
+    const rawColor = (p.runs && p.runs[0] && p.runs[0].c) || p.c || '#3f3f46';
+    const textCol = adaptColorForBg(rawColor, 'body', isDarkBg, bgLum);
+    const rawStr = p.s || (p.runs ? p.runs.map(r => r.s).join(' ') : '');
+
+    // Bắt đầu từ cỡ chữ đọc đẹp theo khổ trang, tự giảm dần nếu đoạn dài vượt chiều cao ô
+    const scaleH = clamp(S.size.h / 350, 0.65, 1.5);
+    let fs = clamp(4.6 * scaleH, 3.4, 6.2);
+    let wrappedLines = [];
+    let bestDims = { w: effMaxW, h: effMaxH };
+    while (fs >= 2.6) {
+      wrappedLines = wrapPlainBodyToWidth(rawStr, effMaxW, baseFont, baseFw, baseIt, fs, baseLs, baseUp);
+      const lineW = Math.max(...wrappedLines.map(ln => measureTextLineMm(ln, baseFont, baseFw, baseIt, fs, baseLs, baseUp)), 8);
+      const totH = wrappedLines.length * fs * baseLh + 1.4;
+      bestDims = { w: lineW + fs * 0.35, h: totH };
+      if (totH <= effMaxH && lineW <= effMaxW * 1.02) break;
+      fs -= 0.25;
+    }
+    fs = Math.max(2.6, +fs.toFixed(1));
+    wrappedLines = wrapPlainBodyToWidth(rawStr, effMaxW, baseFont, baseFw, baseIt, fs, baseLs, baseUp);
+    d = {
+      t: 't',
+      s: wrappedLines.join('\n'),
+      f: baseFont,
+      fw: baseFw,
+      fs,
+      ls: +baseLs.toFixed(2),
+      lh: +baseLh.toFixed(2),
+      c: textCol,
+      a: align,
+      b: baseFw >= 600,
+      it: baseIt,
+      u: false,
+      up: baseUp,
+      op: 1,
+      rot: 0,
+      runGap: 1.0,
+      runs: null,
+      wrap: true,
+      va: 'middle',
+      breakMode: 'word'
+    };
+    const mDims = measureDecoContentMm(d);
+    d._mmW = Math.min(effMaxW * 1.02, mDims.w);
+    d._mmH = mDims.h;
+  } else {
+    const runs = Array.isArray(p.runs) && p.runs.length
+      ? p.runs.map(r => Object.assign({}, r, { c: adaptColorForBg(r.c || p.c || '#18181b', role, isDarkBg, bgLum) }))
+      : null;
+    d = {
+      t: 't',
+      s: p.s !== undefined ? p.s : (p.lb || ''),
+      f: p.f || DF,
+      fs: p.fs || (role === 'title' ? 16 : 9),
+      ls: p.ls || 0.4,
+      lh: p.lh || 1.15,
+      c: adaptColorForBg(p.c || '#18181b', role, isDarkBg, bgLum),
+      a: align,
+      fw: p.fw || null,
+      b: !!p.b,
+      it: !!p.it,
+      u: !!p.u,
+      up: !!p.up,
+      op: 1,
+      rot,
+      runGap: p.runGap !== undefined ? p.runGap : 0.9,
+      runs
+    };
+
+    // Đo kích thước gốc & scale chuẩn vừa vặn trong ô boxMm (không tràn mép, giữ phân cấp Tựa > Design > Chữ dài)
+    const rawDims = measureDecoContentMm(d);
+    const desiredScaleW = effMaxW / Math.max(1, rawDims.w);
+    const desiredScaleH = effMaxH / Math.max(1, rawDims.h);
+    const roleMaxSc = role === 'title' ? 1.15 : 0.92;
+    const roleTargetFillW = role === 'title' ? 0.88 : 0.72;
+    let sc = Math.min(desiredScaleW * roleTargetFillW, desiredScaleH * 0.94, roleMaxSc);
+    if (role === 'title' && sc < 0.35) sc = Math.min(desiredScaleW * 0.96, desiredScaleH * 0.96);
+    if (role === 'design' && rawDims.h * sc > 22) sc = Math.min(sc, 22 / Math.max(1, rawDims.h));
+    if (role === 'title' && rawDims.h * sc < 8) sc = Math.min(desiredScaleW * 0.96, desiredScaleH * 0.96, Math.max(sc, 8 / Math.max(1, rawDims.h)));
+    sc = clamp(sc, 0.22, 1.45);
+
+    d.fs = clamp(+(d.fs * sc).toFixed(1), 2.8, 52);
+    d.ls = +((d.ls || 0) * sc).toFixed(2);
+    d.runGap = +((d.runGap !== undefined ? d.runGap : 0.9) * sc).toFixed(2);
+    if (Array.isArray(d.runs)) {
+      d.runs.forEach(r => {
+        r.fs = clamp(+((r.fs || d.fs) * sc).toFixed(1), 2.6, 52);
+        r.ls = +((r.ls || 0) * sc).toFixed(2);
+      });
+    }
+    const fitDims = measureDecoContentMm(d);
+    d._mmW = fitDims.w;
+    d._mmH = fitDims.h;
+  }
+
+  d.autoTypo = true;
+  d.autoRole = role;
+  d.autoLayoutId = layoutId;
+  d.autoStockKey = entry.key;
+
+  const m = pg.margin || 0;
+  const W = Math.max(10, S.size.w - 2 * m);
+  const H = Math.max(10, S.size.h - 2 * m);
+  d.w = clamp(d._mmW / W, 0.04, 0.96);
+  d.h = clamp(d._mmH / H, 0.03, 0.92);
+
+  // Tính tọa độ neo theo căn lề trong boxMm
+  const boxCx = boxMm.x + boxMm.w / 2;
+  const boxCy = boxMm.y + boxMm.h / 2;
+  let px, py;
+  if (isRot90) {
+    px = boxCx - d._mmW / 2;
+    py = boxCy - d._mmH / 2;
+  } else {
+    if (align === 'left') px = boxMm.x + Math.max(0, boxMm.w * 0.03);
+    else if (align === 'right') px = boxMm.x + boxMm.w - d._mmW - Math.max(0, boxMm.w * 0.03);
+    else px = boxCx - d._mmW / 2;
+    py = boxCy - d._mmH / 2;
+  }
+  d.x = clamp((px - m) / W, -0.08, 1.04 - d.w);
+  d.y = clamp((py - m) / H, -0.08, 1.04 - d.h);
+  delete d._mmW;
+  delete d._mmH;
+  return d;
+}
+
+function chooseAutoAlign(layoutDef, zone) {
+  if (layoutDef.alignPref && layoutDef.alignPref !== 'auto') return layoutDef.alignPref;
+  const sz = S.size;
+  const cx = (zone.x + zone.w / 2) / Math.max(1, sz.w);
+  if (zone.asp >= 1.9) return 'center';
+  if (cx < 0.28) return 'left';
+  if (cx > 0.72) return 'right';
+  return 'center';
+}
+
+function placeStackInZone(entries, roles, zone, align, mode, bgLum, pg, layoutId) {
+  const n = entries.length;
+  if (!n) return [];
+  const gapMm = clamp(zone.h * 0.045, 5, 14);
+  const padX = Math.min(8, zone.w * 0.05);
+  const padY = Math.min(8, zone.h * 0.05);
+  const inner = { x: zone.x + padX, y: zone.y + padY, w: Math.max(24, zone.w - 2 * padX), h: Math.max(16, zone.h - 2 * padY) };
+  const m = pg.margin || 0, W = Math.max(10, S.size.w - 2 * m), H = Math.max(10, S.size.h - 2 * m);
+
+  if (mode === 'hband' && n >= 2) {
+    // Sắp xếp ngang trong dải trên/dưới rộng
+    const weights = roles.map(r => r === 'title' ? 1.55 : r === 'body' ? 1.45 : 0.75);
+    const wSum = weights.reduce((a, b) => a + b, 0);
+    const hGap = clamp(inner.w * 0.04, 8, 18);
+    const availW = Math.max(30, inner.w - hGap * (n - 1));
+    let curX = inner.x;
+    const decos = [];
+    for (let i = 0; i < n; i++) {
+      const bw = availW * (weights[i] / wSum);
+      const subAlign = i === 0 ? 'left' : (i === n - 1 ? 'right' : 'center');
+      const d = cloneAndFitTypoItem(entries[i], roles[i], { x: curX, y: inner.y, w: bw, h: inner.h }, subAlign, bgLum, pg, layoutId);
+      decos.push(d);
+      curX += bw + hGap;
+    }
+    return decos;
+  }
+
+  // Phân bổ tỷ lệ chiều cao theo vai trò (Title > Body > Design)
+  const hWeights = roles.map(r => r === 'title' ? 1.35 : r === 'body' ? 1.25 : 0.62);
+  const hSum = hWeights.reduce((a, b) => a + b, 0);
+  const availH = Math.max(14, inner.h - gapMm * (n - 1));
+
+  // Dựng từng item trong slot được cấp chiều cao tương ứng
+  const decos = [];
+  const rawHeights = [];
+  for (let i = 0; i < n; i++) {
+    const subH = Math.max(10, availH * (hWeights[i] / hSum));
+    let subAlign = align;
+    let subX = inner.x, subW = inner.w;
+    if (mode === 'asym' && n === 3) {
+      if (roles[i] === 'design') { subAlign = 'right'; subW = inner.w * 0.62; subX = inner.x + inner.w - subW; }
+      else if (roles[i] === 'title') { subAlign = 'left'; subW = inner.w * 0.92; }
+      else { subAlign = 'right'; subW = inner.w * 0.86; subX = inner.x + inner.w - subW; }
+    }
+    const d = cloneAndFitTypoItem(entries[i], roles[i], { x: subX, y: inner.y, w: subW, h: subH }, subAlign, bgLum, pg, layoutId);
+    decos.push(d);
+    rawHeights.push(d.h * H);
+  }
+
+  // Tính tổng chiều cao thực tế và xếp dọc không chồng lấn
+  const sumRealH = rawHeights.reduce((a, b) => a + b, 0);
+  let yPositions = [];
+  if (mode === 'split' && n === 2) {
+    // Đẩy mục 1 sát đầu ô, mục 2 sát đáy ô (nếu khoảng trống đủ lớn)
+    const freeSpace = inner.h - sumRealH;
+    if (freeSpace > gapMm * 1.4) {
+      yPositions = [inner.y, inner.y + inner.h - rawHeights[1]];
+    }
+  } else if (mode === 'spread' && n === 3) {
+    const freeSpace = inner.h - sumRealH;
+    if (freeSpace > gapMm * 2.5) {
+      const midGap = freeSpace / 2;
+      yPositions = [inner.y, inner.y + rawHeights[0] + midGap, inner.y + inner.h - rawHeights[2]];
+    }
+  }
+
+  if (!yPositions.length) {
+    const blockGap = Math.min(gapMm, Math.max(3, (inner.h - sumRealH) / Math.max(1, n)));
+    const totBlockH = sumRealH + blockGap * (n - 1);
+    let cy = inner.y + (inner.h - totBlockH) / 2;
+    for (let i = 0; i < n; i++) {
+      yPositions.push(cy);
+      cy += rawHeights[i] + blockGap;
+    }
+  }
+
+  decos.forEach((d, i) => {
+    d.y = clamp((yPositions[i] - m) / H, -0.04, 1.0 - d.h);
+  });
+  return decos;
+}
+
+function selectAutoTypoLayout(zones, countMode, requestedLayoutId, avoidLayoutIds) {
+  if (requestedLayoutId && requestedLayoutId !== 'auto') {
+    const exact = AUTO_TYPO_LAYOUTS.find(l => l.id === requestedLayoutId);
+    if (exact) return exact;
+  }
+  const allowedCounts = countMode === 'auto' ? [1, 2, 3] : [clamp(parseInt(countMode, 10) || 2, 1, 3)];
+  const z0 = zones[0];
+  const isWide = z0 && z0.asp >= 2.1;
+  const isTall = z0 && z0.asp <= 0.92;
+  const hasMulti = zones.length >= 2;
+
+  let pool = AUTO_TYPO_LAYOUTS.filter(l => {
+    if (!allowedCounts.includes(l.count)) return false;
+    if (l.mode === 'hband' && !isWide) return false;
+    if (l.mode === 'zones' && !hasMulti) return false;
+    if ((l.mode === 'split' || l.mode === 'spread') && !isTall && z0.h < S.size.h * 0.45) return false;
+    return true;
+  });
+  if (!pool.length) pool = AUTO_TYPO_LAYOUTS.filter(l => allowedCounts.includes(l.count));
+  if (!pool.length) pool = AUTO_TYPO_LAYOUTS.slice();
+
+  // Tránh lặp lại layout vừa dùng trên trang này (hoặc trang kề trước)
+  const fresh = pool.filter(l => !avoidLayoutIds.has(l.id));
+  const cand = fresh.length ? fresh : pool;
+
+  // Chấm điểm ưu tiên tự nhiên theo kiểu dáng ô trống (ưu tiên cặp 2–3 mục cân đối)
+  const weighted = cand.map(l => {
+    let w = 1.0;
+    if (countMode === 'auto') {
+      if (l.count === 2) w = 1.5;
+      else if (l.count === 3 && (z0.area >= S.size.w * S.size.h * 0.14 || hasMulti)) w = 1.4;
+      else if (l.count === 1 && z0.area < S.size.w * S.size.h * 0.12) w = 1.7;
+    }
+    if (isWide && l.mode === 'hband') w *= 2.0;
+    if (hasMulti && l.mode === 'zones') w *= 1.8;
+    if (isTall && (l.mode === 'split' || l.mode === 'spread')) w *= 1.6;
+    return { l, w };
+  });
+  const totalW = weighted.reduce((s, x) => s + x.w, 0);
+  let r = Math.random() * totalW;
+  for (const x of weighted) {
+    r -= x.w;
+    if (r <= 0) return x.l;
+  }
+  return weighted[0].l;
+}
+
+function getAutoTypoUiOpts() {
+  const countEl = $('#sAutoTypoCount');
+  const styleEl = $('#sAutoTypoStyle');
+  const layoutEl = $('#sAutoTypoLayout');
+  const repEl = $('#cAutoTypoReplace');
+  const uiCatBtn = $('#txCatBar button.on');
+  return {
+    countMode: countEl ? countEl.value : (S.cfg.autoTypoCount || 'auto'),
+    styleMode: styleEl ? styleEl.value : (S.cfg.autoTypoStyle || 'filter'),
+    layoutId: layoutEl ? layoutEl.value : (S.cfg.autoTypoLayout || 'auto'),
+    replacePrev: repEl ? repEl.checked : (S.cfg.autoTypoReplace !== false),
+    uiCat: uiCatBtn ? uiCatBtn.dataset.cat : 'all'
+  };
+}
+
+async function composeAutoTypographyForPage(pg, opts = {}, externalAvoidLayouts = null) {
+  if (!pg) return { ok: false, reason: 'no_page' };
+  const cfg = Object.assign(getAutoTypoUiOpts(), opts);
+  const replacePrev = cfg.replacePrev !== false;
+
+  let zones = findEmptyRegionsOnPage(pg, { ignoreAutoTypo: replacePrev, useSpineBarrier: true });
+  let usedFallback = false;
+  if (!zones.length) {
+    zones = buildFullBleedFallbackZones(pg);
+    usedFallback = true;
+  }
+
+  const prevHist = _autoTypoHist.get(pg.id) || { layouts: new Set(), keys: new Set() };
+  const avoidLayouts = new Set([...(prevHist.layouts || []), ...(externalAvoidLayouts || [])]);
+  const avoidKeys = new Set(prevHist.keys || []);
+
+  const layoutDef = selectAutoTypoLayout(zones, cfg.countMode, cfg.layoutId, avoidLayouts);
+  const pools = getFilteredAutoTypoPools(cfg.styleMode, cfg.uiCat);
+
+  const usedKeys = new Set();
+  const entries = [];
+  const roles = [];
+  for (const r of layoutDef.roles) {
+    const e = pickDistinctStockEntry(r, pools, usedKeys, avoidKeys, zones[0]);
+    if (e) { entries.push(e); roles.push(r); }
+  }
+  if (!entries.length) return { ok: false, reason: 'no_stock' };
+
+  // Tính độ sáng nền (màu trang hoặc độ sáng vùng ảnh fallback)
+  const zoneLums = [];
+  for (const z of zones) {
+    if (z.overPhoto) {
+      const sampled = await samplePhotoZoneLuminance(z);
+      zoneLums.push(sampled !== null ? sampled : 0.4);
+    } else {
+      zoneLums.push(relLuminance(pg.bg || '#ffffff'));
+    }
+  }
+
+  let newDecos = [];
+  if (layoutDef.mode === 'zones' && zones.length >= 2) {
+    if (entries.length === 2 || zones.length >= 3) {
+      entries.forEach((ent, i) => {
+        const zIdx = Math.min(i, zones.length - 1);
+        const z = zones[zIdx];
+        const al = chooseAutoAlign(layoutDef, z);
+        newDecos.push(cloneAndFitTypoItem(ent, roles[i], z, al, zoneLums[zIdx], pg, layoutDef.id));
+      });
+    } else {
+      // 3 mục trên 2 ô trống: 2 mục đầu xếp trong ô lớn nhất, mục thứ 3 đặt ở ô trống phụ
+      const z0 = zones[0], z1 = zones[1];
+      newDecos.push(...placeStackInZone(entries.slice(0, 2), roles.slice(0, 2), z0, chooseAutoAlign(layoutDef, z0), z0.asp >= 2.1 ? 'hband' : 'stack', zoneLums[0], pg, layoutDef.id));
+      newDecos.push(cloneAndFitTypoItem(entries[2], roles[2], z1, chooseAutoAlign(layoutDef, z1), zoneLums[1], pg, layoutDef.id));
+    }
+  } else {
+    const z = zones[0];
+    const align = chooseAutoAlign(layoutDef, z);
+    newDecos = placeStackInZone(entries, roles, z, align, layoutDef.mode, zoneLums[0], pg, layoutDef.id);
+  }
+
+  if (!cfg.skipHistory) pushHistory();
+  if (!Array.isArray(pg.deco)) pg.deco = [];
+  if (replacePrev) {
+    pg.deco = pg.deco.filter(d => d && !d.autoTypo);
+  }
+  pg.deco.push(...newDecos);
+
+  // Ghi nhớ để bấm lần tiếp theo ra combo mới
+  prevHist.layouts.add(layoutDef.id);
+  if (prevHist.layouts.size >= Math.max(2, AUTO_TYPO_LAYOUTS.length - 1)) prevHist.layouts.clear();
+  newDecos.forEach(d => { if (d.autoStockKey) prevHist.keys.add(d.autoStockKey); });
+  if (prevHist.keys.size > 24) prevHist.keys.clear();
+  _autoTypoHist.set(pg.id, prevHist);
+
+  if (!cfg.silent) {
+    S.sel = null; S.selSet.clear();
+    S.selDecoSet = new Set();
+    const startIdx = pg.deco.length - newDecos.length;
+    for (let i = startIdx; i < pg.deco.length; i++) S.selDecoSet.add(i);
+    S.selDeco = pg.deco.length - 1;
+    renderAll();
+    save();
+    const roleSummary = roles.map(r => (STOCK_ROLE_META[r] && STOCK_ROLE_META[r].lbl) || r).join(' + ');
+    const fbNote = usedFallback ? ' · Trang kín ảnh (đã tự chỉnh màu tương phản)' : '';
+    toast(`Đã ghép ${entries.length} mục chữ (${roleSummary}) · ${layoutDef.name}${fbNote}.`);
+  }
+  return { ok: true, count: entries.length, layout: layoutDef, usedFallback };
+}
+
+async function autoTypographyAllInnerPages() {
+  const innerPages = S.pages.filter(p => p && !p.isCover && p.tree);
+  if (!innerPages.length) {
+    toast('Chưa có trang ruột nào có ảnh để ghép chữ tự động.');
+    return;
+  }
+  const cfg = getAutoTypoUiOpts();
+  pushHistory();
+  const prevUsed = new Set();
+  let done = 0;
+  for (const pg of innerPages) {
+    const res = await composeAutoTypographyForPage(pg, Object.assign({}, cfg, { silent: true, skipHistory: true }), prevUsed);
+    if (res && res.ok) {
+      done++;
+      if (res.layout) {
+        prevUsed.add(res.layout.id);
+        if (prevUsed.size > 4) prevUsed.clear();
+      }
+    }
+  }
+  clearSelection();
+  renderAll();
+  save();
+  toast(`Đã ghép chữ tự động cho ${done}/${innerPages.length} trang ruột (1–3 mục chữ / trang).`);
+}
+
+function clearAutoTypographyOnPage(pg) {
+  if (!pg || !Array.isArray(pg.deco)) return;
+  const before = pg.deco.length;
+  const kept = pg.deco.filter(d => d && !d.autoTypo);
+  if (kept.length === before) {
+    toast('Trang này chưa có chữ ghép tự động.');
+    return;
+  }
+  pushHistory();
+  pg.deco = kept.length ? kept : null;
+  clearSelection();
+  renderAll();
+  save();
+  toast(`Đã gỡ ${before - kept.length} mục chữ tự ghép trên trang.`);
+}
+
+function populateAutoTypoLayoutSelect() {
+  const sel = $('#sAutoTypoLayout');
+  if (!sel) return;
+  const mkOpts = cnt => AUTO_TYPO_LAYOUTS.filter(l => l.count === cnt)
+    .map(l => '<option value="' + esc(l.id) + '">' + esc(l.name) + '</option>').join('');
+  sel.innerHTML =
+    '<option value="auto">Tự chọn layout tạp chí phù hợp ô trống</option>' +
+    '<optgroup label="Layout 1 mục chữ">' + mkOpts(1) + '</optgroup>' +
+    '<optgroup label="Layout 2 mục chữ">' + mkOpts(2) + '</optgroup>' +
+    '<optgroup label="Layout 3 mục chữ">' + mkOpts(3) + '</optgroup>';
+  sel.value = S.cfg.autoTypoLayout || 'auto';
 }
 
 function updTrayHead() {
@@ -8992,7 +10436,13 @@ function scaleMultiGroupByFactor(factor) {
           r.ls = +((r.ls || 0) * sc).toFixed(2);
         });
       }
-      fitTextBox(d, pg);
+      if (d.wrap) {
+        d.w = clamp((dw * sc) / W, 0.02, 1.5);
+        d.h = clamp((dh * sc) / H, 0.02, 1.5);
+        fitTextBox(d, pg, { preserveTallH: d.va === 'spread' });
+      } else {
+        fitTextBox(d, pg);
+      }
       d.x = (ndx - m) / W;
       d.y = (ndy - m) / H;
     }
@@ -9210,7 +10660,13 @@ function startMultiGroupResize(e, cellIds, decoIndices, mode) {
             }
           });
         }
-        fitTextBox(d, pg);
+        if (d.wrap) {
+          d.w = clamp(dw / W, 0.02, 1.5);
+          d.h = clamp(dh / H, 0.02, 1.5);
+          fitTextBox(d, pg, { preserveTallH: d.va === 'spread' });
+        } else {
+          fitTextBox(d, pg);
+        }
         d.x = (dx0 - m) / W;
         d.y = (dy0 - m) / H;
       }
@@ -9528,17 +10984,41 @@ function startMultiGroupMove(e, cellIds, decoIndices) {
       const qact = e.target.closest('[data-qact]');
       if (qact) {
         e.preventDefault();
+        const act = qact.dataset.qact;
         pushHistory();
-        const factor = qact.dataset.qact === 'lg' ? 1.12 : 0.9;
-        d.fs = clamp(+(d.fs * factor).toFixed(1), 3, 60);
-        if (Array.isArray(d.runs)) {
-          d.runGap = +((d.runGap !== undefined ? d.runGap : 1.1) * factor).toFixed(2);
-          d.runs.forEach(r => {
-            r.fs = clamp(+((r.fs || d.fs || 11) * factor).toFixed(1), 3, 60);
-            r.ls = +((r.ls || 0) * factor).toFixed(2);
-          });
+        if (act === 'sm' || act === 'lg') {
+          const factor = act === 'lg' ? 1.12 : 0.9;
+          d.fs = clamp(+(d.fs * factor).toFixed(1), 2.5, 80);
+          if (Array.isArray(d.runs)) {
+            d.runGap = +((d.runGap !== undefined ? d.runGap : 1.1) * factor).toFixed(2);
+            d.runs.forEach(r => {
+              r.fs = clamp(+((r.fs || d.fs || 11) * factor).toFixed(1), 2.5, 80);
+              r.ls = +((r.ls || 0) * factor).toFixed(2);
+            });
+          }
+          fitTextBox(d, pg, { preserveTallH: !!(d.wrap && d.va === 'spread') });
+        } else if (act === 'bm') {
+          d.wrap = true;
+          d.breakMode = d.breakMode === 'char' ? 'word' : 'char';
+          if (!d.va) d.va = 'middle';
+          fitTextBox(d, pg, { preserveTallH: d.va === 'spread' });
+          toast(d.breakMode === 'char' ? 'Đã chuyển sang dàn theo Từng chữ (kéo cạnh trái/phải để xếp cột).' : 'Đã chuyển sang dàn Theo từ.');
+        } else if (act === 'just') {
+          d.wrap = true;
+          if (!d.va) d.va = 'middle';
+          if (!d.breakMode) d.breakMode = 'word';
+          d.a = (d.a === 'justify') ? 'left' : 'justify';
+          fitTextBox(d, pg, { preserveTallH: d.va === 'spread' });
+        } else if (act === 'va') {
+          d.wrap = true;
+          if (!d.breakMode) d.breakMode = 'word';
+          const order = ['middle', 'spread', 'top', 'bottom'];
+          const next = order[(order.indexOf(d.va || 'middle') + 1) % order.length];
+          d.va = next;
+          fitTextBox(d, pg, { preserveTallH: true });
+          const vaToast = { top: 'Căn sát cạnh Trên', middle: 'Căn Giữa dọc', bottom: 'Căn sát cạnh Dưới', spread: 'Dàn đều dòng từ Trên xuống Dưới khung' };
+          toast(vaToast[next]);
         }
-        fitTextBox(d, pg);
         renderStage(); syncPropPanels(); renderThumbCur(); save();
         return;
       }
@@ -9702,7 +11182,9 @@ function startMultiGroupMove(e, cellIds, decoIndices) {
       const editTarget = (Array.isArray(d.runs) && d.runs.length && activeRunIdx >= 0) ? (getActiveRun(d) || d) : d;
       t.classList.add('ed');
       inner.innerHTML = '';
-      inner.style.whiteSpace = 'pre';
+      inner.style.whiteSpace = d.wrap ? 'pre-wrap' : 'pre';
+      inner.style.wordBreak = (d.wrap && d.breakMode === 'char') ? 'break-all' : 'normal';
+      inner.style.overflowWrap = (d.wrap && d.breakMode === 'char') ? 'anywhere' : (d.wrap ? 'break-word' : 'normal');
       inner.style.fontFamily = editTarget.f || d.f || DF;
       inner.style.fontSize = 'calc(var(--mm)*' + (editTarget.fs || d.fs || 11) + ')';
       inner.style.color = editTarget.c || d.c || '#1a1a1a';
@@ -10975,7 +12457,7 @@ function setView(v) {
     const target = (hasRuns && activeRunIdx >= 0) ? (getActiveRun(d) || d) : (hasRuns ? d.runs[0] : d);
     fn(d, target, hasRuns && activeRunIdx < 0);
     if (hasRuns) d.s = d.runs.map(r => r.s).join('\n');
-    fitTextBox(d, pg);
+    fitTextBox(d, pg, { preserveTallH: !!(d.wrap && d.va === 'spread') });
     requestStage(); syncPropPanels(); renderThumbCur(); save();
   };
   $('#tLineBar').onclick = e => {
@@ -11078,7 +12560,58 @@ function setView(v) {
   };
   $('#tAlignBar').onclick = e => {
     const b = e.target.closest('[data-al]'); if (!b) return;
-    updTxt(d => { d.a = b.dataset.al; }, false);
+    updTxt(d => {
+      d.a = b.dataset.al;
+      if (d.a === 'justify') {
+        d.wrap = true;
+        if (!d.va) d.va = 'middle';
+        if (!d.breakMode) d.breakMode = 'word';
+      }
+    }, false);
+  };
+  $('#tVAlignBar').onclick = e => {
+    const b = e.target.closest('[data-va]'); if (!b) return;
+    const pg = curPage(), d = pg && pg.deco && S.selDeco !== null ? pg.deco[S.selDeco] : null;
+    if (!d || d.t !== 't') return;
+    pushHistory();
+    d.wrap = true;
+    if (!d.breakMode) d.breakMode = 'word';
+    d.va = b.dataset.va;
+    fitTextBox(d, pg, { preserveTallH: true });
+    renderStage(); syncPropPanels(); renderThumbCur(); save();
+  };
+  $('#tWrapBar').onclick = e => {
+    const b = e.target.closest('[data-bm]'); if (!b) return;
+    const pg = curPage(), d = pg && pg.deco && S.selDeco !== null ? pg.deco[S.selDeco] : null;
+    if (!d || d.t !== 't') return;
+    pushHistory();
+    if (b.dataset.bm === 'fit') {
+      d.wrap = false;
+      d.va = 'middle';
+      if (d.a === 'justify') d.a = 'center';
+      fitTextBox(d, pg, { forceUnwrap: true });
+      toast('Đã thu gọn khung ôm sát lại nội dung chữ.');
+    } else {
+      d.wrap = true;
+      d.breakMode = b.dataset.bm;
+      if (!d.va) d.va = 'middle';
+      fitTextBox(d, pg, { preserveTallH: d.va === 'spread' });
+      toast(b.dataset.bm === 'char' ? 'Chế độ Từng chữ: kéo cạnh trái/phải để xếp dọc/ngang từng ký tự.' : 'Chế độ Theo từ: kéo cạnh trái/phải để tự xuống dòng.');
+    }
+    renderStage(); syncPropPanels(); renderThumbCur(); save();
+  };
+  $('#rTW').oninput = e => {
+    const pg = curPage(), d = pg && pg.deco && S.selDeco !== null ? pg.deco[S.selDeco] : null;
+    if (!d || d.t !== 't') return;
+    coalesce();
+    d.wrap = true;
+    if (!d.va) d.va = 'middle';
+    if (!d.breakMode) d.breakMode = 'word';
+    const cx = d.x + (d.w || 0.2) / 2;
+    d.w = clamp(+e.target.value / 100, 0.04, 1.0);
+    d.x = cx - d.w / 2;
+    fitTextBox(d, pg, { preserveTallH: d.va === 'spread' });
+    requestStage(); syncPropPanels(); renderThumbCur(); save();
   };
   $('#rTSize').oninput = e => updTxt((d, target, isAll) => {
     const val = +e.target.value;
@@ -11302,7 +12835,7 @@ function setView(v) {
     toast('Đã xóa ' + ids.length + ' ảnh khỏi khay.');
   };
 
-  let txCat = 'all', txQuery = '';
+  let txCat = 'all', txRole = 'all', txQuery = '';
 
   $('#txPrevBgBar').onclick = e => {
     const b = e.target.closest('[data-pbg]'); if (!b) return;
@@ -11317,10 +12850,11 @@ function setView(v) {
 
   const renderStockList = (container, list, isMain) => {
     const qStr = txQuery.trim().toLowerCase();
-    const filtered = list.map((p, origIdx) => ({ p, origIdx })).filter(({ p }) => {
+    const filtered = list.map((p, origIdx) => ({ p, origIdx, role: getStockRole(p, !isMain) })).filter(({ p, role }) => {
       if (txCat !== 'all' && p.group !== txCat) return false;
+      if (txRole !== 'all' && role !== txRole) return false;
       if (qStr) {
-        const hay = [p.cat, p.lb, p.s, p.f].filter(Boolean).join(' ').toLowerCase();
+        const hay = [p.cat, p.lb, p.s, p.f, STOCK_ROLE_META[role] && STOCK_ROLE_META[role].full].filter(Boolean).join(' ').toLowerCase();
         if (!hay.includes(qStr)) return false;
       }
       return true;
@@ -11331,9 +12865,11 @@ function setView(v) {
       return;
     }
 
-    container.innerHTML = filtered.map(({ p, origIdx }) => {
+    container.innerHTML = filtered.map(({ p, origIdx, role }) => {
       const paperCls = p.paper === 'light' ? ' light-paper' : (p.paper === 'teen' ? ' teen-paper' : '');
       const isAct = activePreviewStock === p ? ' active-prev' : '';
+      const rm = STOCK_ROLE_META[role] || STOCK_ROLE_META.title;
+      const roleBadge = '<span class="tx-role-pill ' + rm.cls + '">' + esc(rm.lbl) + '</span>';
       if (Array.isArray(p.runs) && p.runs.length) {
         const alignVal = p.a || 'center';
         const alignSt = 'align-items:' + (alignVal === 'left' ? 'flex-start' : alignVal === 'right' ? 'flex-end' : 'center') + ';text-align:' + alignVal;
@@ -11351,21 +12887,22 @@ function setView(v) {
           return '<span class="tx-combo-line" style="' + esc(st) + '">' + esc(r.s || '') + '</span>';
         }).join('');
         return '<div class="tx-pre tx-combo-card' + paperCls + isAct + '" draggable="true" data-si="' + origIdx + '" title="Rê chuột để xem trước · Nhấn hoặc kéo thả vào trang">' +
-          (p.cat ? '<span class="tx-tag">' + esc(p.cat) + '</span>' : '') +
+          '<span class="tx-tag">' + esc(p.cat || rm.full) + roleBadge + '</span>' +
           '<span class="tx-combo-lines" style="' + alignSt + '">' + linesHtml + '</span></div>';
       }
       const singleCardSt = [
         'font-family:' + String(p.f || DF).replace(/"/g, "'"),
-        'font-size:15px',
+        role === 'body' ? 'font-size:11px;line-height:1.4;white-space:normal;display:block;text-align:' + (p.a || 'left') : 'font-size:15px',
         'color:' + (p.c || '#e8e8ea'),
         p.fw ? 'font-weight:' + p.fw : (p.b ? 'font-weight:700' : ''),
         p.it ? 'font-style:italic' : '',
         p.up ? 'text-transform:uppercase;letter-spacing:1.2px' : ''
       ].filter(Boolean).join(';');
-      return '<div class="tx-pre' + paperCls + isAct + '" draggable="true" data-si="' + origIdx + '" title="Rê chuột để xem trước · Nhấn hoặc kéo thả vào trang">' +
-        (p.cat ? '<span class="tx-tag">' + esc(p.cat) + '</span>' : '') +
+      const dispTxt = role === 'body' ? String(p.s || p.lb || '').slice(0, 125) + (String(p.s || '').length > 125 ? '…' : '') : p.lb;
+      return '<div class="tx-pre' + (role === 'body' ? ' tx-combo-card' : '') + paperCls + isAct + '" draggable="true" data-si="' + origIdx + '" title="Rê chuột để xem trước · Nhấn hoặc kéo thả vào trang">' +
+        '<span class="tx-tag">' + esc(p.cat || rm.full) + roleBadge + '</span>' +
         '<span style="' + esc(singleCardSt) + '">' +
-        esc(p.lb) + '</span></div>';
+        esc(dispTxt) + '</span></div>';
     }).join('');
 
     container.onmouseover = e => {
@@ -11410,10 +12947,37 @@ function setView(v) {
     renderStockList($('#txStockMain'), TX_STOCK_MAIN, true);
     renderStockList($('#txStockTags'), TX_STOCK_TAGS, false);
     const qStr = txQuery.trim().toLowerCase();
-    const matchedMain = TX_STOCK_MAIN.filter(p => (txCat === 'all' || p.group === txCat) && (!qStr || [p.cat, p.lb, p.s, p.f].filter(Boolean).join(' ').toLowerCase().includes(qStr))).length;
+    const matchedMain = TX_STOCK_MAIN.filter(p => {
+      const r = getStockRole(p, false);
+      if (txCat !== 'all' && p.group !== txCat) return false;
+      if (txRole !== 'all' && r !== txRole) return false;
+      if (qStr && ![p.cat, p.lb, p.s, p.f, STOCK_ROLE_META[r] && STOCK_ROLE_META[r].full].filter(Boolean).join(' ').toLowerCase().includes(qStr)) return false;
+      return true;
+    }).length;
     const titleEl = $('#txMainTitle');
-    if (titleEl) titleEl.textContent = 'Kiểu chữ kết hợp thiết kế sẵn (' + matchedMain + ')';
+    if (titleEl) titleEl.textContent = 'Kiểu chữ kết hợp & Chữ dài (' + matchedMain + ')';
   };
+
+  populateAutoTypoLayoutSelect();
+  $('#txRoleBar').onclick = e => {
+    const b = e.target.closest('[data-role]'); if (!b) return;
+    txRole = b.dataset.role;
+    $('#txRoleBar').querySelectorAll('[data-role]').forEach(x => x.classList.toggle('on', x === b));
+    refreshAllStock();
+  };
+  $('#sAutoTypoCount').onchange = e => { S.cfg.autoTypoCount = e.target.value; save(); };
+  $('#sAutoTypoStyle').onchange = e => { S.cfg.autoTypoStyle = e.target.value; save(); };
+  $('#sAutoTypoLayout').onchange = e => { S.cfg.autoTypoLayout = e.target.value; save(); };
+  $('#cAutoTypoReplace').onchange = e => { S.cfg.autoTypoReplace = e.target.checked; save(); };
+  const runAutoTypoCur = () => {
+    if (S.view !== 'edit') setView('edit');
+    composeAutoTypographyForPage(curPage());
+  };
+  $('#bAutoTypoPage').onclick = runAutoTypoCur;
+  $('#tbAutoTypoBtn').onclick = runAutoTypoCur;
+  $('#bPropsAutoTypo').onclick = runAutoTypoCur;
+  $('#bAutoTypoAll').onclick = autoTypographyAllInnerPages;
+  $('#bAutoTypoClear').onclick = () => clearAutoTypographyOnPage(curPage());
 
   $('#txCatBar').onclick = e => {
     const b = e.target.closest('[data-cat]'); if (!b) return;
@@ -12025,6 +13589,126 @@ async function renderDecoItemOnCanvas(g, d, pg, ppm) {
     g.drawImage(bgIm, x - w * 0.1, y - h * 0.08, w * 1.2, h * 1.16);
   }
   const a = d.a || 'center';
+
+  // Xuất 300 DPI khớp 1-1 với chế độ tự dàn dòng theo khung (Canva reflow)
+  if (d.wrap) {
+    const boxWMm = Math.max(4, d.w * W0);
+    const layoutRes = computeWrappedTextLayout(d, boxWMm);
+    const lns = layoutRes.lines;
+    const va = d.va || 'middle';
+    const bm = d.breakMode === 'char' ? 'char' : 'word';
+    const isJust = a === 'justify';
+    const nLines = lns.length;
+
+    const sumLineH = lns.reduce((s, ln) => s + ln.lineH * ppm, 0);
+    const sumGaps = lns.reduce((s, ln) => s + ln.gapBefore * ppm, 0);
+    const naturalTotalH = sumLineH + sumGaps;
+
+    let yPositions = [];
+    if (va === 'spread' && nLines > 1 && h > sumLineH) {
+      const gapSpace = (h - sumLineH) / (nLines - 1);
+      let cy = y;
+      for (let i = 0; i < nLines; i++) {
+        const lhPx = lns[i].lineH * ppm;
+        yPositions.push(cy + lhPx / 2);
+        cy += lhPx + gapSpace;
+      }
+    } else {
+      let curY = y + (h - naturalTotalH) / 2;
+      if (va === 'top') curY = y;
+      else if (va === 'bottom') curY = y + (h - naturalTotalH);
+      for (let i = 0; i < nLines; i++) {
+        curY += lns[i].gapBefore * ppm;
+        const lhPx = lns[i].lineH * ppm;
+        yPositions.push(curY + lhPx / 2);
+        curY += lhPx;
+      }
+    }
+
+    const drawJustifiedTokens = (tokens, fontStr, col, cy, lsPx) => {
+      g.save();
+      g.fillStyle = col;
+      g.font = fontStr;
+      g.textBaseline = 'middle';
+      g.textAlign = 'left';
+      if ('letterSpacing' in g) g.letterSpacing = lsPx + 'px';
+      const widths = tokens.map(tk => g.measureText(tk).width);
+      const totTokW = widths.reduce((s, v) => s + v, 0);
+      const extraGap = (w - totTokW) / Math.max(1, tokens.length - 1);
+      let cx = x;
+      for (let i = 0; i < tokens.length; i++) {
+        g.fillText(tokens[i], cx, cy);
+        cx += widths[i] + extraGap;
+      }
+      g.restore();
+    };
+
+    for (let i = 0; i < nLines; i++) {
+      const ln = lns[i];
+      const rFs = ln.fs * ppm;
+      const raw = ln.up ? String(ln.text || '').toUpperCase() : String(ln.text || '');
+      const fontStr = (ln.it ? 'italic ' : '') + ln.fw + ' ' + rFs + 'px ' + ln.f;
+      const lsPx = (ln.ls || 0) * ppm;
+      const ly = yPositions[i];
+
+      let drewJust = false;
+      if (isJust && raw.length > 1) {
+        const trimmed = raw.trim();
+        const hasSpaces = /\s/.test(trimmed);
+        const shouldSpreadChars = (bm === 'char') || (!hasSpaces && trimmed.length >= 2);
+        if (shouldSpreadChars) {
+          const chars = splitGraphemes(trimmed);
+          if (chars.length >= 2) {
+            drawJustifiedTokens(chars, fontStr, ln.c, ly, 0);
+            drewJust = true;
+          }
+        } else if (hasSpaces && !ln.isLastOfPara) {
+          const words = trimmed.split(/\s+/);
+          if (words.length >= 2) {
+            drawJustifiedTokens(words, fontStr, ln.c, ly, lsPx);
+            drewJust = true;
+          }
+        }
+      }
+
+      if (!drewJust) {
+        const drawAlign = isJust ? 'left' : a;
+        const drawX = drawAlign === 'center' ? x + w / 2 : drawAlign === 'right' ? x + w : x;
+        g.fillStyle = ln.c;
+        g.font = fontStr;
+        g.textBaseline = 'middle';
+        g.textAlign = drawAlign;
+        if ('letterSpacing' in g) g.letterSpacing = lsPx + 'px';
+        g.fillText(raw, drawX, ly);
+        if (ln.u) {
+          const tw = g.measureText(raw).width;
+          const ux = drawAlign === 'center' ? drawX - tw / 2 : drawAlign === 'right' ? drawX - tw : drawX;
+          g.fillRect(ux, ly + rFs * 0.48, tw, Math.max(1, rFs * 0.06));
+        }
+      } else if (ln.u) {
+        g.fillStyle = ln.c;
+        g.fillRect(x, ly + rFs * 0.48, w, Math.max(1, rFs * 0.06));
+      }
+
+      if (ln.slash) {
+        const slashY = ly - (ln.lineH * ppm) * 0.36;
+        const rad = -36 * Math.PI / 180;
+        const halfLen = 12 * ppm;
+        const sx = a === 'center' ? x + w / 2 : a === 'right' ? x + w - halfLen : x + halfLen;
+        g.save();
+        g.strokeStyle = ln.c;
+        g.lineWidth = Math.max(1.5, 0.45 * ppm);
+        g.beginPath();
+        g.moveTo(sx - Math.cos(rad) * halfLen, slashY - Math.sin(rad) * halfLen);
+        g.lineTo(sx + Math.cos(rad) * halfLen, slashY + Math.sin(rad) * halfLen);
+        g.stroke();
+        g.restore();
+      }
+    }
+    g.restore();
+    return;
+  }
+
   const tx = a === 'center' ? x + w / 2 : a === 'right' ? x + w : x;
   if (Array.isArray(d.runs) && d.runs.length) {
     const gapMm = (d.runGap !== undefined ? d.runGap : 1.1) * ppm;
@@ -12314,6 +13998,10 @@ async function init() {
   $('#cAuto').checked = S.cfg.auto;
   $('#cUnused').checked = S.cfg.unused;
   $('#cConceptSplit').checked = S.cfg.conceptSplit !== false;
+  if ($('#sAutoTypoCount')) $('#sAutoTypoCount').value = S.cfg.autoTypoCount || 'auto';
+  if ($('#sAutoTypoStyle')) $('#sAutoTypoStyle').value = S.cfg.autoTypoStyle || 'filter';
+  if ($('#sAutoTypoLayout')) $('#sAutoTypoLayout').value = S.cfg.autoTypoLayout || 'auto';
+  if ($('#cAutoTypoReplace')) $('#cAutoTypoReplace').checked = S.cfg.autoTypoReplace !== false;
   S.cfg.per = normalizePerCfg(S.cfg.per);
   $('#sPer').value = String(S.cfg.per);
   syncHeader(); updZoomLabel(); renderGfxLibrary(); renderCoverTemplates(); renderAll();
