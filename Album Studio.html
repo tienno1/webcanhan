@@ -852,7 +852,7 @@ dialog .act{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
         <button type="button" class="btn sm" data-aln="dist-v" title="Chia đều khoảng cách dọc các hình">↕ Đều</button>
       </div>
       <label class="chk" id="centerRow"><input type="checkbox" id="cCenter"> Tách 2 trang theo đường gáy</label>
-      <label class="chk" style="margin-top:6px"><input type="checkbox" id="cConceptSplit" checked> Tách trang theo Concept màu</label>
+      <label class="chk" style="margin-top:6px"><input type="checkbox" id="cConceptSplit" checked> Tách theo Concept màu (2–4 ảnh/trang)</label>
     </section>
 
     <section id="coverPropSec" hidden>
@@ -1150,9 +1150,16 @@ dialog .act{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
 
 <script>
 /* =====================================================================
-   1. THUẬT TOÁN CHIA BỐ CỤC (SLICING & BSP TREES — TỐI ĐA 5 HÌNH / TRANG)
+   1. THUẬT TOÁN CHIA BỐ CỤC (SLICING & BSP TREES — TỰ ĐỘNG 2–4 ẢNH / TRANG)
    ===================================================================== */
-const MAXPP = 5;
+const MINPP = 2;
+const MAXPP = 4;
+
+function normalizePerCfg(val) {
+  const s = String(val ?? '4');
+  if (s.startsWith('p:')) return s;
+  return clamp(parseInt(s, 10) || MAXPP, MINPP, MAXPP);
+}
 
 function layout(node, x, y, w, h, gap, onLeaf, onSplit) {
   if (!node) return;
@@ -4726,6 +4733,59 @@ function balance(arr, nP) {
   for (let k = 0; k < nP; k++) { const c = base + (k < ex ? 1 : 0); out.push(arr.slice(i, i + c)); i += c; }
   return out;
 }
+
+function chunkGroupBounded(arr, preferredMax = MAXPP, minPerPage = MINPP, maxPerPage = MAXPP) {
+  const len = Array.isArray(arr) ? arr.length : 0;
+  if (!len) return [];
+  if (len < minPerPage) return [arr.slice()]; // Chỉ xảy ra khi tổng số ảnh < 2
+  const p = clamp(parseInt(preferredMax, 10) || maxPerPage, minPerPage, maxPerPage);
+  if (len <= p) return [arr.slice()];
+  let nP = Math.ceil(len / p);
+  // Tránh tạo trang lẻ 1 tấm khi len >= 2
+  while (nP > 1 && Math.floor(len / nP) < minPerPage) nP--;
+  // Tránh vượt quá 4 tấm/trang
+  while (Math.ceil(len / nP) > maxPerPage) nP++;
+  return balance(arr, nP);
+}
+
+function allocateTargetPagesBounded(conceptGroups, targetCount, minPerPage = MINPP, maxPerPage = MAXPP) {
+  const mins = conceptGroups.map(g => g.length >= minPerPage ? Math.ceil(g.length / maxPerPage) : 1);
+  const maxs = conceptGroups.map(g => g.length >= minPerPage ? Math.floor(g.length / minPerPage) : 1);
+  const sumMin = mins.reduce((a, b) => a + b, 0);
+  const sumMax = maxs.reduce((a, b) => a + b, 0);
+  const effTarget = clamp(targetCount, sumMin, sumMax);
+  const totalPhotos = conceptGroups.reduce((s, g) => s + g.length, 0) || 1;
+
+  const alloc = conceptGroups.map((g, i) =>
+    clamp(Math.round((g.length / totalPhotos) * effTarget), mins[i], maxs[i])
+  );
+  let sumAlloc = alloc.reduce((a, b) => a + b, 0);
+  let guard = 0;
+
+  while (sumAlloc > effTarget && guard++ < 500) {
+    let best = -1, bestRatio = -1;
+    for (let i = 0; i < alloc.length; i++) {
+      if (alloc[i] > mins[i]) {
+        const r = alloc[i] / Math.max(1, conceptGroups[i].length);
+        if (r > bestRatio) { bestRatio = r; best = i; }
+      }
+    }
+    if (best < 0) break;
+    alloc[best]--; sumAlloc--;
+  }
+  while (sumAlloc < effTarget && guard++ < 1000) {
+    let best = -1, bestRatio = -1;
+    for (let i = 0; i < alloc.length; i++) {
+      if (alloc[i] < maxs[i]) {
+        const r = conceptGroups[i].length / Math.max(1, alloc[i]);
+        if (r > bestRatio) { bestRatio = r; best = i; }
+      }
+    }
+    if (best < 0) break;
+    alloc[best]++; sumAlloc++;
+  }
+  return { alloc, effTarget, adjusted: effTarget !== targetCount };
+}
 function tplTree(n, ids, ctr = { i: 0 }) {
   if (n.k === 'f') {
     return {
@@ -4759,19 +4819,95 @@ function animate() {
 /* =====================================================================
    5B. NHẬN DIỆN MÀU SẮC CONCEPT & PHÂN TÍCH KHUNG DỌC / NGANG THÔNG MINH
    ===================================================================== */
-const CONCEPT_DIFF_THRESHOLD = 0.29;
+const CONCEPT_DIFF_THRESHOLD = 0.32;
 
 const CONCEPT_META = {
-  'studio-bright': { name: 'Studio Trắng Sáng', color: '#f5f5f4' },
-  'studio-dark': { name: 'Studio Phông Tối', color: '#27272a' },
-  'outdoor-green': { name: 'Ngoại Cảnh Xanh', color: '#22c55e' },
-  'sea-sky': { name: 'Biển & Trời Xanh', color: '#0ea5e9' },
-  'warm-red': { name: 'Tông Đỏ / Áo Dài', color: '#ef4444' },
-  'golden-warm': { name: 'Tiệc / Nắng Vàng Ấm', color: '#f59e0b' },
-  'pastel-pink': { name: 'Pastel Hàn Quốc', color: '#f472b6' },
-  'bw-mono': { name: 'Đen Trắng Nghệ Thuật', color: '#71717a' },
-  'classic-tone': { name: 'Tông Tự Nhiên', color: '#a8a29e' }
+  'color-green':   { name: 'Xanh Lá',            color: '#22c55e' },
+  'color-yellow':  { name: 'Vàng / Nắng Ấm',     color: '#eab308' },
+  'color-red':     { name: 'Đỏ / Áo Dài',        color: '#ef4444' },
+  'color-blue':    { name: 'Xanh Dương / Biển',  color: '#2563eb' },
+  'color-pink':    { name: 'Hồng / Pastel',      color: '#ec4899' },
+  'color-purple':  { name: 'Tím / Lavender',     color: '#9333ea' },
+  'color-beige':   { name: 'Kem / Nâu / Vintage',color: '#c29b70' },
+  'studio-bright': { name: 'Trắng / Studio Sáng',color: '#f4f4f5' },
+  'studio-dark':   { name: 'Đen / Phông Tối',    color: '#27272a' },
+  'bw-mono':       { name: 'Đen Trắng',          color: '#71717a' },
+  'classic-tone':  { name: 'Tông Trung Tính',    color: '#a8a29e' },
+  // Giữ tương thích với dữ liệu cũ trong khi nâng cấp nền
+  'outdoor-green': { name: 'Xanh Lá',            color: '#22c55e' },
+  'sea-sky':       { name: 'Xanh Dương / Biển',  color: '#2563eb' },
+  'warm-red':      { name: 'Đỏ / Áo Dài',        color: '#ef4444' },
+  'golden-warm':   { name: 'Vàng / Nắng Ấm',     color: '#eab308' },
+  'pastel-pink':   { name: 'Hồng / Pastel',      color: '#ec4899' }
 };
+
+const COLOR_BUCKETS = ['green', 'yellow', 'red', 'blue', 'pink', 'purple', 'beige', 'white', 'black', 'gray'];
+const CHROM_KEYS = ['green', 'yellow', 'red', 'blue', 'pink', 'purple'];
+
+function conceptFamilyOf(tag) {
+  if (tag === 'color-red' || tag === 'color-pink' || tag === 'color-yellow' || tag === 'color-beige' ||
+      tag === 'warm-red' || tag === 'golden-warm' || tag === 'pastel-pink') return 'warm';
+  if (tag === 'color-green' || tag === 'color-blue' || tag === 'color-purple' ||
+      tag === 'outdoor-green' || tag === 'sea-sky') return 'cool';
+  return 'neutral';
+}
+
+function rgbToHsv(r, g, b) {
+  const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn;
+  const v = mx, s = mx === 0 ? 0 : d / mx, l = (mx + mn) * 0.5;
+  let h = 0;
+  if (d > 0) {
+    if (mx === r) h = ((g - b) / d + (g < b ? 6 : 0)) * 60;
+    else if (mx === g) h = ((b - r) / d + 2) * 60;
+    else h = ((r - g) / d + 4) * 60;
+  }
+  return { h, s, v, l, d };
+}
+
+function rgbToLab(r, g, b) {
+  const lin = c => c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+  const rl = lin(r), gl = lin(g), bl = lin(b);
+  const x = (0.4124564 * rl + 0.3575761 * gl + 0.1804375 * bl) / 0.95047;
+  const y = (0.2126729 * rl + 0.7151522 * gl + 0.0721750 * bl) / 1.00000;
+  const z = (0.0193339 * rl + 0.1191920 * gl + 0.9503041 * bl) / 1.08883;
+  const f = t => t > 0.008856 ? Math.cbrt(t) : (7.787 * t + 16 / 116);
+  const fx = f(x), fy = f(y), fz = f(z);
+  return [116 * fy - 16, 500 * (fx - fy), 200 * (fy - fz)];
+}
+
+function classifyConceptPixel(r, g, b) {
+  const { h, s, v, l, d } = rgbToHsv(r, g, b);
+  if (v <= 0.22) return 'black';
+  if (v >= 0.78 && s < 0.14) return 'white';
+  if (s < 0.13 || d < 0.06) {
+    if (v >= 0.72) return 'white';
+    if (v <= 0.30) return 'black';
+    return 'gray';
+  }
+  // Tách Hồng / Pastel trước Đỏ để tránh hồng nhạt bị đẩy sang xám
+  if ((h > 306 && h < 342 && s >= 0.13 && d >= 0.06) || ((h >= 342 || h < 14) && l >= 0.65 && s >= 0.14 && s < 0.46)) {
+    return 'pink';
+  }
+  // Tách màu da, kem, nâu be để studio trắng không bị gán nhầm sang Vàng/Đỏ
+  if (h >= 14 && h <= 46 && s < 0.38 && v >= 0.28 && v <= 0.95) return 'beige';
+  if (h >= 16 && h <= 44 && s >= 0.38 && s < 0.50 && l >= 0.62) return 'beige';
+  // Đỏ / Áo dài / Đỏ đô
+  if (((h >= 342 || h < 14) && s >= 0.28 && d >= 0.12) || (h >= 14 && h < 23 && s >= 0.52 && v < 0.80)) {
+    return 'red';
+  }
+  // Vàng / Nắng vàng / Hoàng hôn
+  if ((h >= 34 && h <= 68 && s >= 0.22 && d >= 0.10) || (h >= 23 && h < 34 && s >= 0.46 && v >= 0.48)) {
+    return 'yellow';
+  }
+  // Xanh lá
+  if (h > 68 && h <= 165 && s >= 0.15 && d >= 0.065) return 'green';
+  // Xanh dương / Biển & trời
+  if (h > 165 && h <= 258 && s >= 0.15 && d >= 0.065) return 'blue';
+  // Tím / Lavender
+  if (h > 258 && h <= 306 && s >= 0.16 && d >= 0.065) return 'purple';
+  if (h >= 12 && h <= 58) return 'beige';
+  return 'gray';
+}
 
 function getOrientType(asp) {
   if (asp < 0.92) return 'P'; // Dọc (Portrait)
@@ -4781,23 +4917,20 @@ function getOrientType(asp) {
 
 function computeColorSignature(imgSource) {
   try {
-    const sz = 36;
+    const sz = 48;
     const cv = document.createElement('canvas');
-    cv.width = sz;
-    cv.height = sz;
+    cv.width = sz; cv.height = sz;
     const g = cv.getContext('2d', { willReadFrequently: true });
     g.drawImage(imgSource, 0, 0, sz, sz);
     const data = g.getImageData(0, 0, sz, sz).data;
 
-    // 16-bin histogram: 12 vùng màu Hue (mỗi vùng 30°) + 4 mức sáng trung tính (Đen, Xám đậm, Kem sáng, Trắng)
-    const hist = new Float32Array(16);
-    // 8-bin bối cảnh (nền xung quanh ảnh để phân biệt Studio sáng / Studio tối / Vườn xanh / Biển xanh / Tiệc ấm)
-    const bgHist = new Float32Array(8);
+    const cnt = {};
+    for (const k of COLOR_BUCKETS) cnt[k] = 0;
 
-    let sumL = 0, sumS = 0, sumWarm = 0, sumBorderL = 0, borderCnt = 0;
-    let sumR = 0, sumG = 0, sumB = 0;
-    let greenPx = 0, bluePx = 0, redPx = 0;
-    let totalW = 0, bgW = 0;
+    let sumL = 0, sumA = 0, sumB = 0, sumS = 0, sumV = 0;
+    let sumR = 0, sumG = 0, sumBl = 0, sumWarm = 0;
+    let sumBorderL = 0, borderCnt = 0, bwOk = 0;
+    const n = sz * sz;
 
     for (let y = 0; y < sz; y++) {
       for (let x = 0; x < sz; x++) {
@@ -4806,100 +4939,66 @@ function computeColorSignature(imgSource) {
         const gr = data[idx + 1] / 255;
         const b = data[idx + 2] / 255;
 
-        const max = Math.max(r, gr, b);
-        const min = Math.min(r, gr, b);
-        const d = max - min;
-        const l = (max + min) * 0.5;
-        const s = d === 0 ? 0 : d / (1 - Math.abs(2 * l - 1));
+        const bk = classifyConceptPixel(r, gr, b);
+        cnt[bk]++;
 
-        let h = 0;
-        if (d > 0) {
-          if (max === r) h = ((gr - b) / d + (gr < b ? 6 : 0)) * 60;
-          else if (max === gr) h = ((b - r) / d + 2) * 60;
-          else h = ((r - gr) / d + 4) * 60;
-        }
+        const { s, v, l, d } = rgbToHsv(r, gr, b);
+        const lab = rgbToLab(r, gr, b);
+        sumL += lab[0]; sumA += lab[1]; sumB += lab[2];
+        sumS += s; sumV += v;
+        sumR += r; sumG += gr; sumBl += b;
+        sumWarm += (r - b);
+        if (d < 0.045) bwOk++;
 
-        const isBorder = x < 6 || x >= sz - 6 || y < 6 || y >= sz - 6;
-        const w = isBorder ? 1.45 : 1.0;
-
-        sumL += l * w;
-        sumS += s * w;
-        sumWarm += (r - b) * w;
-        sumR += r * w;
-        sumG += gr * w;
-        sumB += b * w;
-        totalW += w;
-
-        if (isBorder) {
+        if (x < 6 || x >= sz - 6 || y < 6 || y >= sz - 6) {
           sumBorderL += l;
           borderCnt++;
-        }
-
-        // Phân bổ vào 16 bin màu chủ đạo
-        const satWeight = Math.min(1, s * 1.35);
-        const hueBin = Math.floor(((h % 360) + 360) % 360 / 30) % 12;
-        hist[hueBin] += satWeight * w;
-
-        const neuWeight = (1 - satWeight) * w;
-        const neuBin = l < 0.22 ? 12 : l < 0.48 ? 13 : l < 0.78 ? 14 : 15;
-        hist[neuBin] += neuWeight;
-
-        // Phân loại màu đặc trưng concept
-        if (s > 0.16 && h >= 72 && h <= 165) greenPx += w;
-        if (s > 0.16 && h >= 175 && h <= 252) bluePx += w;
-        if (s > 0.22 && (h >= 332 || h <= 24)) redPx += w;
-
-        if (isBorder) {
-          bgW += 1;
-          if (s < 0.18) {
-            if (l >= 0.76) bgHist[0] += 1;      // Phông trắng sáng (Studio Hàn Quốc)
-            else if (l >= 0.48) bgHist[1] += 1; // Phông kem / be / xám nhạt
-            else if (l >= 0.22) bgHist[2] += 1; // Phông trầm / moody
-            else bgHist[3] += 1;                // Phông đen / tối hẳn
-          } else if (h >= 72 && h <= 165) {
-            bgHist[4] += 1;                     // Ngoại cảnh cây xanh / rừng
-          } else if (h >= 175 && h <= 252) {
-            bgHist[5] += 1;                     // Ngoại cảnh biển / trời xanh
-          } else if (h >= 20 && h < 72) {
-            bgHist[6] += 1;                     // Ánh vàng ấm / hoàng hôn / tiệc đèn vàng
-          } else {
-            bgHist[7] += 1;                     // Tông đỏ / hồng / tím đặc trưng
-          }
         }
       }
     }
 
-    for (let i = 0; i < 16; i++) hist[i] /= Math.max(1e-5, totalW);
-    for (let i = 0; i < 8; i++) bgHist[i] /= Math.max(1e-5, bgW);
+    const ratios = {};
+    for (const k of COLOR_BUCKETS) ratios[k] = cnt[k] / n;
 
-    const avgR = Math.round((sumR / totalW) * 255);
-    const avgG = Math.round((sumG / totalW) * 255);
-    const avgB = Math.round((sumB / totalW) * 255);
-    const hex = '#' + [avgR, avgG, avgB].map(v => clamp(v, 0, 255).toString(16).padStart(2, '0')).join('');
+    const avgLab = [sumL / n, sumA / n, sumB / n];
+    const avgL = avgLab[0] / 100;
+    const avgS = sumS / n;
+    const avgV = sumV / n;
+    const warmth = sumWarm / n;
+    const borderL = borderCnt ? sumBorderL / borderCnt : avgV;
+    const bwRatio = bwOk / n;
 
-    const avgL = sumL / totalW;
-    const avgS = sumS / totalW;
-    const warmth = sumWarm / totalW;
-    const borderL = borderCnt ? sumBorderL / borderCnt : avgL;
-    const greenRatio = greenPx / totalW;
-    const blueRatio = bluePx / totalW;
-    const redRatio = redPx / totalW;
+    let chromSum = 0, topChrom = 'green', topChromVal = -1;
+    for (const k of CHROM_KEYS) {
+      chromSum += ratios[k];
+      if (ratios[k] > topChromVal) { topChromVal = ratios[k]; topChrom = k; }
+    }
 
-    let label = 'Tông Trung Tính';
-    if (greenRatio > 0.22) label = 'Ngoại Cảnh Xanh';
-    else if (blueRatio > 0.22) label = 'Biển & Trời Xanh';
-    else if (redRatio > 0.18) label = 'Tông Đỏ / Áo Dài';
-    else if (borderL > 0.76 && avgS < 0.22) label = 'Studio Trắng Sáng';
-    else if (borderL < 0.24) label = 'Studio Phông Tối';
-    else if (warmth > 0.12 && avgL > 0.45) label = 'Tông Kem Nắng Ấm';
-    else if (warmth > 0.10) label = 'Tiệc Đèn Vàng Ấm';
+    let tag = 'classic-tone';
+    if (bwRatio >= 0.94 || (avgS < 0.04 && chromSum < 0.04 && ratios.beige < 0.05)) {
+      tag = 'bw-mono';
+    } else if (topChromVal >= 0.16 || (topChromVal >= 0.12 && topChromVal >= chromSum * 0.55 && avgS >= 0.14)) {
+      tag = 'color-' + topChrom;
+    } else if (ratios.black >= 0.42 || (avgLab[0] < 32 && chromSum < 0.25)) {
+      tag = 'studio-dark';
+    } else if (ratios.white >= 0.40 || (avgLab[0] > 76 && ratios.beige < 0.28)) {
+      tag = 'studio-bright';
+    } else if (ratios.beige >= 0.26 || (avgLab[2] > 10 && (ratios.beige + ratios.yellow) >= 0.30)) {
+      tag = 'color-beige';
+    }
+
+    const avgR = Math.round((sumR / n) * 255);
+    const avgG = Math.round((sumG / n) * 255);
+    const avgBl = Math.round((sumBl / n) * 255);
+    const hex = '#' + [avgR, avgG, avgBl].map(c => clamp(c, 0, 255).toString(16).padStart(2, '0')).join('');
+    const label = (CONCEPT_META[tag] && CONCEPT_META[tag].name) || 'Tông Trung Tính';
 
     return {
-      hist: Array.from(hist),
-      bgHist: Array.from(bgHist),
+      ver: 2,
+      tag, label, hex,
+      ratios, avgLab,
       avgL, avgS, warmth, borderL,
-      greenRatio, blueRatio, redRatio,
-      hex, label
+      bwRatio, chromSum
     };
   } catch (e) {
     return null;
@@ -4907,22 +5006,21 @@ function computeColorSignature(imgSource) {
 }
 
 function analyzeConceptFromSource(imgSource, precomputedSig = null) {
-  const sig = precomputedSig || computeColorSignature(imgSource);
-  if (!sig) return { tag: 'classic-tone', l: 0.5, s: 0.2, h: 30 };
-  let tag = 'classic-tone';
-  if (sig.avgS < 0.09) tag = 'bw-mono';
-  else if (sig.borderL > 0.76 && sig.avgS < 0.22) tag = 'studio-bright';
-  else if (sig.borderL < 0.24) tag = 'studio-dark';
-  else if (sig.greenRatio > 0.22) tag = 'outdoor-green';
-  else if (sig.blueRatio > 0.22) tag = 'sea-sky';
-  else if (sig.redRatio > 0.18) tag = 'warm-red';
-  else if (sig.warmth > 0.12 && sig.avgL > 0.45) tag = 'golden-warm';
-  else if (sig.avgL > 0.62 && sig.avgS > 0.16) tag = 'pastel-pink';
-  return { tag, l: +sig.avgL.toFixed(3), s: +sig.avgS.toFixed(3), h: 0 };
+  const sig = (precomputedSig && precomputedSig.ver === 2) ? precomputedSig : computeColorSignature(imgSource);
+  if (!sig) return { tag: 'classic-tone', l: 0.5, s: 0.2, h: 0, label: 'Tông Trung Tính' };
+  return {
+    tag: sig.tag || 'classic-tone',
+    l: +(sig.avgL || 0.5).toFixed(3),
+    s: +(sig.avgS || 0.2).toFixed(3),
+    h: 0,
+    label: sig.label || 'Tông Trung Tính'
+  };
 }
 
 async function ensurePhotoSignatures(ids) {
-  const list = (ids || S.order).filter(id => S.photos[id] && (!S.photos[id].sig || !S.photos[id].concept));
+  const list = (ids || S.order).filter(id =>
+    S.photos[id] && (!S.photos[id].sig || S.photos[id].sig.ver !== 2 || !S.photos[id].concept || !CONCEPT_META[S.photos[id].concept.tag])
+  );
   if (!list.length) return;
   let updated = false;
   for (const id of list) {
@@ -4931,8 +5029,8 @@ async function ensurePhotoSignatures(ids) {
     if (!src) continue;
     const im = await loadImageElement(src);
     if (!im) continue;
-    const sig = S.photos[id].sig || computeColorSignature(im);
-    const concept = S.photos[id].concept || analyzeConceptFromSource(im, sig);
+    const sig = computeColorSignature(im);
+    const concept = analyzeConceptFromSource(im, sig);
     if (sig && S.photos[id]) {
       S.photos[id].sig = sig;
       S.photos[id].concept = concept;
@@ -4955,58 +5053,129 @@ function conceptDistance(idA, idB) {
   if (idA === idB) return 0;
   const catA = S.photoCat[idA] || 'default';
   const catB = S.photoCat[idB] || 'default';
-  const catPenalty = (catA !== catB) ? 0.65 : 0;
+  const catPenalty = (catA !== catB) ? 0.55 : 0;
 
   const sA = S.photos[idA] && S.photos[idA].sig;
   const sB = S.photos[idB] && S.photos[idB].sig;
-  if (!sA || !sB) return catPenalty;
+  if (!sA || !sB || sA.ver !== 2 || sB.ver !== 2) return catPenalty + 0.5;
 
-  let histDiff = 0;
-  for (let i = 0; i < 16; i++) histDiff += Math.abs((sA.hist[i] || 0) - (sB.hist[i] || 0));
-  histDiff *= 0.5;
+  let ratioDiff = 0;
+  for (const k of COLOR_BUCKETS) ratioDiff += Math.abs((sA.ratios[k] || 0) - (sB.ratios[k] || 0));
+  ratioDiff *= 0.5;
 
-  let bgDiff = 0;
-  for (let i = 0; i < 8; i++) bgDiff += Math.abs((sA.bgHist[i] || 0) - (sB.bgHist[i] || 0));
-  bgDiff *= 0.5;
+  const dL = (sA.avgLab[0] - sB.avgLab[0]) * 0.65;
+  const dA = (sA.avgLab[1] - sB.avgLab[1]);
+  const dB = (sA.avgLab[2] - sB.avgLab[2]);
+  const labDiff = Math.min(1.5, Math.hypot(dL, dA, dB) / 50);
 
-  const toneDiff =
-    Math.abs(sA.avgL - sB.avgL) * 1.15 +
-    Math.abs(sA.borderL - sB.borderL) * 1.25 +
-    Math.abs(sA.warmth - sB.warmth) * 0.95 +
-    Math.abs(sA.greenRatio - sB.greenRatio) * 1.45 +
-    Math.abs(sA.blueRatio - sB.blueRatio) * 1.45 +
-    Math.abs(sA.redRatio - sB.redRatio) * 1.35;
+  const tagA = sA.tag || 'classic-tone';
+  const tagB = sB.tag || 'classic-tone';
+  const famPen = tagA === tagB ? 0 : (conceptFamilyOf(tagA) === conceptFamilyOf(tagB) ? 0.14 : 0.34);
 
-  return catPenalty + 0.38 * histDiff + 0.37 * bgDiff + 0.25 * Math.min(1.5, toneDiff);
+  return catPenalty + 0.42 * ratioDiff + 0.38 * labDiff + famPen;
 }
 
-/* Gom nhóm ảnh theo từng Concept màu sắc riêng biệt, tuyệt đối không gộp 2 concept vào 1 trang */
+function sortGroupByTone(ids) {
+  return ids.slice().sort((a, b) => {
+    const sA = S.photos[a] && S.photos[a].sig;
+    const sB = S.photos[b] && S.photos[b].sig;
+    const lA = (sA && sA.avgLab) ? sA.avgLab[0] : 50;
+    const lB = (sB && sB.avgLab) ? sB.avgLab[0] : 50;
+    if (Math.abs(lA - lB) > 1.5) return lA - lB;
+    const bA = (sA && sA.avgLab) ? sA.avgLab[2] : 0;
+    const bB = (sB && sB.avgLab) ? sB.avgLab[2] : 0;
+    return bA - bB;
+  });
+}
+
+/* Gom nhóm ảnh đồng bộ theo màu tổng thể (Xanh lá, Vàng, Đỏ, Xanh dương...), đảm bảo >= 2 tấm/cụm khi có >= 2 ảnh */
 function clusterPhotosByConcept(ids) {
-  const valid = ids.filter(id => S.photos[id]);
+  const valid = [...new Set(ids)].filter(id => S.photos[id]);
   if (valid.length <= 1) return valid.length ? [valid] : [];
 
-  const clusters = []; // [{ repIds: [id], ids: [id] }]
-  for (const id of valid) {
-    let bestIdx = -1;
-    let bestDist = CONCEPT_DIFF_THRESHOLD;
-    for (let c = 0; c < clusters.length; c++) {
-      const cl = clusters[c];
-      let sumD = 0;
-      for (const memberId of cl.repIds) sumD += conceptDistance(id, memberId);
-      const avgD = sumD / cl.repIds.length;
-      if (avgD < bestDist) {
-        bestDist = avgD;
-        bestIdx = c;
+  // Bước 1: Gom theo (Mục thủ công + Concept màu tổng thể), độc lập thứ tự ảnh trong khay
+  const map = new Map();
+  valid.forEach((id, idx) => {
+    const catId = S.photoCat[id] || 'default';
+    const ph = S.photos[id];
+    const tag = (ph.sig && ph.sig.ver === 2 && ph.sig.tag) || (ph.concept && ph.concept.tag) || 'classic-tone';
+    const key = catId + '::' + tag;
+    if (!map.has(key)) map.set(key, { key, catId, tag, firstIdx: idx, ids: [] });
+    map.get(key).ids.push(id);
+  });
+
+  const clusters = [...map.values()];
+
+  const avgClusterDist = (clA, clB) => {
+    let sum = 0, cnt = 0;
+    const sampA = clA.ids.slice(0, 6);
+    const sampB = clB.ids.slice(0, 6);
+    for (const a of sampA) for (const b of sampB) {
+      sum += conceptDistance(a, b);
+      cnt++;
+    }
+    return cnt ? sum / cnt : 99;
+  };
+
+  // Bước 2: Gộp mọi cụm lẻ 1 tấm vào cụm gần màu nhất để mỗi trang luôn có ít nhất 2 tấm
+  while (clusters.length > 1) {
+    const sIdx = clusters.findIndex(c => c.ids.length === 1);
+    if (sIdx < 0) break;
+    const sCl = clusters[sIdx];
+    let bestIdx = -1, bestDist = Infinity;
+    for (let i = 0; i < clusters.length; i++) {
+      if (i === sIdx) continue;
+      let d = avgClusterDist(sCl, clusters[i]);
+      // Ưu tiên ghép 2 ảnh lẻ gần tông/cùng họ màu với nhau trước khi phá cụm thuần màu
+      if (clusters[i].ids.length === 1) {
+        d -= conceptFamilyOf(sCl.tag) === conceptFamilyOf(clusters[i].tag) ? 0.18 : 0.08;
       }
+      if (d < bestDist) { bestDist = d; bestIdx = i; }
     }
     if (bestIdx >= 0) {
-      clusters[bestIdx].ids.push(id);
-      if (clusters[bestIdx].repIds.length < 4) clusters[bestIdx].repIds.push(id);
-    } else {
-      clusters.push({ repIds: [id], ids: [id] });
-    }
+      clusters[bestIdx].ids.push(...sCl.ids);
+      clusters[bestIdx].firstIdx = Math.min(clusters[bestIdx].firstIdx, sCl.firstIdx);
+      clusters.splice(sIdx, 1);
+    } else break;
   }
-  return clusters.map(c => c.ids);
+
+  // Bước 3: Sắp xếp sắc độ trong từng concept để các trang chia ra vẫn đồng điệu sáng/tối
+  clusters.sort((a, b) => a.firstIdx - b.firstIdx);
+  return clusters.map(c => sortGroupByTone(c.ids));
+}
+
+function getDominantConceptMeta(ids) {
+  if (!Array.isArray(ids) || !ids.length) return null;
+  const counts = {};
+  for (const id of ids) {
+    const ph = S.photos[id];
+    const tag = (ph && ph.sig && ph.sig.ver === 2 && ph.sig.tag) || (ph && ph.concept && ph.concept.tag) || 'classic-tone';
+    counts[tag] = (counts[tag] || 0) + 1;
+  }
+  let domTag = 'classic-tone', maxC = 0;
+  for (const [k, v] of Object.entries(counts)) {
+    if (v > maxC) { maxC = v; domTag = k; }
+  }
+  return CONCEPT_META[domTag] || null;
+}
+
+function describeConceptGroups(groups) {
+  return groups.map(g => {
+    const meta = getDominantConceptMeta(g);
+    const nm = (meta && meta.name) || 'Trung tính';
+    return nm + ': ' + g.length;
+  }).join(' · ');
+}
+
+function getPageDominantConceptMeta(pg) {
+  const ids = leafIds(pg && pg.tree);
+  if (!ids.length) return null;
+  return getDominantConceptMeta(ids);
+}
+
+function getPageDominantConcept(pg) {
+  const m = getPageDominantConceptMeta(pg);
+  return m ? m.name : '';
 }
 
 function orientOfAsp(asp) {
@@ -5283,50 +5452,29 @@ function splitIntoTargetPages(ids, targetPages) {
 }
 
 async function flowPages(ids, modeVal) {
+  ids = [...new Set(ids)].filter(id => S.photos[id]);
   if (!ids.length) { toast('Chưa có ảnh cưới nào để chia trang.'); return; }
   await ensurePhotoSignatures(ids);
   pushHistory();
-  const mode = String(modeVal || S.cfg.per || '4');
+  const mode = String(normalizePerCfg(modeVal ?? S.cfg.per));
   const curPg = curPage();
   const useConceptSplit = S.cfg.conceptSplit !== false;
   const conceptGroups = useConceptSplit ? clusterPhotosByConcept(ids) : [ids];
 
-  let chunks = [], isTargetSpreads = false, targetCount = 0;
+  let chunks = [], isTargetSpreads = false, targetNote = '';
 
   if (mode.startsWith('p:')) {
     isTargetSpreads = true;
-    targetCount = Math.max(1, parseInt(mode.slice(2), 10) || 10);
-    if (useConceptSplit && conceptGroups.length > 1 && targetCount >= conceptGroups.length) {
-      // Phân bổ số trang tỷ lệ theo từng concept, không bao giờ gộp 2 concept vào cùng 1 trang
-      const totalPhotos = ids.length;
-      const alloc = conceptGroups.map(g => Math.max(1, Math.round((g.length / totalPhotos) * targetCount)));
-      let sumAlloc = alloc.reduce((a, b) => a + b, 0);
-      while (sumAlloc > targetCount) {
-        let maxIdx = 0;
-        for (let i = 1; i < alloc.length; i++) if (alloc[i] > alloc[maxIdx]) maxIdx = i;
-        if (alloc[maxIdx] > 1) { alloc[maxIdx]--; sumAlloc--; } else break;
-      }
-      while (sumAlloc < targetCount) {
-        let bestIdx = 0;
-        for (let i = 1; i < conceptGroups.length; i++) {
-          if (conceptGroups[i].length / alloc[i] > conceptGroups[bestIdx].length / alloc[bestIdx]) bestIdx = i;
-        }
-        alloc[bestIdx]++; sumAlloc++;
-      }
-      conceptGroups.forEach((grp, idx) => {
-        chunks.push(...splitIntoTargetPages(grp, alloc[idx]));
-      });
-    } else {
-      chunks = splitIntoTargetPages(ids, targetCount);
-    }
+    const reqPages = Math.max(1, parseInt(mode.slice(2), 10) || 10);
+    const { alloc, effTarget, adjusted } = allocateTargetPagesBounded(conceptGroups, reqPages, MINPP, MAXPP);
+    conceptGroups.forEach((grp, idx) => {
+      chunks.push(...balance(grp, alloc[idx]));
+    });
+    if (adjusted) targetNote = ` (điều chỉnh từ ${reqPages} → ${effTarget} trang để giữ 2–4 ảnh/trang)`;
   } else {
-    const per = clamp(parseInt(mode, 10) || 4, 2, MAXPP);
+    const per = clamp(parseInt(mode, 10) || MAXPP, MINPP, MAXPP);
     for (const grp of conceptGroups) {
-      if (grp.length <= per) {
-        chunks.push(grp);
-      } else {
-        chunks.push(...balance(grp, Math.ceil(grp.length / per)));
-      }
+      chunks.push(...chunkGroupBounded(grp, per, MINPP, MAXPP));
     }
   }
 
@@ -5361,10 +5509,10 @@ async function flowPages(ids, modeVal) {
 
   clearSelection(); S.ts.clear(); S.ak = null; renderAll(); save();
   const totalPlaced = chunks.reduce((acc, ch) => acc + ch.length, 0);
-  if (useConceptSplit && conceptGroups.length > 1) {
-    toast(`Đã tách riêng ${conceptGroups.length} concept màu sắc & dàn ${totalPlaced} ảnh thành ${chunks.length} trang chuẩn khung dọc/ngang.`);
+  if (useConceptSplit && conceptGroups.length > 0) {
+    toast(`Đã chia ${conceptGroups.length} concept (${describeConceptGroups(conceptGroups)}) → ${chunks.length} trang (2–4 ảnh/trang)${targetNote}.`);
   } else {
-    toast(`Đã dàn thông minh ${totalPlaced} ảnh thành ${chunks.length} trang chuẩn khung dọc/ngang.`);
+    toast(`Đã dàn thông minh ${totalPlaced} ảnh thành ${chunks.length} trang (2–4 ảnh/trang)${targetNote}.`);
   }
 }
 
@@ -5491,20 +5639,24 @@ async function addPhotosToPage(idx, ids, dropPos = null) {
     }
   }
 
-  // Nếu trang đang trống và bật tách Concept màu sắc, tự động tách các concept khác nhau sang từng trang riêng
   const useConceptSplit = S.cfg.conceptSplit !== false;
-  if (!cur.length && useConceptSplit && incoming.length > 1) {
-    const groups = clusterPhotosByConcept(incoming);
-    if (groups.length > 1) {
-      const per = clamp(parseInt(S.cfg.per, 10) || 4, 2, MAXPP);
-      const allChunks = [];
-      for (const g of groups) {
-        if (g.length <= per) allChunks.push(g);
-        else allChunks.push(...balance(g, Math.ceil(g.length / per)));
-      }
+  const per = typeof S.cfg.per === 'number' ? clamp(S.cfg.per, MINPP, MAXPP) : MAXPP;
+  const all = [...cur, ...incoming];
+
+  // Khi trang trống và nạp nhiều ảnh, hoặc vượt quá 4 ảnh/trang, hoặc kéo batch gồm nhiều concept
+  const shouldSplitBatch =
+    (useConceptSplit && incoming.length > 1 && !cur.length) ||
+    all.length > MAXPP ||
+    (useConceptSplit && incoming.length >= 2 && clusterPhotosByConcept(all).length > 1);
+
+  if (shouldSplitBatch) {
+    const groups = useConceptSplit ? clusterPhotosByConcept(all) : [all];
+    if (groups.length > 1 || all.length > MAXPP) {
+      const chunks = [];
+      for (const g of groups) chunks.push(...chunkGroupBounded(g, per, MINPP, MAXPP));
       const usedKeys = new Set();
-      pickSmartLayout(pg, allChunks[0], usedKeys);
-      const np = allChunks.slice(1).map(ch => {
+      pickSmartLayout(pg, chunks[0], usedKeys);
+      const np = chunks.slice(1).map(ch => {
         const p = newPage(pg);
         pickSmartLayout(p, ch, usedKeys);
         return p;
@@ -5514,33 +5666,16 @@ async function addPhotosToPage(idx, ids, dropPos = null) {
       S.pages.splice(insPos, 0, ...np);
       ensureCoverPageExists();
       S.cur = idx; clearSelection(); S.ts.clear(); S.ak = null; renderAll(); save();
-      toast(`Phát hiện ${groups.length} concept khác nhau — đã tách riêng thành ${allChunks.length} trang chuẩn khung dọc/ngang.`);
+      toast(useConceptSplit
+        ? `Đã tách ${groups.length} concept (${describeConceptGroups(groups)}) → ${chunks.length} trang (2–4 ảnh/trang).`
+        : `Đã chia thông minh thành ${chunks.length} trang (2–4 ảnh/trang).`);
       return;
     }
   }
 
-  const all = [...cur, ...incoming];
-  if (all.length <= MAXPP) {
-    pickSmartLayout(pg, all, new Set());
-    const oc = countOrientations(all);
-    toast(`Đã dàn ${all.length} ảnh (${oc.p} dọc · ${oc.l} ngang) vào trang ${idx + 1}.`);
-  } else {
-    const per = clamp(parseInt(S.cfg.per, 10) || 4, 2, MAXPP);
-    const groups = useConceptSplit ? clusterPhotosByConcept(all) : [all];
-    const chunks = [];
-    for (const g of groups) {
-      if (g.length <= per) chunks.push(g);
-      else chunks.push(...balance(g, Math.ceil(g.length / per)));
-    }
-    const usedKeys = new Set();
-    pickSmartLayout(pg, chunks[0], usedKeys);
-    const np = chunks.slice(1).map(ch => { const p = newPage(pg); pickSmartLayout(p, ch, usedKeys); return p; });
-    const covIdx = getCoverIndex();
-    const insPos = covIdx >= 0 ? Math.min(idx + 1, covIdx) : (idx + 1);
-    S.pages.splice(insPos, 0, ...np);
-    ensureCoverPageExists();
-    toast(`Đã chia thông minh thành ${chunks.length} trang.`);
-  }
+  pickSmartLayout(pg, all, new Set());
+  const oc = countOrientations(all);
+  toast(`Đã dàn ${all.length} ảnh (${oc.p} dọc · ${oc.l} ngang) vào trang ${idx + 1}.`);
   S.cur = idx; clearSelection(); S.ts.clear(); S.ak = null; renderAll(); save();
 }
 
@@ -6332,7 +6467,10 @@ function renderPages() {
         lb.textContent = '📕 Bìa Album' + (n ? ' · ' + n + ' ảnh' : '');
       } else {
         const innerNo = i + 1;
-        lb.textContent = innerNo + (n ? ' · ' + n + ' ảnh' : (tot ? ' · ' + tot + ' khung' : ''));
+        const cm = n ? getPageDominantConceptMeta(pg) : null;
+        if (cm) d.title = 'Trang ' + innerNo + ' · ' + n + ' ảnh · Concept: ' + cm.name;
+        lb.innerHTML = (cm ? '<span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:' + esc(cm.color) + ';margin-right:4px;vertical-align:middle;border:1px solid #0008"></span>' : '') +
+          esc(innerNo + (n ? ' · ' + n + ' ảnh' : (tot ? ' · ' + tot + ' khung' : '')));
       }
       d.appendChild(lb);
       box.appendChild(d);
@@ -6353,7 +6491,10 @@ function renderThumbCur() {
       pgEl.lastChild.textContent = '📕 Bìa Album' + (n ? ' · ' + n + ' ảnh' : '');
     } else {
       const innerNo = S.cur + 1;
-      pgEl.lastChild.textContent = innerNo + (n ? ' · ' + n + ' ảnh' : (tot ? ' · ' + tot + ' khung' : ''));
+      const cm = n ? getPageDominantConceptMeta(pg) : null;
+      pgEl.title = cm ? ('Trang ' + innerNo + ' · ' + n + ' ảnh · Concept: ' + cm.name) : '';
+      pgEl.lastChild.innerHTML = (cm ? '<span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:' + esc(cm.color) + ';margin-right:4px;vertical-align:middle;border:1px solid #0008"></span>' : '') +
+        esc(innerNo + (n ? ' · ' + n + ' ảnh' : (tot ? ' · ' + tot + ' khung' : '')));
     }
   }, 80);
 }
@@ -6988,6 +7129,8 @@ function updStat() {
   if (tot > n) txt += ' / ' + tot + ' khung';
   if (gCnt) txt += ' · ' + gCnt + ' PNG';
   if (tCnt) txt += ' · ' + tCnt + ' chữ';
+  const domC = n > 0 ? getPageDominantConcept(pg) : '';
+  if (domC) txt += ' · Concept: ' + domC;
   st.textContent = txt;
 }
 
@@ -7490,15 +7633,11 @@ async function autoFlowMagazineTemplates() {
 
   const useConceptSplit = S.cfg.conceptSplit !== false;
   const conceptGroups = useConceptSplit ? clusterPhotosByConcept(ids) : [ids];
+  const per = typeof S.cfg.per === 'number' ? clamp(S.cfg.per, MINPP, MAXPP) : MAXPP;
   const chunks = [];
 
   for (const grp of conceptGroups) {
-    if (grp.length <= 5) {
-      chunks.push(grp);
-    } else {
-      const nSpreads = Math.ceil(grp.length / 3.5);
-      chunks.push(...balance(grp, nSpreads));
-    }
+    chunks.push(...chunkGroupBounded(grp, per, MINPP, MAXPP));
   }
 
   ensureCoverPageExists();
@@ -7510,9 +7649,10 @@ async function autoFlowMagazineTemplates() {
 
   const pickBestMagTpl = chunkIds => {
     const cnt = chunkIds.length;
-    let pool = MAGAZINE_TEMPLATES.filter(t => t.n === cnt);
-    if (!pool.length) pool = MAGAZINE_TEMPLATES.filter(t => t.n >= cnt);
-    if (!pool.length) pool = MAGAZINE_TEMPLATES.slice();
+    const allowedTpls = MAGAZINE_TEMPLATES.filter(t => t.n >= MINPP && t.n <= MAXPP);
+    let pool = allowedTpls.filter(t => t.n === cnt);
+    if (!pool.length) pool = allowedTpls.filter(t => t.n >= cnt);
+    if (!pool.length) pool = allowedTpls.length ? allowedTpls : MAGAZINE_TEMPLATES.slice();
 
     const fresh = pool.filter(t => !usedTplIds.has(t.id));
     const candPool = fresh.length ? fresh : pool;
@@ -7570,7 +7710,9 @@ async function autoFlowMagazineTemplates() {
   renderAll();
   renderMagazineTemplates();
   save();
-  toast(`Đã dàn tự động ${ids.length} ảnh vào ${chunks.length} trang Layout Mẫu (kèm đầy đủ chữ & bố cục)!`);
+  toast(useConceptSplit
+    ? `Đã dàn ${conceptGroups.length} concept (${describeConceptGroups(conceptGroups)}) vào ${chunks.length} trang Layout Mẫu (2–4 ảnh/trang).`
+    : `Đã dàn tự động ${ids.length} ảnh vào ${chunks.length} trang Layout Mẫu (2–4 ảnh/trang).`);
 }
 
 function getPagePreviewPhotoIds(minNeeded = 5, forCover = false) {
@@ -7884,15 +8026,19 @@ async function applyCropResult() {
     URL.revokeObjectURL(S.urls[phId].p);
   }
   const newSig = computeColorSignature(outCv);
+  const newConcept = newSig ? analyzeConceptFromSource(outCv, newSig) : null;
   S.photos[phId].w = sw;
   S.photos[phId].h = sh;
-  if (newSig) S.photos[phId].sig = newSig;
+  if (newSig) {
+    S.photos[phId].sig = newSig;
+    S.photos[phId].concept = newConcept;
+  }
   S.urls[phId] = { t: URL.createObjectURL(thumb), p: URL.createObjectURL(prev) };
   S.mem.set(phId, origBlob);
 
   if (DB.ok) {
     try { await DB.put('origs', { id: phId, blob: origBlob }); } catch (e) {}
-    try { await DB.put('photos', { id: phId, name: S.photos[phId].name, w: sw, h: sh, thumb, prev, sig: S.photos[phId].sig || null, added: Date.now() }); } catch (e) {}
+    try { await DB.put('photos', { id: phId, name: S.photos[phId].name, w: sw, h: sh, thumb, prev, sig: S.photos[phId].sig || null, concept: S.photos[phId].concept || null, added: Date.now() }); } catch (e) {}
   }
 
   for (const p of S.pages) {
@@ -10213,6 +10359,7 @@ async function loadProjectFromPc(file) {
         const origBlob = await (await fetch(ep.dataUrl)).blob();
         const bmp = await createImageBitmap(origBlob);
         const sig = computeColorSignature(bmp);
+        const concept = analyzeConceptFromSource(bmp, sig);
         const mk = (max, q) => {
           const s = Math.min(1, max / Math.max(bmp.width, bmp.height)), c = document.createElement('canvas');
           c.width = Math.max(1, Math.round(bmp.width * s)); c.height = Math.max(1, Math.round(bmp.height * s));
@@ -10221,12 +10368,12 @@ async function loadProjectFromPc(file) {
         };
         const prev = await mk(1800, 0.86), thumb = await mk(420, 0.8);
         if (bmp.close) bmp.close();
-        S.photos[freshId] = { id: freshId, name: ep.name, w: ep.w, h: ep.h, sig };
+        S.photos[freshId] = { id: freshId, name: ep.name, w: ep.w, h: ep.h, sig, concept };
         S.urls[freshId] = { t: URL.createObjectURL(thumb), p: URL.createObjectURL(prev) };
         S.mem.set(freshId, origBlob);
         if (DB.ok) {
           try { await DB.put('origs', { id: freshId, blob: origBlob }); } catch (e) {}
-          try { await DB.put('photos', { id: freshId, name: ep.name, w: ep.w, h: ep.h, thumb, prev, sig, added: Date.now() }); } catch (e) {}
+          try { await DB.put('photos', { id: freshId, name: ep.name, w: ep.w, h: ep.h, thumb, prev, sig, concept, added: Date.now() }); } catch (e) {}
         }
       }
     }
@@ -11043,8 +11190,8 @@ function setView(v) {
   $('#bPlace').onclick = () => { const ids = S.order.filter(id => S.ts.has(id)); if (ids.length) addPhotosToPage(S.cur, ids); };
   const per = $('#sPer');
   per.innerHTML =
-    '<optgroup label="Theo số ảnh / trang (tối đa 5)">' +
-    [2, 3, 4, 5].map(n => '<option value="' + n + '">' + n + ' ảnh / trang</option>').join('') +
+    '<optgroup label="Theo số ảnh / trang (2–4 ảnh)">' +
+    [2, 3, 4].map(n => '<option value="' + n + '">' + n + ' ảnh / trang</option>').join('') +
     '</optgroup>' +
     '<optgroup label="Dàn hết theo số trang album">' +
     '<option value="p:10">20 trang (10 tờ)</option>' +
@@ -11052,10 +11199,11 @@ function setView(v) {
     '<option value="p:20">40 trang (20 tờ)</option>' +
     '<option value="p:25">50 trang (25 tờ)</option>' +
     '</optgroup>';
-  per.value = String(S.cfg.per || '4');
-  per.onchange = () => { const v = per.value; S.cfg.per = v.startsWith('p:') ? v : +v; save(); };
+  S.cfg.per = normalizePerCfg(S.cfg.per);
+  per.value = String(S.cfg.per);
+  per.onchange = () => { S.cfg.per = normalizePerCfg(per.value); save(); };
   $('#bFlow').onclick = () => {
-    const mode = String($('#sPer').value || S.cfg.per || '4');
+    const mode = String(normalizePerCfg($('#sPer').value || S.cfg.per));
     const use = usageMap();
     let ids;
     if (S.ts.size) ids = S.order.filter(id => S.ts.has(id));
@@ -12050,13 +12198,21 @@ async function init() {
           const pUrl = URL.createObjectURL(r.prev);
           S.photos[r.id] = { id: r.id, name: r.name, w: r.w || 1200, h: r.h || 800, concept: r.concept || null, sig: r.sig || null };
           S.urls[r.id] = { t: tUrl, p: pUrl };
-          if (!r.sig || !r.concept) {
-            loadImageElement(tUrl).then(im => {
+          if (!r.sig || r.sig.ver !== 2 || !r.concept || !CONCEPT_META[r.concept.tag]) {
+            loadImageElement(tUrl).then(async im => {
               if (im && S.photos[r.id]) {
                 const sig = computeColorSignature(im);
+                const concept = analyzeConceptFromSource(im, sig);
                 if (sig) S.photos[r.id].sig = sig;
-                S.photos[r.id].concept = analyzeConceptFromSource(im, sig);
+                S.photos[r.id].concept = concept;
+                if (DB.ok && sig) {
+                  try {
+                    const rec = await DB.get('photos', r.id);
+                    if (rec) { rec.sig = sig; rec.concept = concept; await DB.put('photos', rec); }
+                  } catch (e) {}
+                }
                 renderTray();
+                updStat();
               }
             });
           }
@@ -12094,7 +12250,8 @@ async function init() {
   $('#cAuto').checked = S.cfg.auto;
   $('#cUnused').checked = S.cfg.unused;
   $('#cConceptSplit').checked = S.cfg.conceptSplit !== false;
-  $('#sPer').value = String(S.cfg.per || '4');
+  S.cfg.per = normalizePerCfg(S.cfg.per);
+  $('#sPer').value = String(S.cfg.per);
   syncHeader(); updZoomLabel(); renderGfxLibrary(); renderCoverTemplates(); renderAll();
   setSt(DB.ok ? 'Lưu tự động trên PC' : 'Phiên tạm');
 }
