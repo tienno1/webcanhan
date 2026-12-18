@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Album Studio — Dàn trang album cưới chuyên nghiệp</title>
+<title>Album Studio v2 — Dàn trang album cưới chuyên nghiệp</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Allura&family=Amatic+SC:wght@400;700&family=Arizonia&family=Bad+Script&family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Bebas+Neue&family=Bodoni+Moda:ital,wght@0,400..700;1,400..700&family=Caveat:wght@400..700&family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400..700&family=Comfortaa:wght@400..700&family=Cormorant+Garamond:ital,wght@0,400..700;1,400..700&family=Cormorant+Infant:ital,wght@0,400..700;1,400..700&family=Cormorant+Upright:wght@400;600;700&family=DM+Serif+Display:ital@0;1&family=Dancing+Script:wght@400..700&family=EB+Garamond:ital,wght@0,400..700;1,400..700&family=Forum&family=Great+Vibes&family=Indie+Flower&family=Italiana&family=Italianno&family=Josefin+Sans:ital,wght@0,300..700;1,300..700&family=Jost:ital,wght@0,300..700;1,300..700&family=La+Belle+Aurore&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400..700;1,400..700&family=Mali:ital,wght@0,400;0,600;0,700;1,400&family=Marcellus&family=Merriweather:ital,wght@0,300..700;1,300..700&family=Montserrat:ital,wght@0,300..700;1,300..700&family=Mr+De+Haviland&family=Mrs+Saint+Delafield&family=Oswald:wght@400;600&family=Pacifico&family=Parisienne&family=Patrick+Hand&family=Petit+Formal+Script&family=Philosopher:ital,wght@0,400;0,700;1,400&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400..800;1,400..800&family=Plus+Jakarta+Sans:ital,wght@0,400..700;1,400..700&family=Prata&family=Quicksand:wght@400..700&family=Raleway:ital,wght@0,300..700;1,300..700&family=Rochester&family=Rouge+Script&family=Sacramento&family=Space+Grotesk:wght@400;600;700&family=Sriracha&family=Syne:wght@600;700&family=Tangerine:wght@400;700&family=Yeseva+One&display=swap" rel="stylesheet">
@@ -498,6 +498,34 @@ header{
 #props{grid-area:pr;background:var(--panel);border-left:1px solid var(--line);overflow:auto;min-height:0;display:flex;flex-direction:column}
 #props section{flex:none;padding:12px 14px;border-bottom:1px solid var(--line)}
 #gfxSec{order:-4}#txtSec{order:-3}#selSec{order:-2}#lySec{order:-1}
+
+/* ---------- Thanh Hình khối & Đối tượng Vector (v2) ---------- */
+#shapeSec{order:-5}
+.tb-shapes{display:inline-flex;align-items:center;gap:3px;background:var(--panel2);padding:2px 6px;border-radius:7px;border:1px solid var(--line);flex:none}
+.tb-shapes .sh-lbl{font-size:11px;color:var(--muted);padding:0 3px 0 1px;font-weight:600;white-space:nowrap}
+.tb-shapes button[data-addsh]{height:26px;border:1px solid transparent;background:transparent;color:var(--text);border-radius:5px;padding:0 6px;display:inline-flex;align-items:center;gap:3.5px;font-size:11px;font-weight:500;transition:background .15s,border-color .15s}
+.tb-shapes button[data-addsh]:hover{background:#ffffff18;border-color:#444857}
+.tb-shapes button[data-addsh] svg{width:14px;height:14px;display:block;flex:none}
+.tb-sh-sw{display:inline-flex;align-items:center;gap:3px;margin-left:3px;padding-left:5px;border-left:1px solid var(--line)}
+.tb-sh-sw i{width:13px;height:13px;border-radius:50%;border:1.5px solid rgba(255,255,255,.35);cursor:pointer;display:inline-block;transition:transform .12s}
+.tb-sh-sw i:hover{transform:scale(1.2);border-color:#fff}
+.tb-sh-col{width:20px;height:20px;border-radius:50%;overflow:hidden;border:1.5px solid #fff;display:inline-block;position:relative;cursor:pointer;margin-left:2px;flex:none;background:conic-gradient(#f43f5e,#f59e0b,#10b981,#3b82f6,#a855f7,#f43f5e)}
+.tb-sh-col input[type=color]{position:absolute;inset:-6px;width:32px;height:32px;border:0;padding:0;background:none;cursor:pointer;opacity:0}
+.tb-sh-cur{width:14px;height:14px;border-radius:4px;border:1px solid rgba(255,255,255,.5);display:inline-block;flex:none}
+.gfx-shape-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.gfx-shape-btn{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10.5px;color:var(--text);transition:border-color .15s,background .15s}
+.gfx-shape-btn:hover{border-color:var(--accent);background:#282934}
+.gfx-shape-btn svg{width:22px;height:22px}
+.dc.shp{display:block;padding:0}
+.dc.shp svg{width:100%;height:100%;display:block;overflow:visible;pointer-events:none}
+.dc.shp.is-line .tx-hd [data-th=n],.dc.shp.is-line .tx-hd [data-th=s],
+.dc.shp.is-line .tx-hd [data-th=nw],.dc.shp.is-line .tx-hd [data-th=ne],
+.dc.shp.is-line .tx-hd [data-th=se],.dc.shp.is-line .tx-hd [data-th=sw]{display:none}
+.shp-type-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-bottom:8px}
+.shp-type-bar button{height:30px;border:1px solid var(--line);background:var(--panel2);border-radius:6px;font-size:11.5px;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;gap:4px}
+.shp-type-bar button:hover{color:var(--text);border-color:#444}
+.shp-type-bar button.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+
 #props h4{margin:0 0 9px;font-size:11px;letter-spacing:.7px;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;justify-content:space-between}
 .btns{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
 .btns.g2{display:grid;grid-template-columns:1fr 1fr;gap:5px}
@@ -690,7 +718,7 @@ dialog .act{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
 <body>
 <div id="app">
   <header>
-    <div class="logo">Album Studio</div>
+    <div class="logo">Album Studio <small>v2</small></div>
     <nav class="suite-nav" aria-label="Chuyển đổi công cụ">
       <button type="button" class="nav-btn" id="navCoverBtn" title="Chuyển sang Thiết kế Trang Bìa Album (Trang cuối cùng của Album)">📕 Trang Bìa</button>
       <button type="button" class="nav-btn on" id="navInnerBtn" title="Chuyển sang Dàn Trang Ruột Album">📖 Dàn Album</button>
@@ -794,7 +822,15 @@ dialog .act{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
       <div class="mut" style="margin-top:8px;font-size:11.5px;line-height:1.45">
         Kho hình thiết kế riêng biệt (không ảnh hưởng bởi khay ảnh cưới bên dưới). <b>Nhấn vào hình</b> để đưa lên trang và nắm kéo tự do bằng chuột.
       </div>
-      <h4 style="margin-top:12px"><span>Thiết kế của bạn trên máy</span><span id="userGfxCnt">0</span></h4>
+      <h4 style="margin-top:12px"><span>Hình khối &amp; Đường kẻ (Đổi màu tự do)</span></h4>
+      <div class="gfx-shape-bar" id="gfxShapeQuick">
+        <button type="button" class="gfx-shape-btn" draggable="true" data-addsh="rect" title="Chèn Hình vuông"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" fill="currentColor" opacity="0.85"/></svg><span>Vuông</span></button>
+        <button type="button" class="gfx-shape-btn" draggable="true" data-addsh="circle" title="Chèn Hình tròn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="currentColor" opacity="0.85"/></svg><span>Tròn</span></button>
+        <button type="button" class="gfx-shape-btn" draggable="true" data-addsh="triangle" title="Chèn Hình tam giác"><svg viewBox="0 0 24 24"><polygon points="12,3 22,20 2,20" fill="currentColor" opacity="0.85"/></svg><span>Tam giác</span></button>
+        <button type="button" class="gfx-shape-btn" draggable="true" data-addsh="line" title="Chèn Đường kẻ Line"><svg viewBox="0 0 24 24"><line x1="3" y1="19" x2="21" y2="5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>Line</span></button>
+      </div>
+
+      <h4 style="margin-top:14px"><span>Thiết kế của bạn trên máy</span><span id="userGfxCnt">0</span></h4>
       <div class="gfx-grid" id="userGfxGrid"></div>
 
       <h4 style="margin-top:14px"><span>Sticker &amp; Khung trang trí có sẵn</span></h4>
@@ -885,6 +921,33 @@ dialog .act{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
     <span class="sep"></span>
     <button class="btn sm" id="tbMagTplBtn" title="Mở thư viện Layout Mẫu có sẵn chữ & bố cục hình">✨ Layout Mẫu</button>
     <button class="btn sm" id="tbAutoTypoBtn" title="Ghép chữ tự động từ Stock chữ vào ô trống trang này (bấm tiếp để đổi mẫu khác)">Aa Ghép chữ</button>
+    <span class="sep"></span>
+    <div class="tb-shapes" id="tbShapeBar" title="Thanh Hình khối: Nhấn hoặc kéo thả Hình vuông, Hình tròn, Hình tam giác, Đường kẻ Line vào trang và đổi màu">
+      <span class="sh-lbl">Hình khối:</span>
+      <button type="button" draggable="true" data-addsh="rect" title="Thêm Hình vuông / Chữ nhật (nhấn hoặc kéo vào trang)">
+        <svg viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Vuông</span>
+      </button>
+      <button type="button" draggable="true" data-addsh="circle" title="Thêm Hình tròn / Elip (nhấn hoặc kéo vào trang)">
+        <svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Tròn</span>
+      </button>
+      <button type="button" draggable="true" data-addsh="triangle" title="Thêm Hình tam giác (nhấn hoặc kéo vào trang)">
+        <svg viewBox="0 0 20 20"><polygon points="10,3 18,17 2,17" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Tam giác</span>
+      </button>
+      <button type="button" draggable="true" data-addsh="line" title="Thêm Đường kẻ Line (nhấn hoặc kéo vào trang)">
+        <svg viewBox="0 0 20 20"><line x1="2.5" y1="16.5" x2="17.5" y2="3.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Line</span>
+      </button>
+      <span class="tb-sh-sw" id="tbShapeQuickSw">
+        <i data-tbsc="#ffffff" style="background:#ffffff" title="Màu trắng"></i>
+        <i data-tbsc="#1a1a1a" style="background:#1a1a1a" title="Màu đen"></i>
+        <i data-tbsc="#d4af37" style="background:#d4af37" title="Màu vàng Gold"></i>
+        <i data-tbsc="#9e7b4f" style="background:#9e7b4f" title="Màu nâu đồng"></i>
+        <i data-tbsc="#e06c88" style="background:#e06c88" title="Màu hồng cưới"></i>
+        <span class="tb-sh-cur" id="tbShapeCurDot" style="background:#d4af37" title="Màu hình khối đang chọn"></span>
+        <label class="tb-sh-col" id="tbShapeColorWrap" title="Chọn màu bất kỳ cho hình khối / đường kẻ">
+          <input type="color" id="tbShapeColor" value="#d4af37">
+        </label>
+      </span>
+    </div>
     <button class="btn sm" id="tbCopyBtn" disabled title="Sao chép đối tượng đang chọn (Ctrl+C)">❐ Copy</button>
     <button class="btn sm" id="tbPasteBtn" disabled title="Dán đối tượng đã sao chép (Ctrl+V)">📋 Paste</button>
     <button class="btn sm" id="tbCropBtn" disabled title="Cắt vùng ảnh của khung đang chọn">✂ Crop</button>
@@ -985,6 +1048,43 @@ dialog .act{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
     <section id="lySec">
       <h4><span>Layer (<b id="lyN">0</b>)</span><span class="mut" style="font-size:10px;text-transform:none">Trên → Dưới</span></h4>
       <div id="layers"></div>
+    </section>
+
+    <!-- Bảng thuộc tính Hình khối & Đường kẻ (Vuông / Tròn / Tam giác / Line) -->
+    <section id="shapeSec" hidden>
+      <h4><span id="shSecTitle">Hình khối &amp; Line</span><button class="lnk danger" id="bDelShapeObj">Xóa</button></h4>
+      <div class="shp-type-bar" id="shTypeBar">
+        <button type="button" data-sht="rect" title="Hình vuông / Chữ nhật">□ Vuông</button>
+        <button type="button" data-sht="circle" title="Hình tròn / Elip">○ Tròn</button>
+        <button type="button" data-sht="triangle" title="Hình tam giác">△ Tam giác</button>
+        <button type="button" data-sht="line" title="Đường kẻ Line">╱ Line</button>
+      </div>
+      <div class="fmt-bar" id="shModeBar">
+        <button type="button" data-shm="fill" title="Tô màu đặc">Đặc</button>
+        <button type="button" data-shm="stroke" title="Chỉ vẽ đường viền rỗng">Viền rỗng</button>
+        <button type="button" data-shm="both" title="Tô đặc kèm đường viền">Đặc + Viền</button>
+      </div>
+      <div class="mut" style="font-size:11px;margin-top:2px">Màu hình khối / đường kẻ</div>
+      <div class="sw" id="shSw"></div>
+      <div class="rg" id="shBorderColRow" hidden><span>Màu viền</span><input type="color" id="cShStroke" value="#1a1a1a" style="width:36px;height:24px;border:0;background:none;padding:0"><span id="vShStroke" style="font-family:monospace">#1A1A1A</span></div>
+      <div class="rg" id="shSwRow"><span>Độ dày nét</span><input type="range" id="rShSw" min="0.2" max="20" step="0.2"><span id="vShSw"></span></div>
+      <div class="fmt-bar" id="shDashBar">
+        <button type="button" data-shd="solid" title="Nét liền">─── Liền</button>
+        <button type="button" data-shd="dashed" title="Nét đứt">╌╌╌ Đứt</button>
+        <button type="button" data-shd="dotted" title="Nét chấm tròn">···· Chấm</button>
+      </div>
+      <div class="rg" id="shRadRow"><span>Bo góc</span><input type="range" id="rShRad" min="0" max="60" step="0.5"><span id="vShRad"></span></div>
+      <div class="btns g2" style="margin-top:6px">
+        <button type="button" class="btn sm" id="bShDup">❐ Nhân đôi</button>
+        <button type="button" class="btn sm" id="bShCenter">⌖ Căn giữa</button>
+        <button type="button" class="btn sm" id="bShFlipH">⇄ Lật ngang</button>
+        <button type="button" class="btn sm" id="bShFlipV">⇅ Lật dọc</button>
+      </div>
+      <div class="rg"><span>Rộng</span><input type="range" id="rShW" min="2" max="100" step="0.5"><span id="vShW"></span></div>
+      <div class="rg" id="shHRow"><span>Cao</span><input type="range" id="rShH" min="2" max="100" step="0.5"><span id="vShH"></span></div>
+      <div class="rg"><span>Độ mờ</span><input type="range" id="rShOp" min="5" max="100" step="1"><span id="vShOp"></span></div>
+      <div class="rg"><span>Xoay</span><input type="range" id="rShRot" min="-180" max="180" step="1"><span id="vShRot"></span></div>
+      <label class="chk" style="margin-top:4px"><input type="checkbox" id="cShUnder"> Đặt làm nền nằm dưới khung ảnh</label>
     </section>
 
     <!-- Bảng thuộc tính Hình thiết kế PNG / JPG tự do -->
@@ -4661,7 +4761,7 @@ function copySelection() {
       data: JSON.parse(JSON.stringify(d))
     };
     updClipButtons();
-    toast('Đã sao chép ' + (d.t === 'g' ? 'hình thiết kế' : 'khung chữ') + ' (Ctrl+V để dán).');
+    toast('Đã sao chép ' + (d.t === 'g' ? 'hình thiết kế' : (d.t === 'sh' ? 'hình khối' : 'khung chữ')) + ' (Ctrl+V để dán).');
     return true;
   }
   if (S.sel) {
@@ -4735,7 +4835,7 @@ function pasteClipboard() {
     S.panId = null;
     renderAll();
     save();
-    toast('Đã dán ' + (copy.t === 'g' ? 'hình thiết kế' : 'khung chữ') + ' vào trang ' + (S.cur + 1) + '.');
+    toast('Đã dán ' + (copy.t === 'g' ? 'hình thiết kế' : (copy.t === 'sh' ? 'hình khối' : 'khung chữ')) + ' vào trang ' + (S.cur + 1) + '.');
     return true;
   }
   if (S.clip.kind === 'photo' && S.clip.photoId && S.photos[S.clip.photoId]) {
@@ -6360,6 +6460,11 @@ function syncDecoDom(el, d, pg) {
   el.classList.toggle('under', !!d.under);
   el.classList.toggle('qbar-top', (d.y + d.h) > 0.82);
 
+  if (d.t === 'sh') {
+    syncShapeDom(el, d, pg, W, H);
+    return;
+  }
+
   if (d.t === 'g') {
     const tr = [];
     if (d.rot) tr.push('rotate(' + d.rot + 'deg)');
@@ -6580,6 +6685,10 @@ function addDeco(host, pg) {
     pg.deco.forEach((d, idx) => {
       if (!d) return;
       const isDecoSel = isMain && (S.selDeco === idx || S.selDecoSet.has(idx));
+      if (d.t === 'sh') {
+        host.appendChild(createShapeDecoDom(d, idx, pg, isMain, isDecoSel, isMulti));
+        return;
+      }
       if (d.t === 'g') {
         const e = document.createElement('div');
         e.className = 'dc gfx' + (isDecoSel ? ' on' : '') + (isDecoSel && isMulti ? ' multi-sel' : '');
@@ -6887,10 +6996,13 @@ function startDecoTransform(e, idx, mode) {
     } else if (mode === 'rot') {
       let ang = o.rot + (Math.atan2(ev.clientY - cy, ev.clientX - cx) - a0) * 180 / Math.PI;
       ang = ((ang + 180) % 360 + 360) % 360 - 180;
-      if (Math.abs(ang) < 3) ang = 0;
-      else if (Math.abs(ang - 90) < 3) ang = 90;
-      else if (Math.abs(ang + 90) < 3) ang = -90;
+      for (const sn of [0, 45, -45, 90, -90, 135, -135, 180, -180]) {
+        if (Math.abs(ang - sn) < 3) { ang = sn === -180 ? 180 : sn; break; }
+      }
       d.rot = Math.round(ang);
+    } else if (d.t === 'sh') {
+      const rSh = resizeShapeInTransform(d, o, mode, dxMm, dyMm, W, H, sz, m, sd, xs, ys);
+      vx = rSh.vx; vy = rSh.vy;
     } else if (d.t === 'g') {
       const scX = mode.includes('e') ? (o.w + dx) / o.w : (o.w - dx) / o.w;
       const scY = mode.includes('s') ? (o.h + dy) / o.h : (o.h - dy) / o.h;
@@ -7380,6 +7492,7 @@ function syncSel() {
   if (selInfo.total > 1) {
     $('#txtSec').hidden = true;
     $('#gfxSec').hidden = true;
+    if ($('#shapeSec')) $('#shapeSec').hidden = true;
     $('#selSec').style.display = '';
     $('#selImg').style.display = 'none';
     $('#selRate').style.display = 'none';
@@ -7588,11 +7701,21 @@ function syncPropPanels() {
     closeFontPicker(true);
     $('#txtSec').hidden = true;
     $('#gfxSec').hidden = true;
+    if ($('#shapeSec')) $('#shapeSec').hidden = true;
+    return;
+  }
+  if (d.t === 'sh') {
+    closeFontPicker(true);
+    $('#txtSec').hidden = true;
+    $('#gfxSec').hidden = true;
+    $('#shapeSec').hidden = false;
+    syncShapePropPanel(d);
     return;
   }
   if (d.t === 'g') {
     closeFontPicker(true);
     $('#txtSec').hidden = true;
+    if ($('#shapeSec')) $('#shapeSec').hidden = true;
     $('#gfxSec').hidden = false;
     const wPct = Math.round((d.w || 0.24) * 100);
     const opPct = Math.round((d.op ?? 1) * 100);
@@ -7604,6 +7727,7 @@ function syncPropPanels() {
   }
 
   $('#gfxSec').hidden = true;
+  if ($('#shapeSec')) $('#shapeSec').hidden = true;
   $('#txtSec').hidden = false;
 
   const lineBar = $('#tLineBar');
@@ -7677,6 +7801,20 @@ function renderLayers() {
     const row = document.createElement('div');
     row.className = 'ly' + ((S.selDeco === i || S.selDecoSet.has(i)) ? ' on' : '');
     row.dataset.ti = i;
+    if (d.t === 'sh') {
+      const ic = SHAPE_ICONS[d.shape] || '□';
+      row.innerHTML = '<span class="ly-ic" style="color:' + esc(d.c || '#fff') + '">' + ic + '</span>' +
+        '<span class="ly-nm">' + esc(d.name || SHAPE_NAMES[d.shape] || 'Hình khối') + '</span>' +
+        '<span class="ly-act">' +
+        '<button type="button" data-up="1" title="Đưa lên 1 lớp">↑</button>' +
+        '<button type="button" data-dn="1" title="Đưa xuống 1 lớp">↓</button>' +
+        '<button type="button" data-vis="1" title="Ẩn / Hiện">' + (d.hid ? '🙈' : '👁') + '</button>' +
+        '<button type="button" data-lck="1" title="Khóa / Mở khóa">' + (d.lock ? '🔒' : '🔓') + '</button>' +
+        '<button type="button" class="del" data-rmt="1" title="Xóa">✕</button>' +
+        '</span>';
+      box.appendChild(row);
+      continue;
+    }
     if (d.t === 'g') {
       const src = getGfxSrcById(d.gid);
       row.innerHTML = (src ? '<img src="' + esc(src) + '" alt="">' : '<span class="ly-ic">PNG</span>') +
@@ -7792,6 +7930,7 @@ function updStat() {
   const tot = allSlots(pg.tree).length;
   const tCnt = Array.isArray(pg.deco) ? pg.deco.filter(d => d.t === 't').length : 0;
   const gCnt = Array.isArray(pg.deco) ? pg.deco.filter(d => d.t === 'g').length : 0;
+  const sCnt = Array.isArray(pg.deco) ? pg.deco.filter(d => d.t === 'sh').length : 0;
   let pCnt = 0, lCnt = 0;
   for (const id of pageIds) {
     const ph = S.photos[id];
@@ -7804,6 +7943,7 @@ function updStat() {
   if (n > 0 && (pCnt || lCnt)) txt += ' (' + pCnt + ' dọc · ' + lCnt + ' ngang)';
   if (tot > n) txt += ' / ' + tot + ' khung';
   if (gCnt) txt += ' · ' + gCnt + ' PNG';
+  if (sCnt) txt += ' · ' + sCnt + ' hình khối';
   if (tCnt) txt += ' · ' + tCnt + ' chữ';
   const domC = n > 0 ? getPageDominantConcept(pg) : '';
   if (domC) txt += ' · Concept: ' + domC;
@@ -10422,11 +10562,12 @@ function scaleMultiGroupByFactor(factor) {
     const dx0 = m + d.x * W, dy0 = m + d.y * H, dw = d.w * W, dh = d.h * H;
     const ndx = nx0 + ((dx0 - minX) / grpW) * newW;
     const ndy = ny0 + ((dy0 - minY) / grpH) * newH;
-    if (d.t === 'g') {
+    if (d.t === 'g' || d.t === 'sh') {
       d.x = (ndx - m) / W;
       d.y = (ndy - m) / H;
       d.w = (dw * sc) / W;
       d.h = (dh * sc) / H;
+      if (d.t === 'sh' && d.rad) d.rad = +(d.rad * sc).toFixed(2);
     } else if (d.t === 't') {
       d.fs = clamp(+((d.fs || 14) * sc).toFixed(1), 3, 80);
       if (Array.isArray(d.runs)) {
@@ -10643,7 +10784,7 @@ function startMultiGroupResize(e, cellIds, decoIndices, mode) {
       const dy0 = ny0 + ((o.dy0 - oMinY) / grpH) * newGrpH;
       const dw = (o.dw / grpW) * newGrpW;
       const dh = (o.dh / grpH) * newGrpH;
-      if (d.t === 'g') {
+      if (d.t === 'g' || d.t === 'sh') {
         d.x = (dx0 - m) / W;
         d.y = (dy0 - m) / H;
         d.w = dw / W;
@@ -10955,6 +11096,7 @@ function startMultiGroupMove(e, cellIds, decoIndices) {
     if (!inp || S.selDeco === null) return;
     const pg = curPage(), d = pg && pg.deco && pg.deco[S.selDeco];
     if (d && d.t === 't') applyColorToTextBox(d, inp.value, true);
+    else if (d && d.t === 'sh') applyColorToShape(d, inp.value, true);
   });
 
   el.addEventListener('pointerdown', e => {
@@ -10966,6 +11108,7 @@ function startMultiGroupMove(e, cellIds, decoIndices) {
       e.stopPropagation();
       const pg = curPage(), d = pg && pg.deco && pg.deco[S.selDeco];
       if (!d) return;
+      if (d.t === 'sh') { handleShapeQbarDown(e, d, pg); return; }
       const gqact = e.target.closest('[data-gqact]');
       if (gqact && d.t === 'g') {
         e.preventDefault();
@@ -11258,6 +11401,7 @@ function startMultiGroupMove(e, cellIds, decoIndices) {
 
   const hasPh = e => [...(e.dataTransfer.types || [])].includes('application/x-album-photos');
   const hasGfx = e => [...(e.dataTransfer.types || [])].includes('application/x-album-gfx');
+  const hasShape = e => [...(e.dataTransfer.types || [])].includes('application/x-album-shape');
   const hasTxStock = e => [...(e.dataTransfer.types || [])].includes('application/x-album-text-stock');
   const hasSmartTpl = e => [...(e.dataTransfer.types || [])].includes('application/x-album-smart-tpl');
   const hasMagTpl = e => [...(e.dataTransfer.types || [])].includes('application/x-album-mag-tpl');
@@ -11266,7 +11410,7 @@ function startMultiGroupMove(e, cellIds, decoIndices) {
   const clrTg = () => el.querySelectorAll('.tg').forEach(x => x.classList.remove('tg'));
 
   st.addEventListener('dragover', e => {
-    if (hasPh(e) || hasFiles(e) || hasTxStock(e) || hasSmartTpl(e) || hasMagTpl(e) || hasGfx(e)) {
+    if (hasPh(e) || hasFiles(e) || hasTxStock(e) || hasSmartTpl(e) || hasMagTpl(e) || hasGfx(e) || hasShape(e)) {
       e.preventDefault(); e.dataTransfer.dropEffect = 'copy';
       const c = (hasPh(e) || hasFiles(e)) ? cellAt(e) : null;
       clrTg(); if (c) c.classList.add('tg');
@@ -11293,6 +11437,10 @@ function startMultiGroupMove(e, cellIds, decoIndices) {
       e.preventDefault();
       const key = e.dataTransfer.getData('application/x-album-smart-tpl');
       if (key) applyMergedItem(findItemByKey(key), S.cur);
+    } else if (hasShape(e)) {
+      e.preventDefault();
+      const shType = e.dataTransfer.getData('application/x-album-shape');
+      if (shType) addShapeToPage(shType, dropPos);
     } else if (hasGfx(e)) {
       e.preventDefault();
       const gid = e.dataTransfer.getData('application/x-album-gfx');
@@ -12158,6 +12306,16 @@ function setSize(w, h) {
           fitTextBox(d, p);
           d.x = clamp(cx - d.w / 2, 0.01, Math.max(0.01, 0.99 - d.w));
           d.y = clamp(cy - d.h / 2, 0.01, Math.max(0.01, 0.99 - d.h));
+        } else if (d.t === 'sh') {
+          const mOld = p.margin || 0;
+          const WOld = Math.max(10, oldW - 2 * mOld), HOld = Math.max(10, oldH - 2 * mOld);
+          const asp = ((d.w || 0.2) * WOld) / Math.max(0.5, (d.h || 0.2) * HOld);
+          const wPhysNew = (d.w || 0.2) * WNew;
+          const hPhysNew = d.shape === 'line' ? Math.max(6, (d.h || 0.02) * HOld) : (wPhysNew / Math.max(0.05, asp));
+          d.w = clamp(wPhysNew / WNew, 0.015, 1.4);
+          d.h = clamp(hPhysNew / HNew, 0.015, 1.4);
+          d.x = clamp(cx - d.w / 2, -0.2, 1.1);
+          d.y = clamp(cy - d.h / 2, -0.2, 1.1);
         } else if (d.t === 'g') {
           const meta = getGfxMetaById(d.gid);
           const asp = (meta && meta.w && meta.h) ? (meta.w / meta.h) : (((d.w || 0.2) * oldW) / Math.max(1, (d.h || 0.2) * oldH));
@@ -13264,7 +13422,7 @@ function setView(v) {
       if (!pg || !Array.isArray(pg.deco) || !pg.deco[idx]) return;
       if (e.target.closest('[data-rmt]')) {
         S.selDeco = idx;
-        if (pg.deco[idx].t === 'g') $('#bDelGfxObj').click(); else $('#bDelTxt').click();
+        if (pg.deco[idx].t === 'g') $('#bDelGfxObj').click(); else if (pg.deco[idx].t === 'sh') deleteSelectedShape(); else $('#bDelTxt').click();
         return;
       }
       if (e.target.closest('[data-up]')) {
@@ -13407,7 +13565,7 @@ addEventListener('keydown', e => {
       removeMultipleSelection();
     } else if (S.selDeco !== null) {
       const pg = curPage(), d = pg && pg.deco && pg.deco[S.selDeco];
-      if (d && d.t === 'g') $('#bDelGfxObj').click(); else $('#bDelTxt').click();
+      if (d && d.t === 'g') $('#bDelGfxObj').click(); else if (d && d.t === 'sh') deleteSelectedShape(); else $('#bDelTxt').click();
     } else removeFromPage(S.sel);
   } else if ((e.key === 'ArrowUp' || e.key === 'ArrowDown' || e.key === 'ArrowLeft' || e.key === 'ArrowRight') && (S.sel || S.selSet.size || S.selDeco !== null || S.selDecoSet.size)) {
     e.preventDefault();
@@ -13560,6 +13718,11 @@ async function renderDecoItemOnCanvas(g, d, pg, ppm) {
   if (!d || d.hid) return;
   const m0 = pg.margin, W0 = S.size.w - 2 * m0, H0 = S.size.h - 2 * m0;
   const x = (m0 + d.x * W0) * ppm, y = (m0 + d.y * H0) * ppm, w = d.w * W0 * ppm, h = d.h * H0 * ppm;
+
+  if (d.t === 'sh') {
+    renderShapeOnCanvas(g, d, x, y, w, h, ppm);
+    return;
+  }
 
   if (d.t === 'g') {
     const src = getGfxSrcById(d.gid);
@@ -14007,6 +14170,583 @@ async function init() {
   syncHeader(); updZoomLabel(); renderGfxLibrary(); renderCoverTemplates(); renderAll();
   setSt(DB.ok ? 'Lưu tự động trên PC' : 'Phiên tạm');
 }
+
+
+/* =====================================================================
+   MODULE HÌNH KHỐI & ĐƯỜNG KẺ VECTOR (VUÔNG, TRÒN, TAM GIÁC, LINE) — V2
+   ===================================================================== */
+const SHAPE_NAMES = {
+  rect: 'Hình vuông',
+  circle: 'Hình tròn',
+  triangle: 'Hình tam giác',
+  line: 'Đường kẻ Line'
+};
+
+const SHAPE_ICONS = {
+  rect: '□',
+  circle: '○',
+  triangle: '△',
+  line: '╱'
+};
+
+function getDefaultShapeColor() {
+  const inp = $('#tbShapeColor');
+  return (inp && inp.value) ? inp.value : '#d4af37';
+}
+
+function setToolbarShapeColorIndicator(col) {
+  if (!col) return;
+  const inp = $('#tbShapeColor');
+  const dot = $('#tbShapeCurDot');
+  if (inp && /^#[0-9a-fA-F]{6}$/.test(col)) inp.value = col;
+  if (dot) dot.style.background = col;
+}
+
+function addShapeToPage(shapeType, pos) {
+  const pg = curPage();
+  if (!pg) return;
+  if (S.view !== 'edit') setView('edit');
+  pushHistory();
+  if (!Array.isArray(pg.deco)) pg.deco = [];
+  const m = pg.margin || 0;
+  const W = Math.max(10, S.size.w - 2 * m);
+  const H = Math.max(10, S.size.h - 2 * m);
+  const col = getDefaultShapeColor();
+  const kind = SHAPE_NAMES[shapeType] ? shapeType : 'rect';
+
+  let wMm, hMm;
+  if (kind === 'line') {
+    wMm = Math.round(W * 0.28);
+    hMm = 8;
+  } else if (kind === 'triangle') {
+    wMm = Math.round(Math.min(W, H) * 0.24);
+    hMm = Math.round(wMm * 0.866);
+  } else {
+    const side = Math.round(Math.min(W, H) * 0.22);
+    wMm = side;
+    hMm = side;
+  }
+
+  const wNorm = clamp(wMm / W, 0.02, 1.0);
+  const hNorm = clamp(hMm / H, 0.015, 1.0);
+  const off = (pg.deco.length % 6) * 0.014;
+
+  const d = {
+    t: 'sh',
+    shape: kind,
+    name: SHAPE_NAMES[kind],
+    c: col,
+    sc: '#1a1a1a',
+    mode: kind === 'line' ? 'stroke' : 'fill',
+    sw: kind === 'line' ? 1.2 : 1.5,
+    dash: 'solid',
+    rad: 0,
+    w: wNorm,
+    h: hNorm,
+    x: clamp(0.5 - wNorm / 2 + off, 0.01, Math.max(0.01, 0.99 - wNorm)),
+    y: clamp(0.5 - hNorm / 2 + off, 0.01, Math.max(0.01, 0.99 - hNorm)),
+    op: 1,
+    rot: 0,
+    fh: false,
+    fv: false,
+    under: false
+  };
+
+  if (pos && typeof pos.x === 'number' && typeof pos.y === 'number') {
+    d.x = clamp(pos.x - d.w / 2, -0.2, 1.1);
+    d.y = clamp(pos.y - d.h / 2, -0.2, 1.1);
+  }
+
+  pg.deco.push(d);
+  S.selDeco = pg.deco.length - 1;
+  S.selDecoSet = new Set([S.selDeco]);
+  S.sel = null;
+  S.selSet.clear();
+  S.panId = null;
+  renderAll();
+  save();
+  toast('Đã thêm ' + d.name + ' — đổi màu ngay trên thanh công cụ hoặc kéo cạnh/góc để chỉnh kích thước.');
+}
+
+function buildShapeSvgMarkup(d, wMm, hMm) {
+  const kind = d.shape || 'rect';
+  const col = d.c || '#d4af37';
+  const mode = kind === 'line' ? 'stroke' : (d.mode || 'fill');
+  const sw = clamp(+(d.sw || 1.2), 0.15, 40);
+  const hasStroke = mode === 'stroke' || mode === 'both';
+  const strokeCol = mode === 'both' ? (d.sc || '#1a1a1a') : col;
+  const fillVal = (mode === 'fill' || mode === 'both') ? col : 'none';
+  const dash = d.dash || 'solid';
+
+  let dashAttr = '';
+  let cap = 'butt';
+  if (dash === 'dashed') {
+    dashAttr = ' stroke-dasharray="' + (sw * 3.2).toFixed(2) + ' ' + (sw * 2.1).toFixed(2) + '"';
+  } else if (dash === 'dotted') {
+    dashAttr = ' stroke-dasharray="0.01 ' + (sw * 2.2).toFixed(2) + '"';
+    cap = 'round';
+  } else if (kind === 'line') {
+    cap = 'round';
+  }
+
+  const strokeAttrs = hasStroke
+    ? (' stroke="' + esc(strokeCol) + '" stroke-width="' + sw.toFixed(2) + '" stroke-linecap="' + cap + '"' + dashAttr)
+    : ' stroke="none"';
+
+  const pad = hasStroke ? Math.min(sw / 2, Math.min(wMm, hMm) * 0.35) : 0;
+
+  if (kind === 'line') {
+    const x1 = Math.min(sw / 2, wMm * 0.45);
+    const x2 = Math.max(x1 + 0.1, wMm - x1);
+    const ym = hMm / 2;
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + wMm.toFixed(2) + ' ' + hMm.toFixed(2) + '">' +
+      '<line x1="' + x1.toFixed(2) + '" y1="' + ym.toFixed(2) + '" x2="' + x2.toFixed(2) + '" y2="' + ym.toFixed(2) + '"' + strokeAttrs + '/>' +
+      '</svg>';
+  }
+
+  if (kind === 'circle') {
+    const rx = Math.max(0.1, wMm / 2 - pad);
+    const ry = Math.max(0.1, hMm / 2 - pad);
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + wMm.toFixed(2) + ' ' + hMm.toFixed(2) + '">' +
+      '<ellipse cx="' + (wMm / 2).toFixed(2) + '" cy="' + (hMm / 2).toFixed(2) + '" rx="' + rx.toFixed(2) + '" ry="' + ry.toFixed(2) + '" fill="' + esc(fillVal) + '"' + strokeAttrs + '/>' +
+      '</svg>';
+  }
+
+  if (kind === 'triangle') {
+    const pts = (wMm / 2).toFixed(2) + ',' + pad.toFixed(2) + ' ' +
+                (wMm - pad).toFixed(2) + ',' + (hMm - pad).toFixed(2) + ' ' +
+                pad.toFixed(2) + ',' + (hMm - pad).toFixed(2);
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + wMm.toFixed(2) + ' ' + hMm.toFixed(2) + '">' +
+      '<polygon points="' + pts + '" fill="' + esc(fillVal) + '" stroke-linejoin="round"' + strokeAttrs + '/>' +
+      '</svg>';
+  }
+
+  const rw = Math.max(0.1, wMm - 2 * pad);
+  const rh = Math.max(0.1, hMm - 2 * pad);
+  const rad = clamp(+(d.rad || 0), 0, Math.min(rw, rh) / 2);
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + wMm.toFixed(2) + ' ' + hMm.toFixed(2) + '">' +
+    '<rect x="' + pad.toFixed(2) + '" y="' + pad.toFixed(2) + '" width="' + rw.toFixed(2) + '" height="' + rh.toFixed(2) + '" rx="' + rad.toFixed(2) + '" ry="' + rad.toFixed(2) + '" fill="' + esc(fillVal) + '"' + strokeAttrs + '/>' +
+    '</svg>';
+}
+
+function syncShapeDom(el, d, pg, W, H) {
+  el.classList.toggle('is-line', d.shape === 'line');
+  const tr = [];
+  if (d.rot) tr.push('rotate(' + d.rot + 'deg)');
+  if (d.fh) tr.push('scaleX(-1)');
+  if (d.fv) tr.push('scaleY(-1)');
+  el.style.transform = tr.join(' ');
+
+  const wMm = Math.max(1, (d.w || 0.1) * W);
+  const hMm = Math.max(1, (d.h || 0.02) * H);
+  const holder = el.querySelector('.shp-in');
+  if (holder) holder.innerHTML = buildShapeSvgMarkup(d, wMm, hMm);
+
+  const qb = el.querySelector('.tx-qbar');
+  if (qb) {
+    const mBtn = qb.querySelector('[data-sqact="mode"]');
+    if (mBtn) {
+      mBtn.style.display = d.shape === 'line' ? 'none' : '';
+      mBtn.textContent = (d.mode === 'stroke') ? 'Viền' : (d.mode === 'both' ? 'Đặc+Viền' : 'Đặc');
+      mBtn.classList.toggle('q-on', d.mode === 'stroke');
+    }
+    const uBtn = qb.querySelector('[data-sqact="under"]');
+    if (uBtn) uBtn.classList.toggle('q-on', !!d.under);
+  }
+}
+
+function createShapeDecoDom(d, idx, pg, isMain, isDecoSel, isMulti) {
+  const e = document.createElement('div');
+  e.className = 'dc shp' + (d.shape === 'line' ? ' is-line' : '') + (isDecoSel ? ' on' : '') + (isDecoSel && isMulti ? ' multi-sel' : '');
+  e.dataset.i = idx;
+  const holder = document.createElement('div');
+  holder.className = 'shp-in';
+  holder.style.cssText = 'width:100%;height:100%;pointer-events:none';
+  e.appendChild(holder);
+
+  if (isMain && !isMulti) {
+    const hd = document.createElement('div');
+    hd.className = 'tx-hd';
+    hd.innerHTML =
+      '<i data-th="nw" title="Kéo góc để thu phóng đồng tỷ lệ"></i>' +
+      '<i data-th="ne" title="Kéo góc để thu phóng đồng tỷ lệ"></i>' +
+      '<i data-th="se" title="Kéo góc để thu phóng đồng tỷ lệ"></i>' +
+      '<i data-th="sw" title="Kéo góc để thu phóng đồng tỷ lệ"></i>' +
+      '<i class="tx-side-h" data-th="n" title="Kéo cạnh trên để chỉnh chiều cao"></i>' +
+      '<i class="tx-side-h" data-th="s" title="Kéo cạnh dưới để chỉnh chiều cao"></i>' +
+      '<i class="tx-side-v" data-th="w" title="Kéo cạnh trái để chỉnh chiều dài / rộng"></i>' +
+      '<i class="tx-side-v" data-th="e" title="Kéo cạnh phải để chỉnh chiều dài / rộng"></i>' +
+      '<i class="rot" data-th="rot" title="Xoay hình khối / đường kẻ">↻</i>' +
+      '<i class="mov" data-th="mv" title="Kéo để di chuyển">✥</i>';
+    e.appendChild(hd);
+
+    const qb = document.createElement('div');
+    qb.className = 'tx-qbar';
+    const safeHex = /^#[0-9a-fA-F]{6}$/.test(d.c || '') ? d.c : '#d4af37';
+    qb.innerHTML =
+      QUICK_TXT_COLORS.map(c => '<i data-qc="' + c + '" style="background:' + c + '" title="Đổi màu: ' + c + '"></i>').join('') +
+      '<label title="Chọn màu bất kỳ"><input type="color" data-qcp="1" value="' + safeHex + '"></label>' +
+      '<span class="q-sep"></span>' +
+      '<button type="button" data-sqact="mode" title="Chuyển đổi Tô đặc / Viền rỗng / Đặc + Viền">Đặc</button>' +
+      '<button type="button" data-sqact="sw-" title="Giảm độ dày nét">Nét−</button>' +
+      '<button type="button" data-sqact="sw+" title="Tăng độ dày nét">Nét+</button>' +
+      '<span class="q-sep"></span>' +
+      '<button type="button" data-sqact="under" title="Đặt nằm dưới ảnh / trên ảnh">⬇ Nền</button>' +
+      '<button type="button" data-sqact="dup" title="Nhân đôi (Ctrl+D)">❐</button>';
+    e.appendChild(qb);
+  }
+  syncDecoDom(e, d, pg);
+  return e;
+}
+
+function applyColorToShape(d, color, coal = false) {
+  if (!d || !color) return;
+  if (coal) coalesce(); else pushHistory();
+  d.c = color;
+  setToolbarShapeColorIndicator(color);
+  requestStage();
+  syncPropPanels();
+  renderLayers();
+  renderThumbCur();
+  save();
+}
+
+function deleteSelectedShape() {
+  const pg = curPage();
+  if (!pg || !Array.isArray(pg.deco) || S.selDeco === null || !pg.deco[S.selDeco]) return;
+  pushHistory();
+  pg.deco.splice(S.selDeco, 1);
+  if (!pg.deco.length) pg.deco = null;
+  S.selDeco = null;
+  S.selDecoSet.clear();
+  renderAll();
+  save();
+  toast('Đã xóa hình khối khỏi trang.');
+}
+
+function handleShapeQbarDown(e, d, pg) {
+  const qc = e.target.closest('[data-qc]');
+  if (qc) {
+    e.preventDefault();
+    applyColorToShape(d, qc.dataset.qc, false);
+    return;
+  }
+  const sq = e.target.closest('[data-sqact]');
+  if (!sq) return;
+  e.preventDefault();
+  const act = sq.dataset.sqact;
+  if (act === 'dup') { duplicateSelection(); return; }
+  pushHistory();
+  if (act === 'mode' && d.shape !== 'line') {
+    const order = ['fill', 'stroke', 'both'];
+    d.mode = order[(order.indexOf(d.mode || 'fill') + 1) % order.length];
+  } else if (act === 'sw-') {
+    if (d.shape !== 'line' && (d.mode || 'fill') === 'fill') d.mode = 'stroke';
+    d.sw = clamp(+((d.sw || 1.2) - 0.4).toFixed(2), 0.2, 20);
+  } else if (act === 'sw+') {
+    if (d.shape !== 'line' && (d.mode || 'fill') === 'fill') d.mode = 'stroke';
+    d.sw = clamp(+((d.sw || 1.2) + 0.4).toFixed(2), 0.2, 20);
+    if (d.shape === 'line') {
+      const m = pg.margin || 0, H = Math.max(10, S.size.h - 2 * m);
+      if (d.h * H < d.sw * 2.2) d.h = clamp((d.sw * 2.5) / H, 0.015, 0.5);
+    }
+  } else if (act === 'under') {
+    d.under = !d.under;
+    toast(d.under ? 'Đã đưa hình khối xuống làm nền dưới ảnh.' : 'Đã đưa hình khối lên trên ảnh.');
+  }
+  renderStage();
+  syncPropPanels();
+  renderThumbCur();
+  save();
+}
+
+function resizeShapeInTransform(d, o, mode, dxMm, dyMm, W, H, sz, m, sd, xs, ys) {
+  const rad = (o.rot || 0) * Math.PI / 180;
+  const cosR = Math.cos(rad), sinR = Math.sin(rad);
+  const ldx = dxMm * cosR + dyMm * sinR;
+  const ldy = -dxMm * sinR + dyMm * cosR;
+  const cx0 = o.px + o.pw / 2, cy0 = o.py + o.ph / 2;
+  const isRotZero = Math.abs(o.rot || 0) < 0.5;
+  let vx = [], vy = [];
+
+  if (mode === 'e' || mode === 'w' || mode === 'n' || mode === 's') {
+    let newW = o.pw, newH = o.ph, newCx = cx0, newCy = cy0;
+    if (mode === 'e' || mode === 'w') {
+      newW = clamp(mode === 'e' ? (o.pw + ldx) : (o.pw - ldx), 4, sz.w * 1.5);
+      if (isRotZero) {
+        const edgeX = mode === 'e' ? (o.px + newW) : (o.px + o.pw - newW);
+        const snapD = sd([edgeX], xs);
+        if (snapD !== 0) newW = clamp(mode === 'e' ? (newW + snapD) : (newW - snapD), 4, sz.w * 1.5);
+      }
+      const dW = newW - o.pw;
+      newCx = cx0 + (mode === 'e' ? 1 : -1) * (dW / 2) * cosR;
+      newCy = cy0 + (mode === 'e' ? 1 : -1) * (dW / 2) * sinR;
+      if (isRotZero) vx = [mode === 'e' ? (newCx + newW / 2) : (newCx - newW / 2)];
+    } else {
+      const minH = d.shape === 'line' ? Math.max(4, (d.sw || 1.2) * 2) : 4;
+      newH = clamp(mode === 's' ? (o.ph + ldy) : (o.ph - ldy), minH, sz.h * 1.5);
+      if (isRotZero) {
+        const edgeY = mode === 's' ? (o.py + newH) : (o.py + o.ph - newH);
+        const snapD = sd([edgeY], ys);
+        if (snapD !== 0) newH = clamp(mode === 's' ? (newH + snapD) : (newH - snapD), minH, sz.h * 1.5);
+      }
+      const dH = newH - o.ph;
+      newCx = cx0 - (mode === 's' ? 1 : -1) * (dH / 2) * sinR;
+      newCy = cy0 + (mode === 's' ? 1 : -1) * (dH / 2) * cosR;
+      if (isRotZero) vy = [mode === 's' ? (newCy + newH / 2) : (newCy - newH / 2)];
+    }
+    d.w = clamp(newW / W, 0.01, 1.5);
+    d.h = clamp(newH / H, 0.01, 1.5);
+    d.x = (newCx - newW / 2 - m) / W;
+    d.y = (newCy - newH / 2 - m) / H;
+    return { vx, vy };
+  }
+
+  const scX = mode.includes('e') ? (o.pw + ldx) / Math.max(1, o.pw) : (o.pw - ldx) / Math.max(1, o.pw);
+  const scY = mode.includes('s') ? (o.ph + ldy) / Math.max(1, o.ph) : (o.ph - ldy) / Math.max(1, o.ph);
+  const scF = clamp(Math.max(scX, scY), 0.08, 6);
+  d.w = clamp(o.w * scF, 0.015, 1.5);
+  d.h = clamp(o.h * scF, 0.015, 1.5);
+  if (mode.includes('w')) d.x = o.x + (o.w - d.w);
+  if (mode.includes('n')) d.y = o.y + (o.h - d.h);
+  const rx0 = m + d.x * W, ry0 = m + d.y * H, rx1 = rx0 + d.w * W, ry1 = ry0 + d.h * H;
+  vx = [mode.includes('w') ? rx0 : rx1];
+  vy = [mode.includes('n') ? ry0 : ry1];
+  return { vx, vy };
+}
+
+function renderShapeOnCanvas(g, d, x, y, w, h, ppm) {
+  const kind = d.shape || 'rect';
+  const col = d.c || '#d4af37';
+  const mode = kind === 'line' ? 'stroke' : (d.mode || 'fill');
+  const swPx = Math.max(0.5, (d.sw || 1.2) * ppm);
+  const hasStroke = mode === 'stroke' || mode === 'both';
+  const hasFill = mode === 'fill' || mode === 'both';
+  const strokeCol = mode === 'both' ? (d.sc || '#1a1a1a') : col;
+  const dash = d.dash || 'solid';
+  const pad = hasStroke ? Math.min(swPx / 2, Math.min(w, h) * 0.35) : 0;
+
+  g.save();
+  if (d.op !== undefined && d.op < 1) g.globalAlpha = d.op;
+  g.translate(x + w / 2, y + h / 2);
+  if (d.rot) g.rotate(d.rot * Math.PI / 180);
+  if (d.fh || d.fv) g.scale(d.fh ? -1 : 1, d.fv ? -1 : 1);
+  g.translate(-w / 2, -h / 2);
+
+  g.lineWidth = swPx;
+  g.strokeStyle = strokeCol;
+  g.fillStyle = col;
+  if (dash === 'dashed') {
+    g.setLineDash([swPx * 3.2, swPx * 2.1]);
+    g.lineCap = 'butt';
+  } else if (dash === 'dotted') {
+    g.setLineDash([0.1, swPx * 2.2]);
+    g.lineCap = 'round';
+  } else {
+    g.setLineDash([]);
+    g.lineCap = kind === 'line' ? 'round' : 'butt';
+  }
+
+  if (kind === 'line') {
+    const x1 = Math.min(swPx / 2, w * 0.45);
+    const x2 = Math.max(x1 + 0.5, w - x1);
+    g.beginPath();
+    g.moveTo(x1, h / 2);
+    g.lineTo(x2, h / 2);
+    g.stroke();
+    g.restore();
+    return;
+  }
+
+  if (kind === 'circle') {
+    g.beginPath();
+    g.ellipse(w / 2, h / 2, Math.max(0.5, w / 2 - pad), Math.max(0.5, h / 2 - pad), 0, 0, Math.PI * 2);
+  } else if (kind === 'triangle') {
+    g.lineJoin = 'round';
+    g.beginPath();
+    g.moveTo(w / 2, pad);
+    g.lineTo(w - pad, h - pad);
+    g.lineTo(pad, h - pad);
+    g.closePath();
+  } else {
+    const rw = Math.max(1, w - 2 * pad), rh = Math.max(1, h - 2 * pad);
+    const radPx = clamp((d.rad || 0) * ppm, 0, Math.min(rw, rh) / 2);
+    buildRoundedPath(g, pad, pad, pad + rw, pad + rh, [radPx, radPx, radPx, radPx]);
+  }
+
+  if (hasFill) g.fill();
+  if (hasStroke) g.stroke();
+  g.restore();
+}
+
+function syncShapePropPanel(d) {
+  const sec = $('#shapeSec');
+  if (!sec || !d) return;
+  const isLine = d.shape === 'line';
+  const mode = isLine ? 'stroke' : (d.mode || 'fill');
+  $('#shSecTitle').textContent = SHAPE_NAMES[d.shape] || 'Hình khối';
+  $('#shTypeBar').querySelectorAll('[data-sht]').forEach(b => b.classList.toggle('on', b.dataset.sht === d.shape));
+  $('#shModeBar').hidden = isLine;
+  $('#shModeBar').querySelectorAll('[data-shm]').forEach(b => b.classList.toggle('on', b.dataset.shm === mode));
+
+  const curCol = d.c || '#d4af37';
+  $('#shSw').querySelectorAll('i').forEach(i => i.classList.toggle('on', i.dataset.c.toLowerCase() === String(curCol).toLowerCase()));
+  const cp = $('#cShCol'); if (cp && /^#[0-9a-fA-F]{6}$/.test(curCol)) cp.value = curCol;
+  setToolbarShapeColorIndicator(curCol);
+  const hx = $('#shHex'); if (hx && document.activeElement !== hx) hx.value = curCol;
+
+  const showStrokeOpts = isLine || mode === 'stroke' || mode === 'both';
+  $('#shSwRow').hidden = !showStrokeOpts;
+  $('#shDashBar').hidden = !showStrokeOpts;
+  $('#shBorderColRow').hidden = (isLine || mode !== 'both');
+  if (mode === 'both') {
+    const sc = d.sc || '#1a1a1a';
+    $('#cShStroke').value = /^#[0-9a-fA-F]{6}$/.test(sc) ? sc : '#1a1a1a';
+    $('#vShStroke').textContent = sc.toUpperCase();
+  }
+
+  const swVal = +(d.sw || 1.2);
+  $('#rShSw').value = swVal; $('#vShSw').textContent = swVal + ' mm';
+  $('#shDashBar').querySelectorAll('[data-shd]').forEach(b => b.classList.toggle('on', (d.dash || 'solid') === b.dataset.shd));
+
+  $('#shRadRow').hidden = d.shape !== 'rect';
+  const radVal = +(d.rad || 0);
+  $('#rShRad').value = radVal; $('#vShRad').textContent = radVal + ' mm';
+
+  const wPct = clamp(Math.round((d.w || 0.2) * 100), 1, 100);
+  const hPct = clamp(Math.round((d.h || 0.2) * 100), 1, 100);
+  $('#rShW').value = wPct; $('#vShW').textContent = wPct + '%';
+  $('#shHRow').hidden = isLine;
+  $('#rShH').value = hPct; $('#vShH').textContent = hPct + '%';
+
+  const opPct = Math.round((d.op ?? 1) * 100);
+  $('#rShOp').value = opPct; $('#vShOp').textContent = opPct + '%';
+  const rot = d.rot || 0;
+  $('#rShRot').value = rot; $('#vShRot').textContent = rot + '°';
+  $('#cShUnder').checked = !!d.under;
+}
+
+(function initShapeTools() {
+  const shSw = $('#shSw');
+  if (shSw) {
+    shSw.innerHTML = TXT_SWATCH.map(c => '<i data-c="' + c + '" style="background:' + c + '" title="' + c + '"></i>').join('') +
+      '<input type="color" id="cShCol" title="Chọn màu bất kỳ">' +
+      '<input type="text" id="shHex" class="in hex-in" maxlength="7" placeholder="#D4AF37" title="Nhập mã màu Hex">';
+  }
+
+  document.querySelectorAll('[data-addsh]').forEach(btn => {
+    btn.addEventListener('click', () => addShapeToPage(btn.dataset.addsh));
+    btn.addEventListener('dragstart', e => {
+      e.dataTransfer.setData('application/x-album-shape', btn.dataset.addsh);
+      e.dataTransfer.setData('text/plain', btn.dataset.addsh);
+      e.dataTransfer.effectAllowed = 'copy';
+    });
+  });
+
+  const applyToolbarColorChoice = (col, coal = false) => {
+    setToolbarShapeColorIndicator(col);
+    const pg = curPage();
+    if (!pg || !Array.isArray(pg.deco)) return;
+    const selInfo = getValidSelection(pg);
+    const shapeIdxs = selInfo.decoIndices.filter(i => pg.deco[i] && pg.deco[i].t === 'sh');
+    if (shapeIdxs.length) {
+      if (coal) coalesce(); else pushHistory();
+      shapeIdxs.forEach(i => { pg.deco[i].c = col; });
+      requestStage(); syncPropPanels(); renderLayers(); renderThumbCur(); save();
+    } else if (S.selDeco !== null && pg.deco[S.selDeco] && pg.deco[S.selDeco].t === 't') {
+      applyColorToTextBox(pg.deco[S.selDeco], col, coal);
+    }
+  };
+
+  const tbColor = $('#tbShapeColor');
+  if (tbColor) {
+    tbColor.addEventListener('input', e => applyToolbarColorChoice(e.target.value, true));
+  }
+  const tbQuickSw = $('#tbShapeQuickSw');
+  if (tbQuickSw) {
+    tbQuickSw.addEventListener('click', e => {
+      const sw = e.target.closest('[data-tbsc]');
+      if (sw) applyToolbarColorChoice(sw.dataset.tbsc, false);
+    });
+  }
+
+  const updSh = (fn, coal = true) => {
+    const pg = curPage(), d = pg && pg.deco && S.selDeco !== null ? pg.deco[S.selDeco] : null;
+    if (!d || d.t !== 'sh') return;
+    if (coal) coalesce(); else pushHistory();
+    fn(d, pg);
+    requestStage(); syncPropPanels(); renderLayers(); renderThumbCur(); save();
+  };
+
+  if ($('#bDelShapeObj')) $('#bDelShapeObj').onclick = deleteSelectedShape;
+  if ($('#shTypeBar')) $('#shTypeBar').onclick = e => {
+    const b = e.target.closest('[data-sht]'); if (!b) return;
+    updSh((d, pg) => {
+      const next = b.dataset.sht;
+      d.shape = next;
+      d.name = SHAPE_NAMES[next] || 'Hình khối';
+      const m = pg.margin || 0, W = Math.max(10, S.size.w - 2 * m), H = Math.max(10, S.size.h - 2 * m);
+      if (next === 'line') {
+        d.mode = 'stroke';
+        d.h = clamp(Math.max(8, (d.sw || 1.2) * 2.5) / H, 0.015, 0.3);
+      } else if (d.h * H < 12) {
+        const wMm = d.w * W;
+        d.h = clamp((next === 'triangle' ? wMm * 0.866 : wMm) / H, 0.04, 1.0);
+      }
+    }, false);
+  };
+  if ($('#shModeBar')) $('#shModeBar').onclick = e => {
+    const b = e.target.closest('[data-shm]'); if (!b) return;
+    updSh(d => { d.mode = b.dataset.shm; }, false);
+  };
+  if (shSw) shSw.onclick = e => {
+    const i = e.target.closest('i'); if (!i) return;
+    const pg = curPage(), d = pg && pg.deco && S.selDeco !== null ? pg.deco[S.selDeco] : null;
+    if (d && d.t === 'sh') applyColorToShape(d, i.dataset.c, false);
+  };
+  if ($('#cShCol')) $('#cShCol').oninput = e => {
+    const pg = curPage(), d = pg && pg.deco && S.selDeco !== null ? pg.deco[S.selDeco] : null;
+    if (d && d.t === 'sh') applyColorToShape(d, e.target.value, true);
+  };
+  if ($('#shHex')) $('#shHex').oninput = e => {
+    let v = e.target.value.trim();
+    if (v && !v.startsWith('#')) v = '#' + v;
+    if (/^#[0-9a-fA-F]{6}$/.test(v)) {
+      const pg = curPage(), d = pg && pg.deco && S.selDeco !== null ? pg.deco[S.selDeco] : null;
+      if (d && d.t === 'sh') applyColorToShape(d, v, true);
+    }
+  };
+  if ($('#cShStroke')) $('#cShStroke').oninput = e => updSh(d => { d.sc = e.target.value; }, true);
+  if ($('#rShSw')) $('#rShSw').oninput = e => updSh((d, pg) => {
+    d.sw = +e.target.value;
+    if (d.shape === 'line') {
+      const m = pg.margin || 0, H = Math.max(10, S.size.h - 2 * m);
+      if (d.h * H < d.sw * 2.2) d.h = clamp((d.sw * 2.5) / H, 0.015, 0.5);
+    }
+  }, true);
+  if ($('#shDashBar')) $('#shDashBar').onclick = e => {
+    const b = e.target.closest('[data-shd]'); if (!b) return;
+    updSh(d => { d.dash = b.dataset.shd; }, false);
+  };
+  if ($('#rShRad')) $('#rShRad').oninput = e => updSh(d => { d.rad = +e.target.value; }, true);
+  if ($('#rShW')) $('#rShW').oninput = e => updSh(d => {
+    const cx = d.x + d.w / 2;
+    d.w = +e.target.value / 100;
+    d.x = cx - d.w / 2;
+  }, true);
+  if ($('#rShH')) $('#rShH').oninput = e => updSh(d => {
+    const cy = d.y + d.h / 2;
+    d.h = +e.target.value / 100;
+    d.y = cy - d.h / 2;
+  }, true);
+  if ($('#rShOp')) $('#rShOp').oninput = e => updSh(d => { d.op = +e.target.value / 100; }, true);
+  if ($('#rShRot')) $('#rShRot').oninput = e => updSh(d => { d.rot = +e.target.value; }, true);
+  if ($('#cShUnder')) $('#cShUnder').onchange = e => updSh(d => { d.under = e.target.checked; }, false);
+  if ($('#bShDup')) $('#bShDup').onclick = () => duplicateSelection();
+  if ($('#bShCenter')) $('#bShCenter').onclick = () => updSh(d => { d.x = 0.5 - d.w / 2; d.y = 0.5 - d.h / 2; }, false);
+  if ($('#bShFlipH')) $('#bShFlipH').onclick = () => updSh(d => { d.fh = !d.fh; }, false);
+  if ($('#bShFlipV')) $('#bShFlipV').onclick = () => updSh(d => { d.fv = !d.fv; }, false);
+})();
 
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', init);
