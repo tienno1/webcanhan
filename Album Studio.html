@@ -1071,7 +1071,7 @@ dialog .act{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
           <i data-tbsc="#9e7b4f" style="background:#9e7b4f" title="Màu nâu đồng"></i>
           <i data-tbsc="#e06c88" style="background:#e06c88" title="Màu hồng cưới"></i>
           <span class="tb-sh-cur" id="tbShapeCurDot" style="background:#d4af37" title="Màu hình khối đang chọn"></span>
-          <label class="tb-sh-col" id="tbShapeColorWrap" title="Chọn màu bất kỳ cho hình khối / đường kẻ">
+          <label class="tb-sh-col" id="tbShapeColorWrap" title="Chọn màu bất kỳ cho hình khối, chữ hoặc chữ/họa tiết SVG đang chọn">
             <input type="color" id="tbShapeColor" value="#d4af37">
           </label>
         </span>
@@ -1217,9 +1217,26 @@ dialog .act{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
       <label class="chk" style="margin-top:4px"><input type="checkbox" id="cShUnder"> Đặt làm nền nằm dưới khung ảnh</label>
     </section>
 
-    <!-- Bảng thuộc tính Hình thiết kế PNG / JPG tự do -->
+    <!-- Bảng thuộc tính Chữ thiết kế / Họa tiết SVG / PNG & JPG tự do -->
     <section id="gfxSec" hidden>
-      <h4><span>Hình thiết kế PNG/JPG</span><button class="lnk danger" id="bDelGfxObj">Xóa</button></h4>
+      <h4><span id="gfxSecTitle">Chữ / Hình thiết kế</span><button class="lnk danger" id="bDelGfxObj">Xóa</button></h4>
+      <div class="mut" style="font-size:11px;margin-top:2px;display:flex;align-items:center;justify-content:space-between">
+        <span id="gColLabel">Màu sắc (bảng màu nhanh &amp; mã màu)</span>
+        <button type="button" class="lnk" id="bGfxResetCol" title="Trả về màu gốc ban đầu" style="font-size:10.5px;padding:1px 4px">↺ Màu gốc</button>
+      </div>
+      <div class="sw" id="gSw"></div>
+      <div class="rg" id="gStrokeRow" hidden>
+        <span id="gStrokeLabel">Màu viền</span>
+        <div style="display:flex;align-items:center;gap:6px">
+          <input type="color" id="cGfxStroke" value="#1a1a1a" style="width:28px;height:22px;border:0;background:none;padding:0;cursor:pointer">
+          <button type="button" class="lnk" id="bGfxResetStroke" title="Đặt viền/phụ theo màu chính" style="font-size:10px">Đồng bộ</button>
+        </div>
+        <span id="vGfxStroke" style="font-family:monospace">#1A1A1A</span>
+      </div>
+      <div class="fmt-bar" id="gRecolorModeBar" hidden title="Chế độ đổi màu cho ảnh PNG / JPG tải lên">
+        <button type="button" data-grm="solid" title="Phủ đặc toàn bộ vùng hình (hợp logo, chữ ký PNG nền trong suốt)">Phủ đơn sắc</button>
+        <button type="button" data-grm="tint" title="Nhuộm màu giữ sáng tối gốc (hợp vệt cọ, ảnh màu)">Nhuộm giữ tông</button>
+      </div>
       <div class="btns">
         <button class="btn sm primary wide" id="bCropGfxObj">✂ Crop hình thiết kế</button>
       </div>
@@ -1262,6 +1279,14 @@ dialog .act{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
       </div>
       <div class="mut" style="font-size:11px;margin-top:2px">Màu chữ (bảng màu nhanh &amp; mã màu)</div>
       <div class="sw" id="tSw"></div>
+      <div class="rg" id="tRuleColRow" hidden>
+        <span>Đường kẻ</span>
+        <div style="display:flex;align-items:center;gap:6px">
+          <input type="color" id="cTxtRule" value="#c5a059" style="width:28px;height:22px;border:0;background:none;padding:0;cursor:pointer">
+          <button type="button" class="lnk" id="bTxtRuleSync" title="Đặt đường kẻ cùng màu chữ" style="font-size:10px">Theo chữ</button>
+        </div>
+        <span id="vTxtRule" style="font-family:monospace">#C5A059</span>
+      </div>
       <div class="fmt-bar" id="tStyleBar">
         <button type="button" data-st="b" title="In đậm"><b>B</b></button>
         <button type="button" data-st="i" title="In nghiêng"><i>I</i></button>
@@ -1325,6 +1350,10 @@ dialog .act{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
         </div>
       </div>
       <div class="rg" id="zoomRow"><span>Thu phóng</span><input type="range" id="rZoom" min="100" max="400" step="1"><span id="vZoom">100%</span></div>
+      <div id="multiColBox" style="display:none;margin-bottom:8px">
+        <div class="mut" style="font-size:11px;margin-bottom:2px">Đổi màu tất cả chữ / hình / SVG đang chọn</div>
+        <div class="sw" id="multiSw" style="margin:4px 0"></div>
+      </div>
       <div class="btns g3" id="multiGrpAct" style="display:none">
         <button type="button" class="btn sm" id="bGrpShrink" title="Thu nhỏ tất cả đối tượng đang chọn (-10%)">− Thu nhỏ</button>
         <button type="button" class="btn sm" id="bGrpGrow" title="Phóng to tất cả đối tượng đang chọn (+10%)">+ Phóng to</button>
@@ -4950,6 +4979,7 @@ const S = {
   photos: {}, rate: {}, urls: {}, order: [],
   userGfx: [],
   gfxUrls: {},
+  gfxSvgText: {},
   sel: null, selSet: new Set(), selDeco: null, selDecoSet: new Set(), previewDeco: null, panId: null, ts: new Set(),
   clip: null, // Bộ nhớ tạm Copy/Paste { kind: 'deco'|'photo', data, photoId, z, x, y, srcPageId }
   zoom: 1, // Mức thu phóng vùng làm việc (1 = 100% vừa màn hình)
@@ -7536,6 +7566,339 @@ function getGfxMetaById(gid) {
   return BUILTIN_GFX.find(x => x.id === gid) || null;
 }
 
+const _gfxTintCache = new Map();
+const _gfxTintInflight = new Map();
+const _gfxMetaCache = new Map();
+
+function normalizeHex6(col) {
+  const s = String(col || '').trim();
+  const m6 = s.match(/^#([0-9a-fA-F]{6})$/);
+  if (m6) return '#' + m6[1].toLowerCase();
+  const m3 = s.match(/^#([0-9a-fA-F]{3})$/);
+  if (m3) return '#' + (m3[1][0] + m3[1][0] + m3[1][1] + m3[1][1] + m3[1][2] + m3[1][2]).toLowerCase();
+  return null;
+}
+
+function hexToHslObj(hex) {
+  const n = normalizeHex6(hex);
+  if (!n) return null;
+  const r = parseInt(n.slice(1, 3), 16) / 255;
+  const g = parseInt(n.slice(3, 5), 16) / 255;
+  const b = parseInt(n.slice(5, 7), 16) / 255;
+  const mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+  let h = 0, s = 0, l = (mx + mn) / 2;
+  const d = mx - mn;
+  if (d > 0) {
+    s = l > 0.5 ? d / (2 - mx - mn) : d / (mx + mn);
+    if (mx === r) h = ((g - b) / d + (g < b ? 6 : 0)) / 6;
+    else if (mx === g) h = ((b - r) / d + 2) / 6;
+    else h = ((r - g) / d + 4) / 6;
+  }
+  return { h, s, l };
+}
+
+function hslObjToHex(h, s, l) {
+  const hue2rgb = (p, q, t) => {
+    if (t < 0) t += 1;
+    if (t > 1) t -= 1;
+    if (t < 1 / 6) return p + (q - p) * 6 * t;
+    if (t < 1 / 2) return q;
+    if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6;
+    return p;
+  };
+  const ll = clamp(l, 0, 1), ss = clamp(s, 0, 1);
+  let r, g, b;
+  if (ss === 0) { r = g = b = ll; }
+  else {
+    const q = ll < 0.5 ? ll * (1 + ss) : ll + ss - ll * ss;
+    const p = 2 * ll - q;
+    r = hue2rgb(p, q, h + 1 / 3);
+    g = hue2rgb(p, q, h);
+    b = hue2rgb(p, q, h - 1 / 3);
+  }
+  return '#' + [r, g, b].map(v => clamp(Math.round(v * 255), 0, 255).toString(16).padStart(2, '0')).join('');
+}
+
+function shiftHexLightness(targetHex, deltaL) {
+  const hsl = hexToHslObj(targetHex);
+  if (!hsl) return targetHex;
+  // Giữ tương phản sáng-tối mượt ngay cả khi target là trắng/đen
+  let nextL = hsl.l + deltaL;
+  if (hsl.l >= 0.96 && deltaL < 0) nextL = 0.96 + deltaL * 0.85;
+  else if (hsl.l <= 0.04 && deltaL > 0) nextL = 0.04 + deltaL * 0.85;
+  return hslObjToHex(hsl.h, hsl.s, clamp(nextL, 0.02, 0.98));
+}
+
+function getRawSvgTextById(gid) {
+  if (!gid) return null;
+  if (S.gfxSvgText && S.gfxSvgText[gid]) return S.gfxSvgText[gid];
+  const src = getGfxSrcById(gid);
+  if (!src) return null;
+  if (src.startsWith('data:image/svg+xml')) {
+    const comma = src.indexOf(',');
+    if (comma >= 0) {
+      const meta = src.slice(0, comma);
+      const body = src.slice(comma + 1);
+      try {
+        return /;base64/i.test(meta) ? atob(body) : decodeURIComponent(body);
+      } catch (e) {
+        return null;
+      }
+    }
+  }
+  return null;
+}
+
+function inspectSvgColors(gid) {
+  if (_gfxMetaCache.has(gid)) return _gfxMetaCache.get(gid);
+  const svg = getRawSvgTextById(gid);
+  if (!svg) return { isSvg: false, hasFill: false, hasStroke: false, hasGrad: false, hasBoth: false, primary: '#1a1a1a', secondary: '#1a1a1a' };
+  const fillVals = [];
+  const strokeVals = [];
+  const stopVals = [];
+  const reAttr = /\b(fill|stroke|stop-color)\s*=\s*(['"])([^'"]+)\2/gi;
+  let m;
+  while ((m = reAttr.exec(svg)) !== null) {
+    const attr = m[1].toLowerCase();
+    const val = m[3].trim();
+    if (!val || val === 'none' || val === 'transparent' || /^url\(/i.test(val)) continue;
+    const h = normalizeHex6(val);
+    if (!h) continue;
+    if (attr === 'fill') fillVals.push(h);
+    else if (attr === 'stroke') strokeVals.push(h);
+    else if (attr === 'stop-color') stopVals.push(h);
+  }
+  const reCss = /(?:^|[;\s"'])(fill|stroke|stop-color)\s*:\s*([^;"']+)/gi;
+  while ((m = reCss.exec(svg)) !== null) {
+    const attr = m[1].toLowerCase();
+    const val = m[2].trim();
+    if (!val || val === 'none' || val === 'transparent' || /^url\(/i.test(val)) continue;
+    const h = normalizeHex6(val);
+    if (!h) continue;
+    if (attr === 'fill') fillVals.push(h);
+    else if (attr === 'stroke') strokeVals.push(h);
+    else if (attr === 'stop-color') stopVals.push(h);
+  }
+  const hasFill = fillVals.length > 0;
+  const hasStroke = strokeVals.length > 0;
+  const hasGrad = stopVals.length > 0;
+  const primary = hasFill ? fillVals[0] : (hasGrad ? stopVals[Math.floor(stopVals.length / 2)] : (hasStroke ? strokeVals[0] : '#1a1a1a'));
+  const secondary = hasStroke ? strokeVals[0] : primary;
+  const info = { isSvg: true, hasFill, hasStroke, hasGrad, hasBoth: hasFill && hasStroke, primary, secondary };
+  if (BUILTIN_GFX.some(x => x.id === gid)) _gfxMetaCache.set(gid, info);
+  return info;
+}
+
+function recolorSvgText(svg, primaryColor, strokeColor = null) {
+  const mainHex = normalizeHex6(primaryColor);
+  const secHex = normalizeHex6(strokeColor);
+  if (!mainHex && !secHex) return svg;
+
+  // Đo độ sáng trung bình của gradient stop (nếu có) để giữ hiệu ứng 3D ánh kim
+  const stopLs = [];
+  if (mainHex) {
+    const reStop = /\bstop-color\s*=\s*(['"])([^'"]+)\1/gi;
+    let sm;
+    while ((sm = reStop.exec(svg)) !== null) {
+      const h = hexToHslObj(sm[2]);
+      if (h) stopLs.push(h.l);
+    }
+  }
+  const avgStopL = stopLs.length ? (stopLs.reduce((a, b) => a + b, 0) / stopLs.length) : 0.5;
+
+  // Đo các màu fill khác nhau (không tính thẻ <text>) để giữ sắc độ nhiều lớp cho vệt cọ
+  const shapeFillLs = [];
+  if (mainHex) {
+    const noTextSvg = svg.replace(/<text\b[\s\S]*?<\/text>/gi, '');
+    const reSF = /\bfill\s*=\s*(['"])([^'"]+)\1/gi;
+    let fm;
+    while ((fm = reSF.exec(noTextSvg)) !== null) {
+      const h = hexToHslObj(fm[2]);
+      if (h) shapeFillLs.push(h.l);
+    }
+  }
+  const uniqueFillCount = new Set(shapeFillLs.map(v => v.toFixed(2))).size;
+  const avgFillL = shapeFillLs.length ? (shapeFillLs.reduce((a, b) => a + b, 0) / shapeFillLs.length) : 0.5;
+
+  // Thay thuộc tính màu (giữ nguyên flood-color để bóng đổ vẫn tự nhiên)
+  const mapAttrColor = (attr, rawVal, inTextTag) => {
+    const val = rawVal.trim();
+    if (!val || val === 'none' || val === 'transparent' || /^url\(/i.test(val)) return rawVal;
+    const origHex = normalizeHex6(val);
+    if (attr === 'stop-color') {
+      if (!mainHex) return rawVal;
+      if (!origHex) return mainHex;
+      const origHsl = hexToHslObj(origHex);
+      const delta = clamp((origHsl.l - avgStopL) * 0.9, -0.26, 0.26);
+      return shiftHexLightness(mainHex, delta);
+    }
+    if (attr === 'stroke') {
+      if (secHex) return secHex;
+      if (!mainHex) return rawVal;
+      // Nếu SVG có cả nền fill và viền stroke khác màu (thẻ postcard / băng dính), giữ độ tương phản viền tinh tế
+      if (shapeFillLs.length > 0 && origHex && !inTextTag) {
+        const origHsl = hexToHslObj(origHex);
+        const diffL = origHsl.l - avgFillL;
+        if (Math.abs(diffL) >= 0.04) return shiftHexLightness(mainHex, clamp(diffL * 0.95, -0.22, 0.22));
+      }
+      return mainHex;
+    }
+    if (attr === 'fill') {
+      if (!mainHex) return rawVal;
+      if (inTextTag || uniqueFillCount <= 1 || !origHex) return mainHex;
+      const origHsl = hexToHslObj(origHex);
+      const delta = clamp((origHsl.l - avgFillL) * 0.9, -0.18, 0.18);
+      return shiftHexLightness(mainHex, delta);
+    }
+    return rawVal;
+  };
+
+  // Xử lý từng thẻ để biết chính xác có nằm trong <text> hay không và tránh đụng flood-color
+  const out = svg.replace(/<([a-zA-Z0-9:-]+)([^>]*)>/g, (full, tagName, attrs) => {
+    const tLow = tagName.toLowerCase();
+    const isTextTag = (tLow === 'text' || tLow === 'tspan');
+    let nextAttrs = attrs.replace(/\b(fill|stroke|stop-color)\s*=\s*(['"])([^'"]+)\2/gi, (m, a, q, v) => {
+      return a + '=' + q + mapAttrColor(a.toLowerCase(), v, isTextTag) + q;
+    });
+    nextAttrs = nextAttrs.replace(/\bstyle\s*=\s*(['"])([^'"]+)\1/gi, (m, q, st) => {
+      const nextSt = st.replace(/(^|;)\s*(fill|stroke|stop-color)\s*:\s*([^;]+)/gi, (sm, sep, a, v) => {
+        return sep + a + ':' + mapAttrColor(a.toLowerCase(), v, isTextTag);
+      });
+      return 'style=' + q + nextSt + q;
+    });
+    return '<' + tagName + nextAttrs + '>';
+  });
+  return out;
+}
+
+function getGfxDisplaySrc(d) {
+  if (!d) return '';
+  const rawSrc = getGfxSrcById(d.gid);
+  if (!rawSrc) return '';
+  const cHex = normalizeHex6(d.c);
+  const scHex = normalizeHex6(d.sc);
+  if (!cHex && !scHex) return rawSrc;
+
+  const svgText = getRawSvgTextById(d.gid);
+  if (svgText) {
+    const key = 'svg|' + d.gid + '|' + (cHex || '') + '|' + (scHex || '');
+    if (_gfxTintCache.has(key)) return _gfxTintCache.get(key);
+    const recolored = svgToDataUrl(recolorSvgText(svgText, cHex, scHex));
+    if (_gfxTintCache.size > 90) _gfxTintCache.delete(_gfxTintCache.keys().next().value);
+    _gfxTintCache.set(key, recolored);
+    return recolored;
+  }
+
+  // Ảnh raster PNG/JPG/WebP: trả về bản cache nếu đã nhuộm xong, nếu chưa thì dùng tạm rawSrc và chạy async
+  if (!cHex) return rawSrc;
+  const mode = d.recolorMode === 'tint' ? 'tint' : 'solid';
+  const rKey = 'rst|' + rawSrc + '|' + cHex + '|' + mode;
+  return _gfxTintCache.get(rKey) || rawSrc;
+}
+
+function renderRasterTintToDataUrl(rawSrc, color, mode = 'solid') {
+  const cHex = normalizeHex6(color);
+  if (!rawSrc || !cHex) return Promise.resolve(rawSrc);
+  const rKey = 'rst|' + rawSrc + '|' + cHex + '|' + mode;
+  if (_gfxTintCache.has(rKey)) return Promise.resolve(_gfxTintCache.get(rKey));
+  if (_gfxTintInflight.has(rKey)) return _gfxTintInflight.get(rKey);
+
+  const p = loadImageElement(rawSrc).then(im => {
+    _gfxTintInflight.delete(rKey);
+    if (!im) return rawSrc;
+    const w = Math.max(1, im.naturalWidth || im.width || 200);
+    const h = Math.max(1, im.naturalHeight || im.height || 200);
+    const cv = document.createElement('canvas');
+    cv.width = w; cv.height = h;
+    const g = cv.getContext('2d');
+    if (mode === 'tint') {
+      g.drawImage(im, 0, 0, w, h);
+      g.globalCompositeOperation = 'multiply';
+      g.fillStyle = cHex;
+      g.fillRect(0, 0, w, h);
+      g.globalCompositeOperation = 'destination-in';
+      g.drawImage(im, 0, 0, w, h);
+    } else {
+      g.drawImage(im, 0, 0, w, h);
+      g.globalCompositeOperation = 'source-in';
+      g.fillStyle = cHex;
+      g.fillRect(0, 0, w, h);
+    }
+    const url = cv.toDataURL('image/png');
+    if (_gfxTintCache.size > 90) _gfxTintCache.delete(_gfxTintCache.keys().next().value);
+    _gfxTintCache.set(rKey, url);
+    return url;
+  }).catch(() => {
+    _gfxTintInflight.delete(rKey);
+    return rawSrc;
+  });
+  _gfxTintInflight.set(rKey, p);
+  return p;
+}
+
+async function getGfxRenderSrcAsync(d) {
+  if (!d) return '';
+  const rawSrc = getGfxSrcById(d.gid);
+  if (!rawSrc) return '';
+  const cHex = normalizeHex6(d.c);
+  const scHex = normalizeHex6(d.sc);
+  if (!cHex && !scHex) return rawSrc;
+  if (getRawSvgTextById(d.gid)) return getGfxDisplaySrc(d);
+  if (!cHex) return rawSrc;
+  return await renderRasterTintToDataUrl(rawSrc, cHex, d.recolorMode === 'tint' ? 'tint' : 'solid');
+}
+
+function applyColorToGfx(d, color, coal = false) {
+  if (!d || d.t !== 'g') return;
+  if (coal) coalesce(); else pushHistory();
+  d.c = color || null;
+  if (d.c) setToolbarShapeColorIndicator(d.c);
+  requestStage(); syncPropPanels(); renderLayers(); renderThumbCur(); save();
+}
+
+function applyStrokeColorToGfx(d, color, coal = false) {
+  if (!d || d.t !== 'g') return;
+  if (coal) coalesce(); else pushHistory();
+  d.sc = color || null;
+  requestStage(); syncPropPanels(); renderLayers(); renderThumbCur(); save();
+}
+
+function applyRuleColorToTextBox(d, color, coal = false) {
+  if (!d || d.t !== 't' || !Array.isArray(d.runs)) return;
+  if (coal) coalesce(); else pushHistory();
+  d.frameColor = color;
+  d.runs.forEach(r => { if (r.rule && r.rule !== 'none') r.ruleColor = color; });
+  requestStage(); syncPropPanels(); renderThumbCur(); save();
+}
+
+function applyColorToMultiSelection(color, coal = false) {
+  const pg = curPage();
+  if (!pg || !Array.isArray(pg.deco) || !color) return;
+  const selInfo = getValidSelection(pg);
+  if (!selInfo.decoIndices.length) return;
+  if (coal) coalesce(); else pushHistory();
+  setToolbarShapeColorIndicator(color);
+  selInfo.decoIndices.forEach(idx => {
+    const d = pg.deco[idx];
+    if (!d || d.lock) return;
+    if (d.t === 'sh') {
+      d.c = color;
+    } else if (d.t === 'g') {
+      d.c = color;
+    } else if (d.t === 't') {
+      d.c = color;
+      if (Array.isArray(d.runs) && d.runs.length) {
+        d.runs.forEach(r => {
+          r.c = color;
+          if (r.rule && r.rule !== 'none') r.ruleColor = color;
+        });
+        d.frameColor = color;
+      }
+    }
+  });
+  requestStage(); syncPropPanels(); renderLayers(); renderThumbCur(); save();
+}
+
 function addGfxToPage(gid, pos) {
   const pg = curPage();
   if (!pg) return;
@@ -7591,10 +7954,15 @@ function getActiveRun(d) {
 function applyColorToTextBox(d, color, coal = false) {
   if (!d || !color) return;
   if (coal) coalesce(); else pushHistory();
+  setToolbarShapeColorIndicator(color);
   if (Array.isArray(d.runs) && d.runs.length) {
     if (activeRunIdx < 0) {
       d.c = color;
-      d.runs.forEach(r => { r.c = color; });
+      d.frameColor = color;
+      d.runs.forEach(r => {
+        r.c = color;
+        if (r.rule && r.rule !== 'none') r.ruleColor = color;
+      });
     } else {
       const r = getActiveRun(d);
       if (r) r.c = color;
@@ -8067,8 +8435,34 @@ function syncDecoDom(el, d, pg) {
     el.style.transform = tr.join(' ');
     const img = el.querySelector('img');
     if (img) {
-      const src = getGfxSrcById(d.gid);
-      if (img.dataset.s !== src) { img.dataset.s = src; img.src = src; }
+      const dispSrc = getGfxDisplaySrc(d);
+      if (img.dataset.s !== dispSrc) { img.dataset.s = dispSrc; img.src = dispSrc; }
+      const rawSrc = getGfxSrcById(d.gid);
+      const cHex = normalizeHex6(d.c);
+      if (cHex && rawSrc && !getRawSvgTextById(d.gid)) {
+        const mode = d.recolorMode === 'tint' ? 'tint' : 'solid';
+        const rKey = 'rst|' + rawSrc + '|' + cHex + '|' + mode;
+        img.dataset.reqKey = rKey;
+        if (!_gfxTintCache.has(rKey)) {
+          renderRasterTintToDataUrl(rawSrc, cHex, mode).then(tintedUrl => {
+            if (img.dataset.reqKey === rKey && tintedUrl && img.dataset.s !== tintedUrl) {
+              img.dataset.s = tintedUrl;
+              img.src = tintedUrl;
+            }
+          });
+        }
+      } else {
+        delete img.dataset.reqKey;
+      }
+    }
+    const qb = el.querySelector('.tx-qbar');
+    if (qb) {
+      const cp = qb.querySelector('[data-qcp]');
+      const info = inspectSvgColors(d.gid);
+      const curCol = normalizeHex6(d.c) || info.primary || '#1a1a1a';
+      if (cp && document.activeElement !== cp) cp.value = curCol;
+      const rstBtn = qb.querySelector('[data-gqact="resetc"]');
+      if (rstBtn) rstBtn.style.opacity = (d.c || d.sc) ? '1' : '0.4';
     }
     return;
   }
@@ -8324,9 +8718,14 @@ function addDeco(host, pg) {
 
           const qb = document.createElement('div');
           qb.className = 'tx-qbar';
+          const gInfo = inspectSvgColors(d.gid);
+          const gCurCol = normalizeHex6(d.c) || gInfo.primary || '#1a1a1a';
           qb.innerHTML =
-            '<button type="button" data-gqact="crop" title="Cắt (Crop) vùng hình thiết kế">✂ Crop hình</button>' +
+            QUICK_TXT_COLORS.map(c => '<i data-qc="' + c + '" style="background:' + c + '" title="Đổi màu: ' + c + '"></i>').join('') +
+            '<label title="Chọn màu bất kỳ"><input type="color" data-qcp="1" value="' + gCurCol + '"></label>' +
+            '<button type="button" data-gqact="resetc" title="Trả về màu gốc">↺</button>' +
             '<span class="q-sep"></span>' +
+            '<button type="button" data-gqact="crop" title="Cắt (Crop) vùng hình thiết kế">✂ Crop</button>' +
             '<button type="button" data-gqact="flip" title="Lật ngang">⇄</button>' +
             '<button type="button" data-gqact="dup" title="Nhân đôi (Ctrl+D)">❐</button>';
           e.appendChild(qb);
@@ -9145,12 +9544,18 @@ function syncSel() {
     $('#bRs').style.display = 'none';
     $('#bRm').style.display = 'none';
     if (multiGrpAct) multiGrpAct.style.display = 'grid';
+    const mcb = $('#multiColBox');
+    if (mcb) {
+      const hasColorable = selInfo.decoIndices.some(i => pg.deco && pg.deco[i] && (pg.deco[i].t === 't' || pg.deco[i].t === 'g' || pg.deco[i].t === 'sh'));
+      mcb.style.display = hasColorable ? '' : 'none';
+    }
     const labelNoun = selInfo.decoIndices.length === 0 ? 'khung hình' : 'đối tượng';
     if ($('#selConceptBox')) $('#selConceptBox').hidden = true;
     $('#selInfo').textContent = `Đang chọn ${selInfo.total} ${labelNoun} — kéo 8 nút góc/cạnh trên trang để thu phóng đồng loạt, kéo để di chuyển hoặc dùng phím ↑↓←→.`;
     return;
   }
   if (multiGrpAct) multiGrpAct.style.display = 'none';
+  if ($('#multiColBox')) $('#multiColBox').style.display = 'none';
   $('#bRm').style.display = '';
   if (!lf) { S.sel = null; S.selSet.clear(); $('#selSec').style.display = 'none'; return; }
   $('#selSec').style.display = '';
@@ -9389,6 +9794,47 @@ function syncPropPanels() {
     $('#txtSec').hidden = true;
     if ($('#shapeSec')) $('#shapeSec').hidden = true;
     $('#gfxSec').hidden = false;
+    const info = inspectSvgColors(d.gid);
+    const secTitle = $('#gfxSecTitle');
+    if (secTitle) secTitle.textContent = info.isSvg ? ('SVG · ' + (d.name || 'Chữ / Họa tiết')).slice(0, 28) : 'Hình thiết kế PNG/JPG';
+    const colLbl = $('#gColLabel');
+    if (colLbl) colLbl.textContent = info.isSvg ? 'Đổi màu chữ / họa tiết vector' : 'Đổi màu / phủ màu hình PNG';
+    const curCol = normalizeHex6(d.c) || info.primary || '#1a1a1a';
+    const gSw = $('#gSw');
+    if (gSw) {
+      gSw.querySelectorAll('i').forEach(i => i.classList.toggle('on', i.dataset.c.toLowerCase() === curCol.toLowerCase()));
+    }
+    const cGfx = $('#cGfxCol');
+    if (cGfx && document.activeElement !== cGfx) cGfx.value = curCol;
+    const gHex = $('#gHex');
+    if (gHex && document.activeElement !== gHex) gHex.value = d.c ? curCol.toUpperCase() : curCol.toUpperCase();
+    const rstCol = $('#bGfxResetCol');
+    if (rstCol) rstCol.disabled = !(d.c || d.sc);
+
+    const strokeRow = $('#gStrokeRow');
+    if (strokeRow) {
+      const showStroke = info.isSvg && info.hasBoth;
+      strokeRow.hidden = !showStroke;
+      if (showStroke) {
+        const curSc = normalizeHex6(d.sc) || normalizeHex6(d.c) || info.secondary || '#1a1a1a';
+        const cSc = $('#cGfxStroke');
+        if (cSc && document.activeElement !== cSc) cSc.value = curSc;
+        const vSc = $('#vGfxStroke');
+        if (vSc) vSc.textContent = curSc.toUpperCase();
+        const rstSc = $('#bGfxResetStroke');
+        if (rstSc) rstSc.disabled = !d.sc;
+      }
+    }
+
+    const modeBar = $('#gRecolorModeBar');
+    if (modeBar) {
+      modeBar.hidden = info.isSvg;
+      if (!info.isSvg) {
+        const curM = d.recolorMode === 'tint' ? 'tint' : 'solid';
+        modeBar.querySelectorAll('[data-grm]').forEach(b => b.classList.toggle('on', b.dataset.grm === curM));
+      }
+    }
+
     const wPct = Math.round((d.w || 0.24) * 100);
     const opPct = Math.round((d.op ?? 1) * 100);
     const rot = d.rot || 0;
@@ -9457,6 +9903,16 @@ function syncPropPanels() {
   $('#tSw').querySelectorAll('i').forEach(i => i.classList.toggle('on', i.dataset.c.toLowerCase() === String(curColor).toLowerCase()));
   const cTxt = $('#cTxtBg'); if (cTxt && /^#[0-9a-fA-F]{6}$/.test(curColor)) cTxt.value = curColor;
   const tHex = $('#tHex'); if (tHex && document.activeElement !== tHex) tHex.value = curColor;
+  const ruleRow = $('#tRuleColRow');
+  if (ruleRow) {
+    const ruleRun = hasRuns ? d.runs.find(r => r.rule && r.rule !== 'none') : null;
+    ruleRow.hidden = !ruleRun;
+    if (ruleRun) {
+      const rCol = normalizeHex6(ruleRun.ruleColor) || normalizeHex6(d.frameColor) || '#c5a059';
+      const cRule = $('#cTxtRule'); if (cRule && document.activeElement !== cRule) cRule.value = rCol;
+      const vRule = $('#vTxtRule'); if (vRule) vRule.textContent = rCol.toUpperCase();
+    }
+  }
 }
 
 function renderLayers() {
@@ -9488,9 +9944,10 @@ function renderLayers() {
       continue;
     }
     if (d.t === 'g') {
-      const src = getGfxSrcById(d.gid);
+      const src = getGfxDisplaySrc(d);
+      const colDot = d.c ? ('<span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:' + esc(d.c) + ';border:1px solid rgba(255,255,255,.35);margin-right:4px;vertical-align:middle"></span>') : '';
       row.innerHTML = (src ? '<img src="' + esc(src) + '" alt="">' : '<span class="ly-ic">PNG</span>') +
-        '<span class="ly-nm">' + esc(d.name || 'Thiết kế PNG') + '</span>' +
+        '<span class="ly-nm">' + colDot + esc(d.name || 'Thiết kế PNG') + '</span>' +
         '<span class="ly-act">' +
         '<button type="button" data-up="1" title="Đưa lên 1 lớp">↑</button>' +
         '<button type="button" data-dn="1" title="Đưa xuống 1 lớp">↓</button>' +
@@ -11324,7 +11781,9 @@ async function openCropperForCell(cellId) {
 }
 
 async function openCropperForGfx(gid, decoIdx = null) {
-  const src = getGfxSrcById(gid);
+  const pg = curPage();
+  const dObj = (decoIdx !== null && pg && Array.isArray(pg.deco)) ? pg.deco[decoIdx] : null;
+  const src = (dObj && dObj.t === 'g' && (dObj.c || dObj.sc)) ? await getGfxRenderSrcAsync(dObj) : getGfxSrcById(gid);
   if (!src) {
     toast('Không tìm thấy dữ liệu hình thiết kế để cắt.');
     return;
@@ -11404,6 +11863,9 @@ async function applyCropResult() {
       const newPhysH = newPhysW / newAsp;
       d.gid = newGid;
       d.name = baseName;
+      d.c = null;
+      d.sc = null;
+      delete d.recolorMode;
       d.w = clamp(newPhysW / W, 0.03, 1.4);
       d.h = clamp(newPhysH / H, 0.03, 1.4);
       d.x = cx - d.w / 2;
@@ -12894,6 +13356,7 @@ function startMultiGroupMove(e, cellIds, decoIndices) {
     const pg = curPage(), d = pg && pg.deco && pg.deco[S.selDeco];
     if (d && d.t === 't') applyColorToTextBox(d, inp.value, true);
     else if (d && d.t === 'sh') applyColorToShape(d, inp.value, true);
+    else if (d && d.t === 'g') applyColorToGfx(d, inp.value, true);
   });
 
   el.addEventListener('pointerdown', e => {
@@ -12906,12 +13369,21 @@ function startMultiGroupMove(e, cellIds, decoIndices) {
       const pg = curPage(), d = pg && pg.deco && pg.deco[S.selDeco];
       if (!d) return;
       if (d.t === 'sh') { handleShapeQbarDown(e, d, pg); return; }
-      const gqact = e.target.closest('[data-gqact]');
-      if (gqact && d.t === 'g') {
-        e.preventDefault();
-        if (gqact.dataset.gqact === 'crop') openCropperForGfx(d.gid, S.selDeco);
-        else if (gqact.dataset.gqact === 'flip') { pushHistory(); d.fh = !d.fh; renderStage(); renderThumbCur(); save(); }
-        else if (gqact.dataset.gqact === 'dup') $('#bGfxDup').click();
+      if (d.t === 'g') {
+        const qcG = e.target.closest('[data-qc]');
+        if (qcG) {
+          e.preventDefault();
+          applyColorToGfx(d, qcG.dataset.qc, false);
+          return;
+        }
+        const gqact = e.target.closest('[data-gqact]');
+        if (gqact) {
+          e.preventDefault();
+          if (gqact.dataset.gqact === 'resetc') { pushHistory(); d.c = null; d.sc = null; delete d.recolorMode; renderStage(); syncPropPanels(); renderLayers(); renderThumbCur(); save(); toast('Đã trả về màu gốc.'); }
+          else if (gqact.dataset.gqact === 'crop') openCropperForGfx(d.gid, S.selDeco);
+          else if (gqact.dataset.gqact === 'flip') { pushHistory(); d.fh = !d.fh; renderStage(); renderThumbCur(); save(); }
+          else if (gqact.dataset.gqact === 'dup') $('#bGfxDup').click();
+        }
         return;
       }
       if (d.t !== 't') return;
@@ -13613,6 +14085,9 @@ async function importDesignGraphics(files) {
       const rec = { id, name: f.name, w, h, blob: f, added: Date.now() };
       S.userGfx.unshift({ id, name: f.name, w, h });
       S.gfxUrls[id] = URL.createObjectURL(f);
+      if ((f.type === 'image/svg+xml') || /\.svg$/i.test(f.name || '')) {
+        try { S.gfxSvgText[id] = await f.text(); } catch (e) {}
+      }
       if (DB.ok) {
         try { await DB.put('stickers', rec); } catch (e) {}
       }
@@ -13878,6 +14353,9 @@ async function loadProjectFromPc(file) {
         const gBlob = await (await fetch(eg.dataUrl)).blob();
         S.userGfx.push({ id: eg.id, name: eg.name, w: eg.w, h: eg.h });
         S.gfxUrls[eg.id] = URL.createObjectURL(gBlob);
+        if ((gBlob.type === 'image/svg+xml') || /\.svg$/i.test(eg.name || '')) {
+          try { S.gfxSvgText[eg.id] = await gBlob.text(); } catch (e) {}
+        }
         if (DB.ok) { try { await DB.put('stickers', { id: eg.id, name: eg.name, w: eg.w, h: eg.h, blob: gBlob, added: Date.now() }); } catch (e) {} }
       }
     }
@@ -14454,6 +14932,65 @@ function setView(v) {
     S.selDeco = pg.deco.length - 1;
     renderAll(); save();
   };
+  const gSwEl = $('#gSw');
+  if (gSwEl) {
+    gSwEl.innerHTML = TXT_SWATCH.map(c => '<i data-c="' + c + '" style="background:' + c + '" title="Đổi màu: ' + c + '"></i>').join('') +
+      '<input type="color" id="cGfxCol" title="Chọn màu bất kỳ cho chữ / họa tiết">' +
+      '<input type="text" id="gHex" class="in hex-in" maxlength="7" placeholder="#1A1A1A" title="Nhập mã màu Hex">';
+    gSwEl.onclick = e => {
+      const i = e.target.closest('i'); if (!i) return;
+      const pg = curPage(), d = pg && pg.deco && S.selDeco !== null ? pg.deco[S.selDeco] : null;
+      if (d && d.t === 'g') applyColorToGfx(d, i.dataset.c, false);
+    };
+  }
+  if ($('#cGfxCol')) $('#cGfxCol').oninput = e => {
+    const pg = curPage(), d = pg && pg.deco && S.selDeco !== null ? pg.deco[S.selDeco] : null;
+    if (d && d.t === 'g') applyColorToGfx(d, e.target.value, true);
+  };
+  if ($('#gHex')) $('#gHex').oninput = e => {
+    let v = e.target.value.trim();
+    if (v && !v.startsWith('#')) v = '#' + v;
+    if (/^#[0-9a-fA-F]{6}$/.test(v)) {
+      const pg = curPage(), d = pg && pg.deco && S.selDeco !== null ? pg.deco[S.selDeco] : null;
+      if (d && d.t === 'g') applyColorToGfx(d, v, true);
+    }
+  };
+  if ($('#bGfxResetCol')) $('#bGfxResetCol').onclick = () => {
+    const pg = curPage(), d = pg && pg.deco && S.selDeco !== null ? pg.deco[S.selDeco] : null;
+    if (!d || d.t !== 'g') return;
+    pushHistory(); d.c = null; d.sc = null; delete d.recolorMode;
+    renderStage(); syncPropPanels(); renderLayers(); renderThumbCur(); save();
+    toast('Đã trả về màu gốc.');
+  };
+  if ($('#cGfxStroke')) $('#cGfxStroke').oninput = e => {
+    const pg = curPage(), d = pg && pg.deco && S.selDeco !== null ? pg.deco[S.selDeco] : null;
+    if (d && d.t === 'g') applyStrokeColorToGfx(d, e.target.value, true);
+  };
+  if ($('#bGfxResetStroke')) $('#bGfxResetStroke').onclick = () => {
+    const pg = curPage(), d = pg && pg.deco && S.selDeco !== null ? pg.deco[S.selDeco] : null;
+    if (!d || d.t !== 'g') return;
+    applyStrokeColorToGfx(d, null, false);
+  };
+  if ($('#gRecolorModeBar')) $('#gRecolorModeBar').onclick = e => {
+    const b = e.target.closest('[data-grm]'); if (!b) return;
+    const pg = curPage(), d = pg && pg.deco && S.selDeco !== null ? pg.deco[S.selDeco] : null;
+    if (!d || d.t !== 'g') return;
+    pushHistory();
+    d.recolorMode = b.dataset.grm;
+    requestStage(); syncPropPanels(); renderLayers(); renderThumbCur(); save();
+  };
+
+  const multiSwEl = $('#multiSw');
+  if (multiSwEl) {
+    multiSwEl.innerHTML = TXT_SWATCH.map(c => '<i data-c="' + c + '" style="background:' + c + '" title="Đổi màu nhóm: ' + c + '"></i>').join('') +
+      '<input type="color" id="cMultiCol" title="Chọn màu bất kỳ cho tất cả đối tượng đang chọn">';
+    multiSwEl.onclick = e => {
+      const i = e.target.closest('i'); if (!i) return;
+      applyColorToMultiSelection(i.dataset.c, false);
+    };
+    $('#cMultiCol').oninput = e => applyColorToMultiSelection(e.target.value, true);
+  }
+
   $('#bDelGfxObj').onclick = () => {
     const pg = curPage();
     if (!pg || !Array.isArray(pg.deco) || S.selDeco === null || !pg.deco[S.selDeco]) return;
@@ -14674,6 +15211,16 @@ function setView(v) {
       if (d && d.t === 't') applyColorToTextBox(d, v, true);
     }
   };
+  if ($('#cTxtRule')) $('#cTxtRule').oninput = e => {
+    const pg = curPage(), d = pg && pg.deco && S.selDeco !== null ? pg.deco[S.selDeco] : null;
+    if (d && d.t === 't') applyRuleColorToTextBox(d, e.target.value, true);
+  };
+  if ($('#bTxtRuleSync')) $('#bTxtRuleSync').onclick = () => {
+    const pg = curPage(), d = pg && pg.deco && S.selDeco !== null ? pg.deco[S.selDeco] : null;
+    if (!d || d.t !== 't') return;
+    const baseCol = (Array.isArray(d.runs) && d.runs[0] && d.runs[0].c) || d.c || '#1a1a1a';
+    applyRuleColorToTextBox(d, baseCol, false);
+  };
   $('#bDelTxt').onclick = () => {
     const pg = curPage();
     if (!pg || !Array.isArray(pg.deco) || S.selDeco === null || !pg.deco[S.selDeco]) return;
@@ -14716,6 +15263,7 @@ function setView(v) {
       const gid = delBtn.dataset.delgfx;
       S.userGfx = S.userGfx.filter(x => x.id !== gid);
       if (S.gfxUrls[gid]) { URL.revokeObjectURL(S.gfxUrls[gid]); delete S.gfxUrls[gid]; }
+      if (S.gfxSvgText && S.gfxSvgText[gid]) delete S.gfxSvgText[gid];
       if (DB.ok) { try { await DB.del('stickers', gid); } catch (err) {} }
       renderGfxLibrary();
       toast('Đã xóa hình thiết kế khỏi kho.');
@@ -15666,7 +16214,7 @@ async function renderDecoItemOnCanvas(g, d, pg, ppm) {
   }
 
   if (d.t === 'g') {
-    const src = getGfxSrcById(d.gid);
+    const src = await getGfxRenderSrcAsync(d);
     if (!src) return;
     const im = await loadImageElement(src);
     if (!im) return;
@@ -16030,6 +16578,9 @@ async function init() {
           if (!st || !st.blob) continue;
           S.userGfx.push({ id: st.id, name: st.name, w: st.w, h: st.h });
           S.gfxUrls[st.id] = URL.createObjectURL(st.blob);
+          if ((st.blob.type === 'image/svg+xml') || /\.svg$/i.test(st.name || '')) {
+            try { S.gfxSvgText[st.id] = await st.blob.text(); } catch (e) {}
+          }
         }
       }
 
@@ -16627,14 +17178,16 @@ function syncShapePropPanel(d) {
     const pg = curPage();
     if (!pg || !Array.isArray(pg.deco)) return;
     const selInfo = getValidSelection(pg);
-    const shapeIdxs = selInfo.decoIndices.filter(i => pg.deco[i] && pg.deco[i].t === 'sh');
-    if (shapeIdxs.length) {
-      if (coal) coalesce(); else pushHistory();
-      shapeIdxs.forEach(i => { pg.deco[i].c = col; });
-      requestStage(); syncPropPanels(); renderLayers(); renderThumbCur(); save();
-    } else if (S.selDeco !== null && pg.deco[S.selDeco] && pg.deco[S.selDeco].t === 't') {
-      applyColorToTextBox(pg.deco[S.selDeco], col, coal);
+    if (selInfo.decoIndices.length > 1) {
+      applyColorToMultiSelection(col, coal);
+      return;
     }
+    const targetIdx = selInfo.decoIndices.length === 1 ? selInfo.decoIndices[0] : S.selDeco;
+    const d = (targetIdx !== null && pg.deco[targetIdx]) ? pg.deco[targetIdx] : null;
+    if (!d) return;
+    if (d.t === 'sh') applyColorToShape(d, col, coal);
+    else if (d.t === 'g') applyColorToGfx(d, col, coal);
+    else if (d.t === 't') applyColorToTextBox(d, col, coal);
   };
 
   const tbColor = $('#tbShapeColor');
