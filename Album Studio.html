@@ -18472,6 +18472,7 @@ function exIdx() {
   return S.pages.map((_, i) => i);
 }
 function drawHQ(g, src, sx, sy, sw, sh, dx, dy, dw, dh) {
+  if (!src || sw <= 0 || sh <= 0 || dw <= 0 || dh <= 0) return;
   let cur = src, cx = sx, cy = sy, cw = sw, ch = sh; const tmp = [];
   while (cw / dw > 2 || ch / dh > 2) {
     const nw = Math.max(dw, Math.ceil(cw / 2)), nh = Math.max(dh, Math.ceil(ch / 2)), c = document.createElement('canvas');
@@ -18496,7 +18497,7 @@ const CRC_T = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; 
 function crc32(b) { let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = CRC_T[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
 function tagDpi(u8, fmt, dpi, icc = true) {
   try {
-    if (fmt === 'jpg' && u8[2] === 0xFF && u8[3] === 0xE0) {
+    if (fmt === 'jpg' && u8.length > 20 && u8[2] === 0xFF && u8[3] === 0xE0) {
       u8[13] = 1; u8[14] = dpi >> 8; u8[15] = dpi & 255; u8[16] = dpi >> 8; u8[17] = dpi & 255; if (!icc) return u8;
       const n = ICC.length + 16, a = new Uint8Array(n + 2), v = new DataView(a.buffer);
       v.setUint16(0, 0xFFE2); v.setUint16(2, n); a.set([73, 67, 67, 95, 80, 82, 79, 70, 73, 76, 69, 0, 1, 1], 4); a.set(ICC, 18);
@@ -18590,6 +18591,41 @@ async function renderDecoItemOnCanvas(g, d, pg, ppm) {
   const iw = Math.max(4, w - (fPad.l + fPad.r) * ppm), ih = Math.max(4, h - (fPad.t + fPad.b) * ppm);
   const a = d.a || 'center';
 
+  const drawRunSegsOnCanvas = (r, yCenter, alignMode) => {
+    if (!r || !Array.isArray(r.segs) || !r.segs.length) return;
+    g.save();
+    const segMetas = r.segs.map(sg => {
+      const sf = sg.f || r.f || d.f || DF;
+      const sfw = sg.fw || r.fw || (sg.b || r.b ? '700' : '400');
+      const sit = sg.it !== undefined ? !!sg.it : !!r.it;
+      const sfs = (sg.fs || r.fs || d.fs || 11) * ppm;
+      const sls = (sg.ls !== undefined ? sg.ls : (r.ls || 0)) * ppm;
+      const sup = sg.up !== undefined ? !!sg.up : !!r.up;
+      const su = sg.u !== undefined ? !!sg.u : !!r.u;
+      const sc = sg.c || r.c || d.c || '#1a1a1a';
+      const txt = sup ? String(sg.s ?? '').toUpperCase() : String(sg.s ?? '');
+      g.font = (sit ? 'italic ' : '') + sfw + ' ' + sfs + 'px ' + sf;
+      if ('letterSpacing' in g) g.letterSpacing = sls + 'px';
+      const sw = g.measureText(txt).width;
+      return { txt, sf, sfw, sit, sfs, sls, su, sc, sw };
+    });
+    const totW = segMetas.reduce((s, sm) => s + sm.sw, 0);
+    const maxFs = Math.max(...segMetas.map(sm => sm.sfs));
+    const baseLineY = yCenter + maxFs * 0.28;
+    let cx = alignMode === 'center' ? (ix + (iw - totW) / 2) : alignMode === 'right' ? (ix + iw - totW) : ix;
+    g.textBaseline = 'alphabetic';
+    g.textAlign = 'left';
+    for (const sm of segMetas) {
+      g.fillStyle = sm.sc;
+      g.font = (sm.sit ? 'italic ' : '') + sm.sfw + ' ' + sm.sfs + 'px ' + sm.sf;
+      if ('letterSpacing' in g) g.letterSpacing = sm.sls + 'px';
+      g.fillText(sm.txt, cx, baseLineY);
+      if (sm.su) g.fillRect(cx, baseLineY + sm.sfs * 0.14, sm.sw, Math.max(1, sm.sfs * 0.06));
+      cx += sm.sw;
+    }
+    g.restore();
+  };
+
   // Xuất 300 DPI khớp 1-1 với chế độ tự dàn dòng theo khung (Canva reflow)
   if (d.wrap) {
     const boxWMm = Math.max(4, d.w * W0);
@@ -18654,7 +18690,7 @@ async function renderDecoItemOnCanvas(g, d, pg, ppm) {
       const ly = yPositions[i];
 
       let drewJust = false;
-      if (isJust && raw.length > 1) {
+      if (isJust && raw.length > 1 && !(ln.segs && ln.runRef)) {
         const trimmed = raw.trim();
         const hasSpaces = /\s/.test(trimmed);
         const shouldSpreadChars = (bm === 'char') || (!hasSpaces && trimmed.length >= 2);
@@ -18690,7 +18726,7 @@ async function renderDecoItemOnCanvas(g, d, pg, ppm) {
           const ux = drawAlign === 'center' ? drawX - tw / 2 : drawAlign === 'right' ? drawX - tw : drawX;
           g.fillRect(ux, ly + rFs * 0.48, tw, Math.max(1, rFs * 0.06));
         }
-      } else if (ln.u) {
+      } else if (ln.u && !(ln.segs && ln.runRef)) {
         g.fillStyle = ln.c;
         g.fillRect(ix, ly + rFs * 0.48, iw, Math.max(1, rFs * 0.06));
       }
@@ -18718,37 +18754,6 @@ async function renderDecoItemOnCanvas(g, d, pg, ppm) {
     return;
   }
 
-  const drawRunSegsOnCanvas = (r, yCenter, alignMode) => {
-    const segMetas = r.segs.map(sg => {
-      const sf = sg.f || r.f || d.f || DF;
-      const sfw = sg.fw || r.fw || (sg.b || r.b ? '700' : '400');
-      const sit = sg.it !== undefined ? !!sg.it : !!r.it;
-      const sfs = (sg.fs || r.fs || d.fs || 11) * ppm;
-      const sls = (sg.ls !== undefined ? sg.ls : (r.ls || 0)) * ppm;
-      const sup = sg.up !== undefined ? !!sg.up : !!r.up;
-      const su = sg.u !== undefined ? !!sg.u : !!r.u;
-      const sc = sg.c || r.c || d.c || '#1a1a1a';
-      const txt = sup ? String(sg.s || '').toUpperCase() : String(sg.s || '');
-      g.font = (sit ? 'italic ' : '') + sfw + ' ' + sfs + 'px ' + sf;
-      if ('letterSpacing' in g) g.letterSpacing = sls + 'px';
-      const sw = g.measureText(txt).width;
-      return { txt, sf, sfw, sit, sfs, sls, su, sc, sw };
-    });
-    const totW = segMetas.reduce((s, sm) => s + sm.sw, 0);
-    const maxFs = Math.max(...segMetas.map(sm => sm.sfs));
-    const baseLineY = yCenter + maxFs * 0.28;
-    let cx = alignMode === 'center' ? (ix + (iw - totW) / 2) : alignMode === 'right' ? (ix + iw - totW) : ix;
-    g.textBaseline = 'alphabetic';
-    g.textAlign = 'left';
-    for (const sm of segMetas) {
-      g.fillStyle = sm.sc;
-      g.font = (sm.sit ? 'italic ' : '') + sm.sfw + ' ' + sm.sfs + 'px ' + sm.sf;
-      if ('letterSpacing' in g) g.letterSpacing = sm.sls + 'px';
-      g.fillText(sm.txt, cx, baseLineY);
-      if (sm.su) g.fillRect(cx, baseLineY + sm.sfs * 0.14, sm.sw, Math.max(1, sm.sfs * 0.06));
-      cx += sm.sw;
-    }
-  };
   const tx = a === 'center' ? ix + iw / 2 : a === 'right' ? ix + iw : ix;
   if (Array.isArray(d.runs) && d.runs.length) {
     const gapMm = (d.runGap !== undefined ? d.runGap : 1.1) * ppm;
@@ -18808,11 +18813,12 @@ async function renderDecoItemOnCanvas(g, d, pg, ppm) {
       curY += blockH + gapMm;
     });
   } else {
-    const raw = d.up ? String(d.s).toUpperCase() : String(d.s);
-    const ls = raw.split('\n'), lh = d.fs * (d.lh || 1.25) * ppm;
+    const dFs = d.fs || 11;
+    const raw = d.up ? String(d.s ?? '').toUpperCase() : String(d.s ?? '');
+    const ls = raw.split('\n'), lh = dFs * (d.lh || 1.25) * ppm;
     const wVal = d.fw || (d.b ? '700' : '400');
-    g.fillStyle = d.c;
-    g.font = (d.it ? 'italic ' : '') + wVal + ' ' + (d.fs * ppm) + 'px ' + (d.f || DF);
+    g.fillStyle = d.c || '#1a1a1a';
+    g.font = (d.it ? 'italic ' : '') + wVal + ' ' + (dFs * ppm) + 'px ' + (d.f || DF);
     g.textBaseline = 'middle'; g.textAlign = a;
     if ('letterSpacing' in g) g.letterSpacing = ((d.ls || 0) * ppm) + 'px';
     const y0 = y + h / 2 - lh * ls.length / 2 + lh / 2;
@@ -18821,7 +18827,7 @@ async function renderDecoItemOnCanvas(g, d, pg, ppm) {
       g.fillText(l, tx, ly);
       if (d.u) {
         const tw = g.measureText(l).width, ux = a === 'center' ? tx - tw / 2 : a === 'right' ? tx - tw : tx;
-        g.fillRect(ux, ly + d.fs * ppm * 0.48, tw, Math.max(1, d.fs * ppm * 0.06));
+        g.fillRect(ux, ly + dFs * ppm * 0.48, tw, Math.max(1, dFs * ppm * 0.06));
       }
     });
   }
@@ -18831,7 +18837,7 @@ async function renderDecoItemOnCanvas(g, d, pg, ppm) {
 async function renderPageCanvas(pg, dpi) {
   const ppm = expPpm(dpi, pg), W = Math.round(S.size.w * ppm), H = Math.round(S.size.h * ppm);
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
-  const g = cv.getContext('2d'); g.fillStyle = pg.bg; g.fillRect(0, 0, W, H); g.imageSmoothingQuality = 'high';
+  const g = cv.getContext('2d'); g.fillStyle = pg.bg || '#ffffff'; g.fillRect(0, 0, W, H); g.imageSmoothingQuality = 'high';
   const cellRectMap = {};
   layoutPage(pg, (lf, x, y, w, h) => { cellRectMap[lf.id] = { lf, x, y, w, h }; });
   const unified = getUnifiedLayers(pg);
@@ -18844,22 +18850,35 @@ async function renderPageCanvas(pg, dpi) {
     if (!L || L.lf.hid || L.lf.empty) continue;
     const ph = S.photos[L.lf.id]; if (!ph) continue;
     const bmp = await getOrigBitmap(L.lf.id); if (!bmp) continue;
-    const b = imgBox(L.w, L.h, ph.w / ph.h, L.lf.z, L.lf.x, L.lf.y);
-    const sx = (-b.l * L.w) / b.dw * bmp.width, sy = (-b.t * L.h) / b.dh * bmp.height, sw = L.w / b.dw * bmp.width, sh = L.h / b.dh * bmp.height;
-    const x0 = Math.round(L.x * ppm), y0 = Math.round(L.y * ppm), x1 = Math.round((L.x + L.w) * ppm), y1 = Math.round((L.y + L.h) * ppm);
-    g.save();
-    if (Array.isArray(L.lf.br) && L.lf.br.length === 4) {
-      const minSidePx = Math.min(L.w, L.h) * ppm;
-      buildRoundedPath(g, x0, y0, x1, y1, L.lf.br.map(rv => rv * minSidePx));
-      g.clip();
-    } else if (pg.radius * ppm > 0) {
-      const r = pg.radius * ppm;
-      buildRoundedPath(g, x0, y0, x1, y1, [r, r, r, r]);
-      g.clip();
+    try {
+      if (!bmp.width || !bmp.height || !(L.w > 0) || !(L.h > 0)) continue;
+      const b = imgBox(L.w, L.h, ph.w / Math.max(1, ph.h), L.lf.z || 1, L.lf.x ?? 0.5, L.lf.y ?? 0.5);
+      if (!Number.isFinite(b.dw) || !Number.isFinite(b.dh) || b.dw <= 0 || b.dh <= 0) continue;
+      const rawSx = (-b.l * L.w) / b.dw * bmp.width;
+      const rawSy = (-b.t * L.h) / b.dh * bmp.height;
+      const rawSw = L.w / b.dw * bmp.width;
+      const rawSh = L.h / b.dh * bmp.height;
+      const sx = clamp(rawSx, 0, Math.max(0, bmp.width - 1));
+      const sy = clamp(rawSy, 0, Math.max(0, bmp.height - 1));
+      const sw = clamp(rawSw, 0, bmp.width - sx);
+      const sh = clamp(rawSh, 0, bmp.height - sy);
+      const x0 = Math.round(L.x * ppm), y0 = Math.round(L.y * ppm), x1 = Math.round((L.x + L.w) * ppm), y1 = Math.round((L.y + L.h) * ppm);
+      if (sw <= 0 || sh <= 0 || x1 <= x0 || y1 <= y0) continue;
+      g.save();
+      if (Array.isArray(L.lf.br) && L.lf.br.length === 4) {
+        const minSidePx = Math.min(L.w, L.h) * ppm;
+        buildRoundedPath(g, x0, y0, x1, y1, L.lf.br.map(rv => rv * minSidePx));
+        g.clip();
+      } else if (pg.radius * ppm > 0) {
+        const r = pg.radius * ppm;
+        buildRoundedPath(g, x0, y0, x1, y1, [r, r, r, r]);
+        g.clip();
+      }
+      drawHQ(g, bmp, sx, sy, sw, sh, x0, y0, x1 - x0, y1 - y0);
+      g.restore();
+    } finally {
+      if (bmp.close) bmp.close();
     }
-    drawHQ(g, bmp, sx, sy, sw, sh, x0, y0, x1 - x0, y1 - y0);
-    g.restore();
-    if (bmp.close) bmp.close();
   }
   return cv;
 }
@@ -18928,7 +18947,9 @@ async function doExport() {
       if (split) { const hw = Math.floor(W0 / 2); [['-trai', 0, hw], ['-phai', hw, W0 - hw]].forEach(([sf, x, w]) => { const c = document.createElement('canvas'); c.width = w; c.height = cv.height; c.getContext('2d').drawImage(cv, x, 0, w, cv.height, 0, 0, w, cv.height); parts.push({ c, sf }); }); cv.width = cv.height = 1; }
       else parts.push({ c: cv, sf: '' });
       for (const { c, sf } of parts) {
-        const blob = await cvBlob(c, fmt === 'png' ? 'image/png' : 'image/jpeg', q), u8 = new Uint8Array(await blob.arrayBuffer());
+        const blob = await cvBlob(c, fmt === 'png' ? 'image/png' : 'image/jpeg', q);
+        if (!blob) throw new Error('Không tạo được dữ liệu ảnh (canvas quá lớn hoặc hết bộ nhớ — thử giảm DPI xuống 150–200 hoặc xuất từng trang).');
+        const u8 = new Uint8Array(await blob.arrayBuffer());
         if (fmt === 'pdf') pdfPages.push({ jpg: u8, w: c.width, h: c.height, ptW: (S.size.w * c.width / W0 / 25.4 * 72).toFixed(2), ptH: (S.size.h / 25.4 * 72).toFixed(2) });
         else {
           const isCovPg = !!(S.pages[idxs[k]] && S.pages[idxs[k]].isCover);
