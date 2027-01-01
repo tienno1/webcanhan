@@ -1,1615 +1,339 @@
 <!DOCTYPE html>
 <html lang="vi">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Thiết Kế & Bố Cục</title>
-    <!-- Tải Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Tải Font Awesome (cho các icon) -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" xintegrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link rel="stylesheet" href="css/designer.css">
-    <link rel="stylesheet" href="css/profile.css">
-    <link rel="stylesheet" href="css/code_navbar.css">
-    <link rel="stylesheet" href="css/modal-designer.css">
-    <style>
-        /* CSS tạm thời cho highlight kết quả tìm kiếm */
-        .highlight {
-            background-color: yellow;
-            font-weight: bold;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thiết Kế & Lưu Trữ — Phạm Viết Tiến</title>
+  <meta name="description" content="Kho lưu trữ 30 dự án thiết kế đồ họa, lookbook, catalog, poster, background và website của Phạm Viết Tiến.">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/site-shell.css">
+
+  <style>
+    .design-thumb {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #090b12;
+      border: 1px solid var(--border-subtle);
+      cursor: pointer;
+      aspect-ratio: 4 / 3;
+      transition: transform 0.25s var(--ease-out-expo), border-color 0.2s ease;
+    }
+
+    .design-thumb:hover {
+      transform: translateY(-3px);
+      border-color: rgba(204, 255, 0, 0.4);
+    }
+
+    .design-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.55s var(--ease-out-expo);
+    }
+
+    .design-thumb:hover img {
+      transform: scale(1.06);
+    }
+
+    .design-thumb-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 40%, rgba(5, 6, 12, 0.88) 100%);
+      opacity: 0;
+      transition: opacity 0.22s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 14px;
+      text-align: left;
+    }
+
+    .design-thumb:hover .design-thumb-overlay,
+    .design-thumb:focus-visible .design-thumb-overlay {
+      opacity: 1;
+    }
+  </style>
 </head>
-
 <body>
+  <div id="site-header-mount"></div>
 
-    <!-- Lớp phủ Loading -->
-    <div id="loader-overlay" class="fixed inset-0 bg-white z-[100] flex justify-center items-center transition-opacity duration-500">
-        <div class="loader w-16 h-16 border-4 border-blue-500 border-t-transparent rounded-full animate-spin"></div>
-    </div>
-    <header>
-        <a href="index.html"><img src="img/logo.png" alt="none" class="lift-on-hover"></a>
-        <p>Thiết Kế của tôi</p>
-        <button aria-label="Menu" class="menu-toggle">
-            <i class="fa-solid fa-bars fa-2xl"></i>
-        </button>
-    </header>
+  <main id="page-content">
+    <section class="page-hero">
+      <div class="site-container">
+        <div class="max-w-3xl">
+          <p class="editorial-kicker">Kho lưu trữ dự án · Design Archive</p>
+          <h1 class="font-display text-4xl md:text-6xl font-extrabold text-white leading-[1.04]">
+            Hành trình <span class="text-[#ccff00]">Thiết kế</span>
+          </h1>
+          <p class="mt-4 text-[#a2aac0] text-base md:text-lg leading-relaxed max-w-2xl">
+            Nơi lưu trữ quá trình phát triển từ những bài tập đồ họa đầu tiên, lookbook phim, catalog tốt nghiệp đến các dự án website hoàn chỉnh. Nhấn vào từng hình ảnh để xem chi tiết thông số.
+          </p>
+        </div>
 
-    <nav class="main-nav">
-        <ul>
-            <li><a href="index.html">Giới thiệu</a></li>
-            <li><a href="profile.html">Profile</a></li>
-            <li><a href="designer.html" class="active">Design</a></li>
-            <li><a href="scores.html">Điểm Số</a></li>
-            <li><a href="drawings.html" >Ảnh Sưu Tầm</a></li>
-            <li><a href="Portfolio.html">Portfolio</a></li>
-            <li><a href="contact.html">Liên hệ</a></li>
-            <li>
-                <div class="dropdown">
-                    <button class="dropdown-toggle">Web học tiếng anh <span class="arrow">&#9662;</span></button>
-                    <ul class="dropdown-menu" style="padding: 10px;">
-                        <li><a href="web-tieng-anh/de1.html">Đề 1</a></li>
-                        <li><a href="web-tieng-anh/de2.html">Đề 2</a></li>
-                        <li><a href="web-tieng-anh/DE2tienganh/De2.html">TA Cao Đẳng Đề 2</a></li>
-                        <li><a href="web-tieng-anh/DE1tienganh/De1.html">TA Cao Đẳng Đề 1</a></li>
-                    </ul>
+        <!-- Filter + Search Bar -->
+        <div class="mt-10 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="filter-bar overflow-x-auto" role="tablist" aria-label="Lọc nhóm dự án thiết kế" id="designerTabs">
+            <button type="button" class="filter-tab is-active" data-cat="all" role="tab" aria-selected="true">Tất cả</button>
+            <button type="button" class="filter-tab" data-cat="publication" role="tab" aria-selected="false">Ấn phẩm & Phim</button>
+            <button type="button" class="filter-tab" data-cat="poster" role="tab" aria-selected="false">Poster & Banner</button>
+            <button type="button" class="filter-tab" data-cat="background" role="tab" aria-selected="false">Background & Art</button>
+            <button type="button" class="filter-tab" data-cat="website" role="tab" aria-selected="false">Thiết kế Web</button>
+          </div>
+
+          <div class="flex items-center gap-4">
+            <div class="relative w-full sm:w-72">
+              <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-xs text-[#7c859e]" aria-hidden="true"></i>
+              <input type="search" id="designerSearch" class="editorial-input pl-9 py-2.5 text-sm" placeholder="Tìm tên dự án, phần mềm..." aria-label="Tìm kiếm dự án thiết kế">
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-5 flex items-center justify-between text-xs text-[#7c859e]">
+          <span id="designerResultCount" class="font-mono-num"></span>
+          <span>Nhấn vào ảnh để mở chế độ phóng to & xem thông số</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="pb-20">
+      <div class="site-container">
+        <div id="designerList" class="flex flex-col gap-10"></div>
+
+        <div id="designerEmpty" class="hidden editorial-card p-12 text-center">
+          <i class="fa-regular fa-folder-open text-3xl text-[#7c859e] mb-3" aria-hidden="true"></i>
+          <h2 class="font-display text-xl font-bold text-white">Không tìm thấy dự án nào</h2>
+          <p class="text-sm text-[#a2aac0] mt-2">Hãy thử từ khóa khác hoặc quay lại danh mục Tất cả.</p>
+          <button type="button" id="designerReset" class="btn-secondary mt-5">Xem tất cả dự án</button>
+        </div>
+
+        <!-- Pagination -->
+        <nav id="designerPagination" class="mt-12 flex items-center justify-center gap-2 flex-wrap" aria-label="Phân trang dự án"></nav>
+      </div>
+    </section>
+
+    <!-- Design Philosophy -->
+    <section class="pb-24">
+      <div class="site-container">
+        <div class="editorial-card p-8 md:p-12 text-center max-w-4xl mx-auto" data-reveal>
+          <p class="editorial-kicker justify-center">Triết lý thiết kế</p>
+          <h2 class="font-display text-2xl md:text-4xl font-bold text-white">
+            Mỗi sản phẩm là một bước tiến mới về bố cục, màu sắc và cảm xúc.
+          </h2>
+          <p class="mt-4 text-[#a2aac0] text-sm md:text-base max-w-2xl mx-auto">
+            Từ những bố cục phác thảo đầu tay đến ấn phẩm in ấn thực tế, việc lưu trữ xuyên suốt giúp nhìn rõ quá trình rèn luyện tay nghề và giữ vững tinh thần học hỏi không ngừng.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="js/portfolio-logic.js"></script>
+  <script src="js/designer-data.js"></script>
+  <script src="js/site-shell.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const projects = Array.isArray(window.DESIGNER_PROJECTS) ? window.DESIGNER_PROJECTS : [];
+      const listEl = document.getElementById('designerList');
+      const emptyEl = document.getElementById('designerEmpty');
+      const countEl = document.getElementById('designerResultCount');
+      const paginationEl = document.getElementById('designerPagination');
+      const searchInput = document.getElementById('designerSearch');
+      const tabs = Array.from(document.querySelectorAll('#designerTabs .filter-tab'));
+
+      const PAGE_SIZE = 6;
+      const PREVIEW_LIMIT = 8;
+      let activeCat = 'all';
+      let query = '';
+      let currentPage = 1;
+      const expandedProjects = new Set();
+
+      function getFiltered() {
+        const mapped = projects.map((p) => ({
+          ...p,
+          description: [p.summary, ...p.images.map((im) => `${im.title} ${im.software} ${im.style}`)].join(' '),
+        }));
+        return PortfolioLogic.filterItems(mapped, { category: activeCat, query });
+      }
+
+      function render() {
+        const filtered = getFiltered();
+        const totalImages = filtered.reduce((s, p) => s + p.images.length, 0);
+        countEl.textContent = `${filtered.length} dự án · ${totalImages} hình ảnh`;
+
+        if (!filtered.length) {
+          listEl.innerHTML = '';
+          paginationEl.innerHTML = '';
+          emptyEl.classList.remove('hidden');
+          return;
+        }
+        emptyEl.classList.add('hidden');
+
+        const pageData = PortfolioLogic.paginateItems(filtered, currentPage, PAGE_SIZE);
+        currentPage = pageData.currentPage;
+
+        listEl.innerHTML = pageData.items
+          .map((proj) => {
+            const isExpanded = expandedProjects.has(proj.id);
+            const visibleImages = isExpanded ? proj.images : proj.images.slice(0, PREVIEW_LIMIT);
+            const hasMore = proj.images.length > PREVIEW_LIMIT;
+
+            const mediaBlock = proj.video
+              ? `
+                <div class="rounded-xl overflow-hidden bg-[#090b12] border border-white/[0.08] max-w-3xl">
+                  <video controls preload="metadata" class="w-full max-h-[460px] block">
+                    <source src="${proj.video}" type="video/mp4">
+                    Trình duyệt của bạn không hỗ trợ phát video.
+                  </video>
                 </div>
-            </li>
-            <li>
-                <div class="dropdown">
-                    <button class="dropdown-toggle">Code Website <span class="arrow">&#9662;</span></button>
-                    <ul class="dropdown-menu" style="padding: 10px;">
-                        <li><a href="jalan/View.html">View</a></li>
-                        <li><a href="web-old/Bai-tap-ket-thuc-mon/trang chu.html">web học tại lớp</a></li>
-                        <li><a href="web-old/bai-tap-ket-thuc-mon-hoc/Home.html">web kết thúc môn học</a></li>
-                        <li><a href="web-tieng-anh/trinhtri.html">Web làm bài Chính Trị</a></li>
-                    </ul>
+              `
+              : `
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                  ${visibleImages
+                    .map(
+                      (img, idx) => `
+                      <button type="button" class="design-thumb" data-proj-id="${proj.id}" data-img-index="${idx}" aria-label="Xem chi tiết ${SiteUI.escapeHtml(img.title)}">
+                        <img src="${img.src}" loading="lazy" alt="${SiteUI.escapeHtml(img.title)}" referrerpolicy="no-referrer" onerror="window.SiteUI && SiteUI.handleImageFallback(this)">
+                        <div class="design-thumb-overlay">
+                          <span class="text-[11px] font-medium text-[#ccff00]">${SiteUI.escapeHtml(img.software || proj.categoryLabel)}</span>
+                          <span class="font-display text-sm font-bold text-white mt-0.5 line-clamp-2">${SiteUI.escapeHtml(img.title)}</span>
+                        </div>
+                      </button>
+                    `
+                    )
+                    .join('')}
                 </div>
-            </li>
-        </ul>
-    </nav>
+                ${
+                  hasMore
+                    ? `<div class="mt-5 flex items-center justify-between gap-4 pt-4 border-t border-white/[0.08]">
+                        <span class="text-xs text-[#7c859e] font-mono-num">Đang hiển thị ${visibleImages.length} / ${proj.images.length} trang</span>
+                        <button type="button" class="btn-secondary py-2 px-4 text-xs" data-toggle-expand="${proj.id}">
+                          ${isExpanded ? 'Thu gọn danh sách' : `Xem toàn bộ ${proj.images.length} hình ảnh`}
+                        </button>
+                      </div>`
+                    : ''
+                }
+              `;
 
-    <div id="page-content" class="content-container">
-
-        <aside class="toc">
-            <div class="toc-wrapper"></div>
-            <h3>Mục lục</h3>
-            <ul id="toc-list">
-                <li><a href="#design-Lookbook" style="text-align:center">Look Book Tết ở làng địa ngục</a></li>
-                <li><a href="#design-catalog" style="text-align:center">Catalog thiết kế cẩm nang</a></li>
-                <li><a href="#design-Animation" style="text-align:center">Phim hoạt hình Rùa và thỏ</a></li>
-                <li><a href="#design-Baocao" style="text-align:center">Cuốn báo cáo thực hành in ấn</a></li>
-                <li style="text-align: justify;"><a href="#design-poster1">banner kỉ niệm 50 năm Ngày Giải phóng miền
-                        Nam, thống nhất đất nước</a></li>
-                <li><a href="#design-poster2" style="text-align:center">IMG RUN Text Effect</a></li>
-                <li><a href="#design-poster3" style="text-align:center">banner Sports Giày thể thao</a></li>
-                <li><a href="#design-poster4" style="text-align:center">banner Đoàn thanh niên </a></li>
-                <li><a href="#design-poster5" style="text-align:center">Poster Tri ân khách hàng </a></li>
-                <li><a href="#design-poster6" style="text-align:center">Lịch giáng sinh </a></li>
-                <li><a href="#design-poster7" style="text-align:center">Emoj</a></li>
-                <li><a href="#design-poster8" style="text-align:center">Icon</a></li>
-                <li><a href="#design-poster9" style="text-align:center">Iphone</a></li>
-                <li><a href="#design-poster10" style="text-align:center">banner ngày 2/9</a></li>
-                <li><a href="#design-background" style="text-align:center">Background biển của tui</a></li>
-                <li><a href="#design-background1" style="text-align:center">Background hồng của tui</a></li>
-                <li><a href="#design-background2" style="text-align:center">Background cổ trang của tui</a></li>
-                <li><a href="#design-background3" style="text-align:center">Background hồng ver2 của tui</a></li>
-                <li><a href="#design-background4" style="text-align:center">Background lesbian của tui</a></li>
-                <li><a href="#design-background5" style="text-align:center">Background thiên thần và ác ma của tui</a>
-                </li>
-                <li><a href="#design-background6" style="text-align:center">Background tím của tui</a></li>
-                <li><a href="#design-background7" style="text-align:center">Background giấy xé của tui</a></li>
-                <li><a href="#design-background8" style="text-align:center">Background xanh dương của tui</a></li>
-                <li><a href="#design-background9" style="text-align:center">Background phong cách của tui</a></li>
-                <li><a href="#design-background10" style="text-align:center">Background bóng đêm của tui</a></li>
-                <li><a href="#design-background11" style="text-align:center">Background giáng sinh</a></li>
-                <li><a href="#design-background12" style="text-align:center">Background Cô gái</a></li>
-                <li><a href="#design-Website1" style="text-align:center">Thiết kế Web 1</a></li>
-                <li><a href="#design-Website2" style="text-align:center">Thiết kế Web 2</a></li>
-                <li><a href="#design-Website3" style="text-align:center">Thiết kế Web học trong lớp</a></li>
-                <li><a href="#design-Website4" style="text-align:center">Thiết kế Web kết thúc môn học</a></li>
-                <li><a href="#design-philosophy" style="text-align:center">Triết lý Thiết Kế</a></li>
-            </ul>
-            <div id="toc-content-display">
-                <p>Chọn một mục từ mục lục để xem nội dung tại đây.</p>
-            </div>
-        </aside>
-
-        <main>
-            <div class="search-container">
-                <input type="text" id="search-input" placeholder="Tìm kiếm trong trang này...">
-                <button id="search-button">Tìm kiếm</button>
-            </div>
-            <h2>My Design</h2>
-            <p class="animated-text">Chào mừng đến với trang trưng bày các dự án thiết kế. Dưới đây là một số ví dụ về
-                công việc tôi đã thực hiện, trang này chỉ là nơi lưu trữ quá trình phát triển cũng như quá trình tôi
-                phấn đấu phát triển công việc của mình</p>
-
-            <div id="paginated-projects">
-                <section id="design-Lookbook" class="fade-in-element project" data-page="1">
-                    <div class="project-content">
-                        <h3>Design Look book cho bộ phim "Tết ở làng địa ngục"</h3>
-                        <div class="gallery" style="text-align: center;">
-                            <div class="image-wrapper">
-                                <img src="img/poser phim.jpg" alt="1" data-name="Poster Phim Tết ở làng địa ngục"
-                                    data-description="Thiết kế dành cho chiến dịch quảng bá cho nhiều người biết tới phim"
-                                    data-style="U ám, kinh dị" data-date="**/11/2023" data-size="A3 - 297 x 420 mm"
-                                    data-format="PSD, PNG, PDF" data-software="Adobe Photoshop, Adobe Illustrator"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png,https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                        alt="Photoshop Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                            <div class="image-wrapper">
-                                <img src="img/nội dung phim.jpg" alt="3" data-name="Look-Book Phần Nội dung của phim"
-                                    data-description="Thiết kế để mang đến thông tin hữu ích cho những người chưa biết tới phim có thể cập nhật được tình tiết phim, sử dụng màu sắc đỏ"
-                                    data-style="U ám, kinh dị" data-date="**/11/2023" data-size=" A4 OR A5"
-                                    data-format="PSD, PNG, PDF" data-software="Adobe Photoshop, Adobe Illustrator"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png,https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                        alt="Photoshop Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                            <div class="image-wrapper">
-                                <img src="img/phần phim tiếp nối.jpg" alt="4"
-                                    data-name="Look-Book phim tiếp nối của phim"
-                                    data-description="Thiết kế để mang đến thông tin hữu ích cho những người chưa biết tới phim có thể cập nhật được tình tiết phim, sử dụng màu sắc đỏ"
-                                    data-style="U ám, kinh dị" data-date="**/11/2023" data-size="A4 OR A5"
-                                    data-format="PSD, PNG, PDF" data-software="Adobe Photoshop, Adobe Illustrator"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png,https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                        alt="Photoshop Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                            <div class="image-wrapper">
-                                <img src="img/tết ở làng địa ngục.jpg" alt="5"
-                                    data-name="Look-Book Phần giới thiệu của phim"
-                                    data-description="Thiết kế để mang đến thông tin hữu ích cho những người chưa biết tới phim có thể cập nhật được tình tiết phim, sử dụng màu sắc đỏ"
-                                    data-style="U ám, kinh dị" data-date="**/11/2023" data-size="A4 OR A5"
-                                    data-format="PSD, PNG, PDF" data-software="Adobe Photoshop, Adobe Illustrator"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png,https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                        alt="Photoshop Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                            <div class="image-wrapper">
-                                <img src="img/tết ở làng địa ngục 2.jpg" alt="6"
-                                    data-name="Look-Book Phần giới thiệu của phim"
-                                    data-description="Thiết kế để mang đến thông tin hữu ích cho những người chưa biết tới phim có thể cập nhật được tình tiết phim, sử dụng màu sắc đỏ"
-                                    data-style="U ám, kinh dị" data-date="**/11/2023" data-size="A4 OR A5"
-                                    data-format="PSD, PNG, PDF" data-software="Adobe Photoshop, Adobe Illustrator"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png,https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                        alt="Photoshop Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                            <div class="image-wrapper">
-                                <img src="img/tết ở làng địa ngục đầu tư kĩ.jpg" alt="7"
-                                    data-name="Look-Book Phần Quay và hậu kỳ của phim"
-                                    data-description="Thiết kế để mang đến thông tin hữu ích cho những người chưa biết tới phim có thể cập nhật được tình tiết phim, sử dụng màu sắc đỏ"
-                                    data-style="U ám, kinh dị" data-date="**/11/2023" data-size="A4 OR A5"
-                                    data-format="PSD, PNG, PDF" data-software="Adobe Photoshop, Adobe Illustrator"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png,https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                        alt="Photoshop Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                            <div class="image-wrapper">
-                                <img src="img/tác giả.jpg" alt="8" data-name="Look-Book Phần Tác giả của phim"
-                                    data-description="Thiết kế để mang đến thông tin hữu ích cho những người chưa biết tới phim có thể cập nhật được tình tiết phim,"
-                                    data-style="trắng sáng" data-date="**/11/2023" data-size="A4 OR A5"
-                                    data-format="PSD, PNG, PDF" data-software="Adobe Photoshop, Adobe Illustrator"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png,https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                        alt="Photoshop Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                        </div>
-                        <h4 style="text-align: center; color: red; text-align:center; margin: 0px -15px 0px 0px;">MỘT SỐ
-                            ĐIỀU CHIA SẺ :<br></h4>
-                        <p style="text-align: justify;">Đây là dự án đầu tiên mà tôi thực hiện khi còn học cao Đẳng môn
-                            Photoshop Bởi Cô Hà chủ nhiệm lớp khi ấy. Cô đã tận tâm chỉ bảo và tôi là người thiết kế ra
-                            sản phẩm này trừ poster. lúc mới đầu tôi cũng phân vân không biết làm và chọn chủ đề gì, tuy
-                            kỹ năng thiết kế khi ấy còn hạn chế, tuy vậy tôi vẫn phấn đấu và hoàn thành sản phẩm đúng
-                            hạn, bài dự án này tôi làm về bộ phim khá hot hit thời điểm đó, tôi thu thập thông tin và
-                            phác thảo trong đầu ý tưởng và bắt tay thực hiện ý tưởng ấy. Tuy bài này nếu nhìn nhận về
-                            mặt kỹ thuật tôi còn khá kém và không có tính thẩm mỹ nhưng đây là dự án đầu tiên của tôi và
-                            tôi trân trọng điều đó. Nó là nguồn động lực quan trọng giúp tôi tiến gần hơn tới sự chuyên
-                            nghiệp và thăng tiến nhiều về mảng thiết kế.</p>
+            return `
+              <article id="${proj.id}" class="editorial-card p-6 md:p-8" data-reveal>
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+                  <div>
+                    <div class="editorial-meta text-[#ccff00] mb-1.5">
+                      <span>${SiteUI.escapeHtml(proj.categoryLabel)}</span>
+                      <span class="sep" aria-hidden="true">·</span>
+                      <span class="font-mono-num">${proj.video ? 'Video Animation' : `${proj.images.length} hình ảnh`}</span>
                     </div>
-                </section>
+                    <h2 class="font-display text-2xl md:text-3xl font-bold text-white">${SiteUI.escapeHtml(proj.title)}</h2>
+                    ${proj.summary ? `<p class="text-sm text-[#a2aac0] mt-2 max-w-3xl">${SiteUI.escapeHtml(proj.summary)}</p>` : ''}
+                  </div>
+                  ${
+                    proj.link
+                      ? `<a href="${proj.link.href}" class="btn-secondary py-2.5 px-4 text-xs shrink-0">
+                          <span>${SiteUI.escapeHtml(proj.link.label || 'Mở Website')}</span>
+                          <i class="fa-solid fa-arrow-up-right-from-square text-[11px]" aria-hidden="true"></i>
+                        </a>`
+                      : ''
+                  }
+                </div>
+                ${mediaBlock}
+              </article>
+            `;
+          })
+          .join('');
 
-                <section id="design-catalog" class="fade-in-element project" data-page="2">
-                    <div class="project-content">
-                        <h3>Design Catalog cho Bài đồ án tốt nghiệp</h3>
-                        <div class="animated-text" style="text-align: center;">
-                            <div class="image-wrapper">
-                                <img src="img/hình new final/file FINAL_trang bìa .jpg" alt="9"
-                                    data-name="Catalog Trang bìa"
-                                    data-description="Trang bìa của cuốn cẩm nang giới thiệu các nghề trong khoa công nghệ thông tin."
-                                    data-style="Hiện đại, tối giản" data-date="05/2024" data-size="A4"
-                                    data-format="PSD, PNG, PDF" data-software="Adobe Photoshop, Adobe Illustrator"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png,https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                        alt="Photoshop Logo" class="image-logo-small">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png"
-                                        alt="Illustrator Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                            <div class="image-wrapper">
-                                <img src="img/hình new final/file FINAL_trang 1.jpg" alt="10"
-                                    data-name="Catalog Trang 1" data-description="Trang nội dung đầu tiên của cẩm nang."
-                                    data-style="Hiện đại, tối giản" data-date="05/2024" data-size="A4"
-                                    data-format="PSD, PNG, PDF" data-software="Adobe Photoshop, Adobe Illustrator"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png,https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                        alt="Photoshop Logo" class="image-logo-small">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png"
-                                        alt="Illustrator Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                            <div class="image-wrapper">
-                                <img src="img/hình new final/file FINAL_trang 2.jpg" alt="3" data-name="Catalog Trang 2"
-                                    data-description="Trang nội dung thứ hai của cẩm nang."
-                                    data-style="Hiện đại, tối giản" data-date="05/2024" data-size="A4"
-                                    data-format="PSD, PNG, PDF" data-software="Adobe Photoshop, Adobe Illustrator"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png,https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                        alt="Photoshop Logo" class="image-logo-small">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png"
-                                        alt="Illustrator Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                            <div class="image-wrapper">
-                                <img src="img/hình new final/file FINAL_trang 3.jpg" alt="4" data-name="Catalog Trang 3"
-                                    data-description="Trang nội dung thứ ba của cẩm nang."
-                                    data-style="Hiện đại, tối giản" data-date="05/2024" data-size="A4"
-                                    data-format="PSD, PNG, PDF" data-software="Adobe Photoshop, Adobe Illustrator"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png,https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                        alt="Photoshop Logo" class="image-logo-small">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png"
-                                        alt="Illustrator Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                            <div class="image-wrapper">
-                                <img src="img/hình new final/file FINAL_trang 4.jpg" alt="5" data-name="Catalog Trang 4"
-                                    data-description="Trang nội dung thứ tư của cẩm nang."
-                                    data-style="Hiện đại, tối giản" data-date="05/2024" data-size="A4"
-                                    data-format="PSD, PNG, PDF" data-software="Adobe Photoshop, Adobe Illustrator"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png,https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                        alt="Photoshop Logo" class="image-logo-small">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png"
-                                        alt="Illustrator Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                            <div class="image-wrapper">
-                                <img src="img/hình new final/file FINAL_trang 5.jpg" alt="6" data-name="Catalog Trang 5"
-                                    data-description="Trang nội dung thứ năm của cẩm nang."
-                                    data-style="Hiện đại, tối giản" data-date="05/2024" data-size="A4"
-                                    data-format="PSD, PNG, PDF" data-software="Adobe Photoshop, Adobe Illustrator"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png,https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                        alt="Photoshop Logo" class="image-logo-small">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png"
-                                        alt="Illustrator Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                            <div class="image-wrapper">
-                                <img src="img/hình new final/file FINAL_trang 6.jpg" alt="6" data-name="Catalog Trang 6"
-                                    data-description="Trang nội dung thứ sáu của cẩm nang."
-                                    data-style="Hiện đại, tối giản" data-date="05/2024" data-size="A4"
-                                    data-format="PSD, PNG, PDF" data-software="Adobe Photoshop, Adobe Illustrator"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png,https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                        alt="Photoshop Logo" class="image-logo-small">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png"
-                                        alt="Illustrator Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                            <div class="image-wrapper">
-                                <img src="img/hình new final/file FINAL_trang 7.jpg" alt="6" data-name="Catalog Trang 7"
-                                    data-description="Trang nội dung thứ bảy của cẩm nang."
-                                    data-style="Hiện đại, tối giản" data-date="05/2024" data-size="A4"
-                                    data-format="PSD, PNG, PDF" data-software="Adobe Photoshop, Adobe Illustrator"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png,https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                        alt="Photoshop Logo" class="image-logo-small">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png"
-                                        alt="Illustrator Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                            <div class="image-wrapper">
-                                <img src="img/hình new final/file FINAL_trang 8.jpg" alt="6" data-name="Catalog Trang 8"
-                                    data-description="Trang nội dung thứ tám của cẩm nang."
-                                    data-style="Hiện đại, tối giản" data-date="05/2024" data-size="A4"
-                                    data-format="PSD, PNG, PDF" data-software="Adobe Photoshop, Adobe Illustrator"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png,https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                        alt="Photoshop Logo" class="image-logo-small">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png"
-                                        alt="Illustrator Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                            <div class="image-wrapper">
-                                <img src="img/hình new final/file FINAL-10.jpg" alt="7" data-name="Catalog Trang 10"
-                                    data-description="Trang nội dung của cẩm nang." data-style="Hiện đại, tối giản"
-                                    data-date="05/2024" data-size="A4" data-format="PSD, PNG, PDF"
-                                    data-software="Adobe Photoshop, Adobe Illustrator"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png,https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                        alt="Photoshop Logo" class="image-logo-small">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png"
-                                        alt="Illustrator Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                            <div class="image-wrapper">
-                                <img src="img/hình new final/file FINAL-11.jpg" alt="8" data-name="Catalog Trang 11"
-                                    data-description="Trang nội dung của cẩm nang." data-style="Hiện đại, tối giản"
-                                    data-date="05/2024" data-size="A4" data-format="PSD, PNG, PDF"
-                                    data-software="Adobe Photoshop, Adobe Illustrator"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png,https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                        alt="Photoshop Logo" class="image-logo-small">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png"
-                                        alt="Illustrator Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                            <div class="image-wrapper">
-                                <img src="img/hình new final/file FINAL-12.jpg" alt="9" data-name="Catalog Trang 12"
-                                    data-description="Trang nội dung của cẩm nang." data-style="Hiện đại, tối giản"
-                                    data-date="05/2024" data-size="A4" data-format="PSD, PNG, PDF"
-                                    data-software="Adobe Photoshop, Adobe Illustrator"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png,https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                        alt="Photoshop Logo" class="image-logo-small">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png"
-                                        alt="Illustrator Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                            <div class="image-wrapper">
-                                <img src="img/hình new final/file FINAL-13.jpg" alt="10" data-name="Catalog Trang 13"
-                                    data-description="Trang nội dung của cẩm nang." data-style="Hiện đại, tối giản"
-                                    data-date="05/2024" data-size="A4" data-format="PSD, PNG, PDF"
-                                    data-software="Adobe Photoshop, Adobe Illustrator"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png,https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                        alt="Photoshop Logo" class="image-logo-small">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png"
-                                        alt="Illustrator Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                            <div class="image-wrapper">
-                                <img src="img/hình new final/file FINAL-14.jpg" alt="11" data-name="Catalog Trang 14"
-                                    data-description="Trang nội dung của cẩm nang." data-style="Hiện đại, tối giản"
-                                    data-date="05/2024" data-size="A4" data-format="PSD, PNG, PDF"
-                                    data-software="Adobe Photoshop, Adobe Illustrator"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png,https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                        alt="Photoshop Logo" class="image-logo-small">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png"
-                                        alt="Illustrator Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                            <div class="image-wrapper">
-                                <img src="img/hình new final/file FINAL-15.jpg" alt="12" data-name="Catalog Trang 15"
-                                    data-description="Trang nội dung của cẩm nang." data-style="Hiện đại, tối giản"
-                                    data-date="05/2024" data-size="A4" data-format="PSD, PNG, PDF"
-                                    data-software="Adobe Photoshop, Adobe Illustrator"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png,https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                        alt="Photoshop Logo" class="image-logo-small">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png"
-                                        alt="Illustrator Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                            <div class="image-wrapper">
-                                <img src="img/hình new final/file FINAL-16.jpg" alt="13" data-name="Catalog Trang 16"
-                                    data-description="Trang nội dung của cẩm nang." data-style="Hiện đại, tối giản"
-                                    data-date="05/2024" data-size="A4" data-format="PSD, PNG, PDF"
-                                    data-software="Adobe Photoshop, Adobe Illustrator"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png,https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                        alt="Photoshop Logo" class="image-logo-small">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png"
-                                        alt="Illustrator Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                            <div class="image-wrapper">
-                                <img src="img/hình new final/file FINAL-17.jpg" alt="14" data-name="Catalog Trang 17"
-                                    data-description="Trang nội dung của cẩm nang." data-style="Hiện đại, tối giản"
-                                    data-date="05/2024" data-size="A4" data-format="PSD, PNG, PDF"
-                                    data-software="Adobe Photoshop, Adobe Illustrator"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png,https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                        alt="Photoshop Logo" class="image-logo-small">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png"
-                                        alt="Illustrator Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                            <div class="image-wrapper">
-                                <img src="img/hình new final/file FINAL-18.jpg" alt="15" data-name="Catalog Trang 18"
-                                    data-description="Trang nội dung của cẩm nang." data-style="Hiện đại, tối giản"
-                                    data-date="05/2024" data-size="A4" data-format="PSD, PNG, PDF"
-                                    data-software="Adobe Photoshop, Adobe Illustrator"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png,https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                        alt="Photoshop Logo" class="image-logo-small">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png"
-                                        alt="Illustrator Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                            <div class="image-wrapper">
-                                <img src="img/hình new final/file FINAL-19.jpg" alt="16" data-name="Catalog Trang 19"
-                                    data-description="Trang nội dung của cẩm nang." data-style="Hiện đại, tối giản"
-                                    data-date="05/2024" data-size="A4" data-format="PSD, PNG, PDF"
-                                    data-software="Adobe Photoshop, Adobe Illustrator"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png,https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                        alt="Photoshop Logo" class="image-logo-small">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png"
-                                        alt="Illustrator Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                            <div class="image-wrapper">
-                                <img src="img/hình new final/file FINAL-20.jpg" alt="17" data-name="Catalog Trang 20"
-                                    data-description="Trang nội dung của cẩm nang." data-style="Hiện đại, tối giản"
-                                    data-date="05/2024" data-size="A4" data-format="PSD, PNG, PDF"
-                                    data-software="Adobe Photoshop, Adobe Illustrator"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png,https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                        alt="Photoshop Logo" class="image-logo-small">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png"
-                                        alt="Illustrator Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                            <div class="image-wrapper">
-                                <img src="img/hình new final/file FINAL-21.jpg" alt="18" data-name="Catalog Trang 21"
-                                    data-description="Trang nội dung của cẩm nang." data-style="Hiện đại, tối giản"
-                                    data-date="05/2024" data-size="A4" data-format="PSD, PNG, PDF"
-                                    data-software="Adobe Photoshop, Adobe Illustrator"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png,https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                        alt="Photoshop Logo" class="image-logo-small">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png"
-                                        alt="Illustrator Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                            <div class="image-wrapper">
-                                <img src="img/hình new final/file FINAL-22.jpg" alt="19" data-name="Catalog Trang 22"
-                                    data-description="Trang nội dung của cẩm nang." data-style="Hiện đại, tối giản"
-                                    data-date="05/2024" data-size="A4" data-format="PSD, PNG, PDF"
-                                    data-software="Adobe Photoshop, Adobe Illustrator"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png,https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                        alt="Photoshop Logo" class="image-logo-small">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png"
-                                        alt="Illustrator Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                            <div class="image-wrapper">
-                                <img src="img/hình new final/file FINAL-23.jpg" alt="20" data-name="Catalog Trang 23"
-                                    data-description="Trang nội dung của cẩm nang." data-style="Hiện đại, tối giản"
-                                    data-date="05/2024" data-size="A4" data-format="PSD, PNG, PDF"
-                                    data-software="Adobe Photoshop, Adobe Illustrator"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png,https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                        alt="Photoshop Logo" class="image-logo-small">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png"
-                                        alt="Illustrator Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                            <div class="image-wrapper">
-                                <img src="img/hình new final/file FINAL-24.jpg" alt="6" data-name="Catalog Trang 24"
-                                    data-description="Trang nội dung của cẩm nang." data-style="Hiện đại, tối giản"
-                                    data-date="05/2024" data-size="A4" data-format="PSD, PNG, PDF"
-                                    data-software="Adobe Photoshop, Adobe Illustrator"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png,https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                        alt="Photoshop Logo" class="image-logo-small">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png"
-                                        alt="Illustrator Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                            <div class="image-wrapper">
-                                <img src="img/hình new final/file FINAL-25.jpg" alt="6" data-name="Catalog Trang 25"
-                                    data-description="Trang nội dung của cẩm nang." data-style="Hiện đại, tối giản"
-                                    data-date="05/2024" data-size="A4" data-format="PSD, PNG, PDF"
-                                    data-software="Adobe Photoshop, Adobe Illustrator"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png,https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                        alt="Photoshop Logo" class="image-logo-small">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png"
-                                        alt="Illustrator Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                            <div class="image-wrapper">
-                                <img src="img/hình new final/file FINAL-26.jpg" alt="6" data-name="Catalog Trang 26"
-                                    data-description="Trang nội dung của cẩm nang." data-style="Hiện đại, tối giản"
-                                    data-date="05/2024" data-size="A4" data-format="PSD, PNG, PDF"
-                                    data-software="Adobe Photoshop, Adobe Illustrator"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png,https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                        alt="Photoshop Logo" class="image-logo-small">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png"
-                                        alt="Illustrator Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                            <div class="image-wrapper">
-                                <img src="img/hình new final/file FINAL-27.jpg" alt="6" data-name="Catalog Trang 27"
-                                    data-description="Trang nội dung của cẩm nang." data-style="Hiện đại, tối giản"
-                                    data-date="05/2024" data-size="A4" data-format="PSD, PNG, PDF"
-                                    data-software="Adobe Photoshop, Adobe Illustrator"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png,https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                        alt="Photoshop Logo" class="image-logo-small">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png"
-                                        alt="Illustrator Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                            <div class="image-wrapper">
-                                <img src="img/hình new final/file FINAL-28.jpg" alt="6" data-name="Catalog Trang 28"
-                                    data-description="Trang nội dung của cẩm nang." data-style="Hiện đại, tối giản"
-                                    data-date="05/2024" data-size="A4" data-format="PSD, PNG, PDF"
-                                    data-software="Adobe Photoshop, Adobe Illustrator"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png,https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                        alt="Photoshop Logo" class="image-logo-small">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png"
-                                        alt="Illustrator Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                            <div class="image-wrapper">
-                                <img src="img/hình new final/file FINAL-29.jpg" alt="6" data-name="Catalog Trang 29"
-                                    data-description="Trang nội dung của cẩm nang." data-style="Hiện đại, tối giản"
-                                    data-date="05/2024" data-size="A4" data-format="PSD, PNG, PDF"
-                                    data-software="Adobe Photoshop, Adobe Illustrator"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png,https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                        alt="Photoshop Logo" class="image-logo-small">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png"
-                                        alt="Illustrator Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                            <div class="image-wrapper">
-                                <img src="img/hình new final/file FINAL-30.jpg" alt="6" data-name="Catalog Trang 30"
-                                    data-description="Trang nội dung của cẩm nang." data-style="Hiện đại, tối giản"
-                                    data-date="05/2024" data-size="A4" data-format="PSD, PNG, PDF"
-                                    data-software="Adobe Photoshop, Adobe Illustrator"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png,https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                        alt="Photoshop Logo" class="image-logo-small">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png"
-                                        alt="Illustrator Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                            <div class="image-wrapper">
-                                <img src="img/hình new final/file FINAL-31.jpg" alt="6" data-name="Catalog Trang 31"
-                                    data-description="Trang nội dung của cẩm nang." data-style="Hiện đại, tối giản"
-                                    data-date="05/2024" data-size="A4" data-format="PSD, PNG, PDF"
-                                    data-software="Adobe Photoshop, Adobe Illustrator"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png,https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                        alt="Photoshop Logo" class="image-logo-small">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png"
-                                        alt="Illustrator Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                            <div class="image-wrapper">
-                                <img src="img/hình new final/file FINAL-32.jpg" alt="6" data-name="Catalog Trang 32"
-                                    data-description="Trang nội dung của cẩm nang." data-style="Hiện đại, tối giản"
-                                    data-date="05/2024" data-size="A4" data-format="PSD, PNG, PDF"
-                                    data-software="Adobe Photoshop, Adobe Illustrator"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png,https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                        alt="Photoshop Logo" class="image-logo-small">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png"
-                                        alt="Illustrator Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                            <div class="image-wrapper">
-                                <img src="img/hình new final/file FINAL-33.jpg" alt="6" data-name="Catalog Trang 33"
-                                    data-description="Trang nội dung của cẩm nang." data-style="Hiện đại, tối giản"
-                                    data-date="05/2024" data-size="A4" data-format="PSD, PNG, PDF"
-                                    data-software="Adobe Photoshop, Adobe Illustrator"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png,https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                        alt="Photoshop Logo" class="image-logo-small">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png"
-                                        alt="Illustrator Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                            <div class="image-wrapper">
-                                <img src="img/hình new final/file FINAL-34.jpg" alt="6" data-name="Catalog Trang 34"
-                                    data-description="Trang nội dung của cẩm nang." data-style="Hiện đại, tối giản"
-                                    data-date="05/2024" data-size="A4" data-format="PSD, PNG, PDF"
-                                    data-software="Adobe Photoshop, Adobe Illustrator"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png,https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                        alt="Photoshop Logo" class="image-logo-small">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png"
-                                        alt="Illustrator Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                            <div class="image-wrapper">
-                                <img src="img/hình new final/file FINAL-35.jpg" alt="6" data-name="Catalog Trang 35"
-                                    data-description="Trang nội dung của cẩm nang." data-style="Hiện đại, tối giản"
-                                    data-date="05/2024" data-size="A4" data-format="PSD, PNG, PDF"
-                                    data-software="Adobe Photoshop, Adobe Illustrator"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png,https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                        alt="Photoshop Logo" class="image-logo-small">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png"
-                                        alt="Illustrator Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                            <div class="image-wrapper">
-                                <img src="img/hình new final/file FINAL-36.jpg" alt="6" data-name="Catalog Trang 36"
-                                    data-description="Trang nội dung của cẩm nang." data-style="Hiện đại, tối giản"
-                                    data-date="05/2024" data-size="A4" data-format="PSD, PNG, PDF"
-                                    data-software="Adobe Photoshop, Adobe Illustrator"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png,https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                        alt="Photoshop Logo" class="image-logo-small">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png"
-                                        alt="Illustrator Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                            <div class="image-wrapper">
-                                <img src="img/hình new final/file FINAL-37.jpg" alt="6" data-name="Catalog Trang 37"
-                                    data-description="Trang nội dung của cẩm nang." data-style="Hiện đại, tối giản"
-                                    data-date="05/2024" data-size="A4" data-format="PSD, PNG, PDF"
-                                    data-software="Adobe Photoshop, Adobe Illustrator"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png,https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                        alt="Photoshop Logo" class="image-logo-small">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png"
-                                        alt="Illustrator Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                            <div class="image-wrapper">
-                                <img src="img/hình new final/file FINAL-38.jpg" alt="6" data-name="Catalog Trang 38"
-                                    data-description="Trang nội dung của cẩm nang." data-style="Hiện đại, tối giản"
-                                    data-date="05/2024" data-size="A4" data-format="PSD, PNG, PDF"
-                                    data-software="Adobe Photoshop, Adobe Illustrator"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png,https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                        alt="Photoshop Logo" class="image-logo-small">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png"
-                                        alt="Illustrator Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                            <div class="image-wrapper">
-                                <img src="img/hình new final/file FINAL-39.jpg" alt="6" data-name="Catalog Trang 39"
-                                    data-description="Trang nội dung của cẩm nang." data-style="Hiện đại, tối giản"
-                                    data-date="05/2024" data-size="A4" data-format="PSD, PNG, PDF"
-                                    data-software="Adobe Photoshop, Adobe Illustrator"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png,https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                        alt="Photoshop Logo" class="image-logo-small">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png"
-                                        alt="Illustrator Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                            <div class="image-wrapper">
-                                <img src="img/hình new final/file FINAL-40.jpg" alt="6" data-name="Catalog Trang 40"
-                                    data-description="Trang nội dung của cẩm nang." data-style="Hiện đại, tối giản"
-                                    data-date="05/2024" data-size="A4" data-format="PSD, PNG, PDF"
-                                    data-software="Adobe Photoshop, Adobe Illustrator"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png,https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                        alt="Photoshop Logo" class="image-logo-small">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png"
-                                        alt="Illustrator Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                            <div class="image-wrapper">
-                                <img src="img/hình new final/file FINAL-41.jpg" alt="6" data-name="Catalog Trang 41"
-                                    data-description="Trang nội dung của cẩm nang." data-style="Hiện đại, tối giản"
-                                    data-date="05/2024" data-size="A4" data-format="PSD, PNG, PDF"
-                                    data-software="Adobe Photoshop, Adobe Illustrator"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png,https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                        alt="Photoshop Logo" class="image-logo-small">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png"
-                                        alt="Illustrator Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                            <div class="image-wrapper">
-                                <img src="img/hình new final/file FINAL-42.jpg" alt="6" data-name="Catalog Trang 42"
-                                    data-description="Trang nội dung của cẩm nang." data-style="Hiện đại, tối giản"
-                                    data-date="05/2024" data-size="A4" data-format="PSD, PNG, PDF"
-                                    data-software="Adobe Photoshop, Adobe Illustrator"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png,https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                        alt="Photoshop Logo" class="image-logo-small">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png"
-                                        alt="Illustrator Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                            <div class="image-wrapper">
-                                <img src="img/hình new final/file FINAL-43.jpg" alt="6" data-name="Catalog Trang 43"
-                                    data-description="Trang nội dung của cẩm nang." data-style="Hiện đại, tối giản"
-                                    data-date="05/2024" data-size="A4" data-format="PSD, PNG, PDF"
-                                    data-software="Adobe Photoshop, Adobe Illustrator"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png,https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                        alt="Photoshop Logo" class="image-logo-small">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png"
-                                        alt="Illustrator Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                            <div class="image-wrapper">
-                                <img src="img/hình new final/file FINAL-44.jpg" alt="6" data-name="Catalog Trang 44"
-                                    data-description="Trang nội dung của cẩm nang." data-style="Hiện đại, tối giản"
-                                    data-date="05/2024" data-size="A4" data-format="PSD, PNG, PDF"
-                                    data-software="Adobe Photoshop, Adobe Illustrator"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png,https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                        alt="Photoshop Logo" class="image-logo-small">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png"
-                                        alt="Illustrator Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                        </div>
-                        <h4 style="text-align: center; color: red; text-align:center; margin: 0px -5px 0px 0px;">CATALOG
-                            THIẾT KẾ CẨM NANG GIỚI THIỆU CÁC NGHỀ TRONG KHOA CÔNG NGHỆ THÔNG TIN CỦA TRƯỜNG CAO ĐẲNG KỸ
-                            THUẬT CÔNG NGHỆ BR-VT<br></h4>
-                        <p style="text-align: justify;"></p>
-                    </div>
-                </section>
+        // Render Pagination
+        if (pageData.totalPages > 1) {
+          let pHtml = `<button type="button" class="filter-tab" data-page="${currentPage - 1}" ${currentPage <= 1 ? 'disabled style="opacity:0.35;cursor:not-allowed"' : ''}>← Trước</button>`;
+          for (let i = 1; i <= pageData.totalPages; i++) {
+            pHtml += `<button type="button" class="filter-tab font-mono-num ${i === currentPage ? 'is-active' : ''}" data-page="${i}">${i}</button>`;
+          }
+          pHtml += `<button type="button" class="filter-tab" data-page="${currentPage + 1}" ${currentPage >= pageData.totalPages ? 'disabled style="opacity:0.35;cursor:not-allowed"' : ''}>Tiếp →</button>`;
+          paginationEl.innerHTML = pHtml;
+        } else {
+          paginationEl.innerHTML = '';
+        }
 
-                <section id="design-Animation" class="fade-in-element project" data-page="3">
-                    <div class="project-content">
-                        <h3>Làm phim hoạt hình rùa và thỏ</h3>
-                        <div>
-                            <video width="100%" controls>
-                                <source src="video/bài full.mp4" type="video/mp4">
-                                Trình duyệt của bạn không hỗ trợ thẻ video.
-                            </video>
-                        </div>
-                    </div>
-                </section>
+        SiteUI.observeReveals(listEl);
+      }
 
-                <section id="design-Baocao" class="fade-in-element project" data-page="4">
-                    <div class="project-content">
-                        <h3>Design Cuốn Báo cáo thực hành tại xưởng in của Doanh nghiệp Hương Ngọc</h3>
-                        <div class="animated-text" style="text-align: center;">
-                            <div class="image-wrapper">
-                                <img src="img/tờ 1.png" alt="1" data-name="Báo cáo trang 1"
-                                    data-description="Trang đầu của báo cáo thực hành in ấn."
-                                    data-style="Chuyên nghiệp, thông tin" data-date="03/2024" data-size="A4"
-                                    data-format="PSD, PNG, PDF" data-software="Adobe InDesign, Adobe Photoshop"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png,https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Adobe_InDesign_CC_icon.svg/2101px-Adobe_InDesign_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png"
-                                        alt="Illustrator Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                            <div class="image-wrapper">
-                                <img src="img/tờ 2.png" alt="2" data-name="Báo cáo trang 2"
-                                    data-description="Trang hai của báo cáo thực hành in ấn."
-                                    data-style="Chuyên nghiệp, thông tin" data-date="03/2024" data-size="A4"
-                                    data-format="PSD, PNG, PDF" data-software="Adobe InDesign, Adobe Photoshop"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png,https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Adobe_InDesign_CC_icon.svg/2101px-Adobe_InDesign_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png"
-                                        alt="Illustrator Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                            <div class="image-wrapper">
-                                <img src="img/tờ 3.png" alt="3" data-name="Báo cáo trang 3"
-                                    data-description="Trang ba của báo cáo thực hành in ấn."
-                                    data-style="Chuyên nghiệp, thông tin" data-date="03/2024" data-size="A4"
-                                    data-format="PSD, PNG, PDF" data-software="Adobe InDesign, Adobe Photoshop"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png,https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Adobe_InDesign_CC_icon.svg/2101px-Adobe_InDesign_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png"
-                                        alt="Illustrator Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                            <div class="image-wrapper">
-                                <img src="img/tờ 4.png" alt="4" data-name="Báo cáo trang 4"
-                                    data-description="Trang bốn của báo cáo thực hành in ấn."
-                                    data-style="Chuyên nghiệp, thông tin" data-date="03/2024" data-size="A4"
-                                    data-format="PSD, PNG, PDF" data-software="Adobe InDesign, Adobe Photoshop"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png,https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Adobe_InDesign_CC_icon.svg/2101px-Adobe_InDesign_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png"
-                                        alt="Illustrator Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                            <div class="image-wrapper">
-                                <img src="img/tờ 5.png" alt="5" data-name="Báo cáo trang 5"
-                                    data-description="Trang năm của báo cáo thực hành in ấn."
-                                    data-style="Chuyên nghiệp, thông tin" data-date="03/2024" data-size="A4"
-                                    data-format="PSD, PNG, PDF" data-software="Adobe InDesign, Adobe Photoshop"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png,https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Adobe_InDesign_CC_icon.svg/2101px-Adobe_InDesign_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png"
-                                        alt="Illustrator Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                            <div class="image-wrapper">
-                                <img src="img/tờ 6.png" alt="6" data-name="Báo cáo trang 6"
-                                    data-description="Trang sáu của báo cáo thực hành in ấn."
-                                    data-style="Chuyên nghiệp, thông tin" data-date="03/2024" data-size="A4"
-                                    data-format="PSD, PNG, PDF" data-software="Adobe InDesign, Adobe Photoshop"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png,https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Adobe_InDesign_CC_icon.svg/2101px-Adobe_InDesign_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png"
-                                        alt="Illustrator Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                            <div class="image-wrapper">
-                                <img src="img/tờ 7.png" alt="7" data-name="Báo cáo trang 7"
-                                    data-description="Trang bảy của báo cáo thực hành in ấn."
-                                    data-style="Chuyên nghiệp, thông tin" data-date="03/2024" data-size="A4"
-                                    data-format="PSD, PNG, PDF" data-software="Adobe InDesign, Adobe Photoshop"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png,https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Adobe_InDesign_CC_icon.svg/2101px-Adobe_InDesign_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png"
-                                        alt="Illustrator Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                            <div class="image-wrapper">
-                                <img src="img/tờ 8.png" alt="8" data-name="Báo cáo trang 8"
-                                    data-description="Trang tám của báo cáo thực hành in ấn."
-                                    data-style="Chuyên nghiệp, thông tin" data-date="03/2024" data-size="A4"
-                                    data-format="PSD, PNG, PDF" data-software="Adobe InDesign, Adobe Photoshop"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png,https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Adobe_InDesign_CC_icon.svg/2101px-Adobe_InDesign_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png"
-                                        alt="Illustrator Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                            <div class="image-wrapper">
-                                <img src="img/tờ 9.png" alt="9" data-name="Báo cáo trang 9"
-                                    data-description="Trang chín của báo cáo thực hành in ấn."
-                                    data-style="Chuyên nghiệp, thông tin" data-date="03/2024" data-size="A4"
-                                    data-format="PSD, PNG, PDF" data-software="Adobe InDesign, Adobe Photoshop"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png,https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Adobe_InDesign_CC_icon.svg/2101px-Adobe_InDesign_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png"
-                                        alt="Illustrator Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                            <div class="image-wrapper">
-                                <img src="img/tờ 10.png" alt="10" data-name="Báo cáo trang 10"
-                                    data-description="Trang mười của báo cáo thực hành in ấn."
-                                    data-style="Chuyên nghiệp, thông tin" data-date="03/2024" data-size="A4"
-                                    data-format="PSD, PNG, PDF" data-software="Adobe InDesign, Adobe Photoshop"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png,https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Adobe_InDesign_CC_icon.svg/2101px-Adobe_InDesign_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png"
-                                        alt="Illustrator Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                            <div class="image-wrapper">
-                                <img src="img/tờ 11.png" alt="11" data-name="Báo cáo trang 11"
-                                    data-description="Trang mười một của báo cáo thực hành in ấn."
-                                    data-style="Chuyên nghiệp, thông tin" data-date="03/2024" data-size="A4"
-                                    data-format="PSD, PNG, PDF" data-software="Adobe InDesign, Adobe Photoshop"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png,https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Adobe_InDesign_CC_icon.svg/2101px-Adobe_InDesign_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png"
-                                        alt="Illustrator Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                            <div class="image-wrapper">
-                                <img src="img/tờ 12.png" alt="12" data-name="Báo cáo trang 12"
-                                    data-description="Trang mười hai của báo cáo thực hành in ấn."
-                                    data-style="Chuyên nghiệp, thông tin" data-date="03/2024" data-size="A4"
-                                    data-format="PSD, PNG, PDF" data-software="Adobe InDesign, Adobe Photoshop"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png,https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Adobe_InDesign_CC_icon.svg/2101px-Adobe_InDesign_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png"
-                                        alt="Illustrator Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                            <div class="image-wrapper">
-                                <img src="img/tờ 13.png" alt="13" data-name="Báo cáo trang 13"
-                                    data-description="Trang mười ba của báo cáo thực hành in ấn."
-                                    data-style="Chuyên nghiệp, thông tin" data-date="03/2024" data-size="A4"
-                                    data-format="PSD, PNG, PDF" data-software="Adobe InDesign, Adobe Photoshop"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png,https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Adobe_InDesign_CC_icon.svg/2101px-Adobe_InDesign_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png"
-                                        alt="Illustrator Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                            <div class="image-wrapper">
-                                <img src="img/tờ 14.png" alt="14" data-name="Báo cáo trang 14"
-                                    data-description="Trang mười bốn của báo cáo thực hành in ấn."
-                                    data-style="Chuyên nghiệp, thông tin" data-date="03/2024" data-size="A4"
-                                    data-format="PSD, PNG, PDF" data-software="Adobe InDesign, Adobe Photoshop"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png,https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Adobe_InDesign_CC_icon.svg/2101px-Adobe_InDesign_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png"
-                                        alt="Illustrator Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                            <div class="image-wrapper">
-                                <img src="img/tờ 15.png" alt="15" data-name="Báo cáo trang 15"
-                                    data-description="Trang mười lăm của báo cáo thực hành in ấn."
-                                    data-style="Chuyên nghiệp, thông tin" data-date="03/2024" data-size="A4"
-                                    data-format="PSD, PNG, PDF" data-software="Adobe InDesign, Adobe Photoshop"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png,https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Adobe_InDesign_CC_icon.svg/2101px-Adobe_InDesign_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png"
-                                        alt="Illustrator Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                            <div class="image-wrapper">
-                                <img src="img/tờ 16.png" alt="16" data-name="Báo cáo trang 16"
-                                    data-description="Trang mười sáu của báo cáo thực hành in ấn."
-                                    data-style="Chuyên nghiệp, thông tin" data-date="03/2024" data-size="A4"
-                                    data-format="PSD, PNG, PDF" data-software="Adobe InDesign, Adobe Photoshop"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png,https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Adobe_InDesign_CC_icon.svg/2101px-Adobe_InDesign_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png"
-                                        alt="Illustrator Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                            <div class="image-wrapper">
-                                <img src="img/tờ 17.png" alt="17" data-name="Báo cáo trang 17"
-                                    data-description="Trang mười bảy của báo cáo thực hành in ấn."
-                                    data-style="Chuyên nghiệp, thông tin" data-date="03/2024" data-size="A4"
-                                    data-format="PSD, PNG, PDF" data-software="Adobe InDesign, Adobe Photoshop"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png,https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Adobe_InDesign_CC_icon.svg/2101px-Adobe_InDesign_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png"
-                                        alt="Illustrator Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                            <div class="image-wrapper">
-                                <img src="img/tờ 18.png" alt="18" data-name="Báo cáo trang 18"
-                                    data-description="Trang mười tám của báo cáo thực hành in ấn."
-                                    data-style="Chuyên nghiệp, thông tin" data-date="03/2024" data-size="A4"
-                                    data-format="PSD, PNG, PDF" data-software="Adobe InDesign, Adobe Photoshop"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png,https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Adobe_InDesign_CC_icon.svg/2101px-Adobe_InDesign_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png"
-                                        alt="Illustrator Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                            <div class="image-wrapper">
-                                <img src="img/tờ 19.png" alt="19" data-name="Báo cáo trang 19"
-                                    data-description="Trang mười chín của báo cáo thực hành in ấn."
-                                    data-style="Chuyên nghiệp, thông tin" data-date="03/2024" data-size="A4"
-                                    data-format="PSD, PNG, PDF" data-software="Adobe InDesign, Adobe Photoshop"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png,https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Adobe_InDesign_CC_icon.svg/2101px-Adobe_InDesign_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png"
-                                        alt="Illustrator Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                            <div class="image-wrapper">
-                                <img src="img/tờ 20.png" alt="20" data-name="Báo cáo trang 20"
-                                    data-description="Trang hai mươi của báo cáo thực hành in ấn."
-                                    data-style="Chuyên nghiệp, thông tin" data-date="03/2024" data-size="A4"
-                                    data-format="PSD, PNG, PDF" data-software="Adobe InDesign, Adobe Photoshop"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png,https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Adobe_InDesign_CC_icon.svg/2101px-Adobe_InDesign_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png"
-                                        alt="Illustrator Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </section>
+      listEl.addEventListener('click', (e) => {
+        const expandBtn = e.target.closest('[data-toggle-expand]');
+        if (expandBtn) {
+          const id = expandBtn.dataset.toggleExpand;
+          if (expandedProjects.has(id)) expandedProjects.delete(id);
+          else expandedProjects.add(id);
+          render();
+          return;
+        }
 
-                <section id="design-poster1" class="fade-in-element project" data-page="5">
-                    <div class="mask">
-                        <div class="project-content">
-                            <h3>Poster kỉ niệm 50 năm Ngày Giải phóng miền Nam, thống nhất đất nước</h3>
-                            <img src="img/mừng 50 năm thống nhất đát nc.jpg" width="100%"
-                                alt="mừng 50 năm thống nhất đát nc"
-                                data-name="Poster Kỷ niệm 50 năm Giải phóng miền Nam"
-                                data-description="Thiết kế poster kỷ niệm sự kiện lịch sử quan trọng."
-                                data-style="Lịch sử, trang trọng" data-date="04/2025" data-size="A2"
-                                data-format="PSD, JPG, PDF" data-software="Adobe Photoshop"
-                                data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png">
-                            <div class="small-logos-on-image" style="margin-top: 80px;margin-left: 10px;">
-                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                    alt="Photoshop Logo" class="image-logo-small">
-                            </div>
-                        </div>
-                    </div>
-                </section>
+        const thumb = e.target.closest('[data-proj-id]');
+        if (!thumb) return;
+        const proj = projects.find((p) => p.id === thumb.dataset.projId);
+        if (!proj) return;
+        const items = proj.images.map((im) => ({
+          src: im.src,
+          title: im.title,
+          tag: proj.categoryLabel,
+          description: im.description,
+          style: im.style,
+          software: im.software,
+          date: im.date,
+          size: im.size,
+        }));
+        SiteUI.openLightbox(items, Number(thumb.dataset.imgIndex));
+      });
 
-                <section id="design-poster2" class="fade-in-element project" data-page="5">
-                    <div class="mask">
-                        <div class="project-content">
-                            <h3>Poster Run Text Effect</h3>
-                            <img src="img/mask chữ.jpg" width="100%" alt="mask" data-name="Poster Run Text Effect"
-                                data-description="Thiết kế poster với hiệu ứng chữ chạy độc đáo."
-                                data-style="Động, hiện đại" data-date="02/2024" data-size="A3" data-format="PSD, PNG"
-                                data-software="Adobe Photoshop"
-                                data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png">
-                            <div class="small-logos-on-image" style="margin-top: 80px;margin-left: 10px;">
-                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                    alt="Photoshop Logo" class="image-logo-small">
-                            </div>
-                        </div>
-                    </div>
-                </section>
+      paginationEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-page]');
+        if (!btn || btn.disabled) return;
+        currentPage = Number(btn.dataset.page);
+        render();
+        window.scrollTo({ top: 180, behavior: 'smooth' });
+      });
 
-                <section id="design-poster3" class="fade-in-element project" data-page="5">
-                    <div class="mask">
-                        <div class="project-content">
-                            <h3>Poster Sports thể thao</h3>
-                            <img src="img/banner1.jpg" width="100%" alt="mask" data-name="Poster Sports Thể thao"
-                                data-description="Thiết kế poster quảng cáo cho sự kiện thể thao hoặc sản phẩm thể thao."
-                                data-style="Năng động, thể thao" data-date="01/2024" data-size="A3"
-                                data-format="PSD, JPG" data-software="Adobe Photoshop"
-                                data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png">
-                            <div class="small-logos-on-image" style="margin-top: 80px;margin-left: 10px;">
-                                <img src="https://images.seeklogo.com/logo-png/50/1/coreldraw-logo-png_seeklogo-500400.png"
-                                    alt="Corel Logo" class="image-logo-small">
-                            </div>
-                        </div>
-                    </div>
-                </section>
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          activeCat = tab.dataset.cat;
+          currentPage = 1;
+          tabs.forEach((t) => {
+            const active = t === tab;
+            t.classList.toggle('is-active', active);
+            t.setAttribute('aria-selected', String(active));
+          });
+          render();
+        });
+      });
 
-                <section id="design-poster4" class="fade-in-element project" data-page="5">
-                    <div class="mask">
-                        <div class="project-content">
-                            <h3>Poster Đoàn thanh niên</h3>
-                            <img src="img/Backup_of_Thiết kế sự kiện.jpg" width="100%" alt="mask"
-                                data-name="Poster Đoàn Thanh niên"
-                                data-description="Thiết kế poster cho các hoạt động của Đoàn Thanh niên."
-                                data-style="Trẻ trung, năng động" data-date="03/2023" data-size="A3"
-                                data-format="PSD, PNG" data-software="Adobe Photoshop"
-                                data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png">
-                            <div class="small-logos-on-image" style="margin-top: 80px;margin-left: 10px;">
-                                <img src="https://images.seeklogo.com/logo-png/50/1/coreldraw-logo-png_seeklogo-500400.png"
-                                    alt="Corel Logo" class="image-logo-small">
-                            </div>
-                        </div>
-                    </div>
-                </section>
+      searchInput.addEventListener('input', (e) => {
+        query = e.target.value;
+        currentPage = 1;
+        render();
+      });
 
-                <section id="design-poster5" class="fade-in-element project" data-page="5">
-                    <div class="mask">
-                        <div class="project-content">
-                            <h3>Poster Tri ân khách hàng</h3>
-                            <img src="img/tri ân khách hàng.jpg" width="60%"
-                                style="display: flex; justify-content: center;" alt="mask"
-                                data-name="Poster Tri ân khách hàng"
-                                data-description="Thiết kế poster để tri ân khách hàng thân thiết."
-                                data-style="Ấm áp, thân thiện" data-date="12/2023" data-size="A3" data-format="PSD, JPG"
-                                data-software="Adobe Photoshop"
-                                data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png">
-                            <div class="small-logos-on-image" style="margin-top: 80px;margin-left: 10px;">
-                                <img src="https://images.seeklogo.com/logo-png/50/1/coreldraw-logo-png_seeklogo-500400.png"
-                                    alt="Corel Logo" class="image-logo-small">
-                            </div>
-                        </div>
-                    </div>
-                </section>
+      document.getElementById('designerReset')?.addEventListener('click', () => {
+        activeCat = 'all';
+        query = '';
+        currentPage = 1;
+        searchInput.value = '';
+        tabs.forEach((t) => {
+          const active = t.dataset.cat === 'all';
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', String(active));
+        });
+        render();
+      });
 
-                <section id="design-poster6" class="fade-in-element project" data-page="5">
-                    <div class="mask">
-                        <div class="project-content">
-                            <h3>Lịch giáng sinh</h3>
-                            <img src="img/lịch giáng sinh.jpg" width="50%"
-                                style="display: flex; justify-content: center;" alt="mask" data-name="Lịch Giáng sinh"
-                                data-description="Thiết kế lịch theo chủ đề Giáng sinh."
-                                data-style="Giáng sinh, ấm cúng" data-date="11/2023" data-size="A4"
-                                data-format="PSD, PNG" data-software="Adobe Photoshop"
-                                data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png">
-                            <div class="small-logos-on-image" style="margin-top: 80px;margin-left: 10px;">
-                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                    alt="Photoshop Logo" class="image-logo-small">
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <section id="design-poster7" class="fade-in-element project" data-page="5">
-                    <div class="mask">
-                        <div class="project-content">
-                            <h3>Emoj</h3>
-                            <img src="img/emoij.jpg" width="100%" alt="mask" data-name="Thiết kế Emoji"
-                                data-description="Bộ sưu tập các biểu tượng cảm xúc độc đáo."
-                                data-style="Ngộ nghĩnh, biểu cảm" data-date="09/2023" data-size="500x500px"
-                                data-format="PNG, SVG" data-software="Adobe Illustrator"
-                                data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png">
-                            <div class="small-logos-on-image" style="margin-top: 80px;margin-left: 10px;">
-                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png"
-                                    alt="Illustrator Logo" class="image-logo-small">
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <section id="design-poster8" class="fade-in-element project" data-page="5">
-                    <div class="mask">
-                        <div class="project-content">
-                            <h3>Icon</h3>
-                            <img src="img/hình cute.jpg" width="100%" alt="mask" data-name="Bộ Icon"
-                                data-description="Bộ sưu tập các icon đa dạng cho các ứng dụng và website."
-                                data-style="Tối giản, đa năng" data-date="08/2023" data-size="Vector"
-                                data-format="SVG, PNG" data-software="Adobe Illustrator"
-                                data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png">
-                            <div class="small-logos-on-image" style="margin-top: 80px;margin-left: 10px;">
-                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/3840px-Adobe_Illustrator_CC_icon.svg.png"
-                                    alt="Illustrator Logo" class="image-logo-small">
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <section id="design-poster9" class="fade-in-element project" data-page="5">
-                    <div class="mask">
-                        <div class="project-content">
-                            <h3>Iphone</h3>
-                            <img src="img/baif moiws.png" width="40%" style="display: flex; justify-content: center;"
-                                alt="mask" data-name="Thiết kế iPhone"
-                                data-description="Thiết kế giao diện và hình ảnh liên quan đến iPhone."
-                                data-style="Hiện đại, công nghệ" data-date="10/2023" data-size="Digital"
-                                data-format="PSD, PNG" data-software="Adobe Photoshop"
-                                data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png">
-                            <div class="small-logos-on-image" style="margin-top: 80px;margin-left: 10px;">
-                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                    alt="Photoshop Logo" class="image-logo-small">
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <section id="design-poster10" class="fade-in-element project" data-page="5">
-                    <div class="mask">
-                        <div class="project-content">
-                            <h3>Thiết kế banner mừng quốc khánh mùng 2/9</h3>
-                            <img src="img/portfolio/QUOC KHANH/1.jpg" width="100%"
-                                style="display: flex; justify-content: center;" alt="mask"
-                                data-name=" quốc khánh mùng 2/9"
-                                data-description="Thiết kế banner mừng quốc khánh mùng 2/9." data-style="Ấm áp"
-                                data-date="25/8/2025" data-size="no size" data-format="PSD, JPG"
-                                data-software="Adobe Photoshop"
-                                data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png">
-                            <div class="small-logos-on-image" style="margin-top: 80px;margin-left: 10px;">
-                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                    alt="Corel Logo" class="image-logo-small">
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <section id="design-background" class="fade-in-element project" data-page="6">
-                    <div class="mask">
-                        <div class="project-content">
-                            <h3>Background biển của tui :3</h3>
-                            <img src="img/biển.jpg" width="100%" alt="0" data-name="Background Biển"
-                                data-description="Hình nền phong cảnh biển." data-style="Thiên nhiên, thư giãn"
-                                data-date="06/2023" data-size="1920x1080px" data-format="JPG"
-                                data-software="Adobe Photoshop"
-                                data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png">
-                            <div class="small-logos-on-image" style="margin-top: 80px;margin-left: 10px;">
-                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                    alt="Photoshop Logo" class="image-logo-small">
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <section id="design-background1" class="fade-in-element project" data-page="6">
-                    <div class="mask">
-                        <div class="project-content">
-                            <h3>Background hồng của tui :3</h3>
-                            <img src="img/hồng.jpg" width="100%" alt="1" data-name="Background Hồng"
-                                data-description="Hình nền với tông màu hồng dịu nhẹ." data-style="Mơ màng, dễ thương"
-                                data-date="07/2023" data-size="1920x1080px" data-format="JPG"
-                                data-software="Adobe Photoshop"
-                                data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png">
-                            <div class="small-logos-on-image" style="margin-top: 80px;margin-left: 10px;">
-                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                    alt="Photoshop Logo" class="image-logo-small">
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <section id="design-background2" class="fade-in-element project" data-page="6">
-                    <div class="mask">
-                        <div class="project-content">
-                            <h3>Background cổ trang của tui :3</h3>
-                            <img src="img/cổ trang.jpg" width="100%" alt="2" data-name="Background Cổ Trang"
-                                data-description="Hình nền mang phong cách cổ trang, truyền thống."
-                                data-style="Cổ điển, huyền bí" data-date="08/2023" data-size="1920x1080px"
-                                data-format="JPG" data-software="Adobe Photoshop"
-                                data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png">
-                            <div class="small-logos-on-image" style="margin-top: 80px;margin-left: 10px;">
-                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                    alt="Photoshop Logo" class="image-logo-small">
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <section id="design-background3" class="fade-in-element project" data-page="6">
-                    <div class="mask">
-                        <div class="project-content">
-                            <h3>Background hồng ver2 của tui :3</h3>
-                            <img src="img/hồng x2.jpg" width="100%" alt="3" data-name="Background Hồng Ver2"
-                                data-description="Phiên bản khác của hình nền màu hồng."
-                                data-style="Hiện đại, nhẹ nhàng" data-date="09/2023" data-size="1920x1080px"
-                                data-format="JPG" data-software="Adobe Photoshop"
-                                data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png">
-                            <div class="small-logos-on-image" style="margin-top: 80px;margin-left: 10px;">
-                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                    alt="Photoshop Logo" class="image-logo-small">
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <section id="design-background4" class="fade-in-element project" data-page="6">
-                    <div class="mask">
-                        <div class="project-content">
-                            <h3>Background lesbian của tui :3</h3>
-                            <img src="img/lesbian cờ.jpg" width="100%" alt="4" data-name="Background Lesbian Flag"
-                                data-description="Hình nền với cờ Lesbian Pride." data-style="Tự hào, hiện đại"
-                                data-date="10/2023" data-size="1920x1080px" data-format="JPG"
-                                data-software="Adobe Photoshop"
-                                data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png">
-                            <div class="small-logos-on-image" style="margin-top: 80px;margin-left: 10px;">
-                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                    alt="Photoshop Logo" class="image-logo-small">
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <section id="design-background5" class="fade-in-element project" data-page="6">
-                    <div class="mask">
-                        <div class="project-content">
-                            <h3>Background Thiên thần và ác ma của tui :3</h3>
-                            <img src="img/thiên thần ác ma.jpg" width="100%" alt="5"
-                                data-name="Background Thiên thần và ác ma"
-                                data-description="Hình nền với chủ đề thiên thần và ác quỷ."
-                                data-style="Tối tăm, huyền ảo" data-date="11/2023" data-size="1920x1080px"
-                                data-format="JPG" data-software="Adobe Photoshop"
-                                data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png">
-                            <div class="small-logos-on-image" style="margin-top: 80px;margin-left: 10px;">
-                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                    alt="Photoshop Logo" class="image-logo-small">
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <section id="design-background6" class="fade-in-element project" data-page="6">
-                    <div class="mask">
-                        <div class="project-content">
-                            <h3>Background Tím của tui :3</h3>
-                            <img src="img/tím.png" width="100%" alt="6" data-name="Background Tím"
-                                data-description="Hình nền tông màu tím." data-style="Thanh lịch, bí ẩn"
-                                data-date="12/2023" data-size="1920x1080px" data-format="PNG"
-                                data-software="Adobe Photoshop"
-                                data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png">
-                            <div class="small-logos-on-image" style="margin-top: 80px;margin-left: 10px;">
-                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                    alt="Photoshop Logo" class="image-logo-small">
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <section id="design-background7" class="fade-in-element project" data-page="6">
-                    <div class="mask">
-                        <div class="project-content">
-                            <h3>Background giấy xé của tui :3</h3>
-                            <img src="img/hinh nen chi trinh 2.jpg" width="100%" alt="7" data-name="Background Giấy Xé"
-                                data-description="Hình nền với hiệu ứng giấy bị xé." data-style="Độc đáo, phá cách"
-                                data-date="01/2024" data-size="1920x1080px" data-format="JPG"
-                                data-software="Adobe Photoshop"
-                                data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png">
-                            <div class="small-logos-on-image" style="margin-top: 80px;margin-left: 10px;">
-                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                    alt="Photoshop Logo" class="image-logo-small">
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <section id="design-background8" class="fade-in-element project" data-page="6">
-                    <div class="mask">
-                        <div class="project-content">
-                            <h3>Background xanh dương của tui :3</h3>
-                            <img src="img/hinh nen chi trinh.jpg" width="100%" alt="8" data-name="Background Xanh Dương"
-                                data-description="Hình nền với tông màu xanh dương." data-style="Mát mẻ, trong lành"
-                                data-date="02/2024" data-size="1920x1080px" data-format="JPG"
-                                data-software="Adobe Photoshop"
-                                data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png">
-                            <div class="small-logos-on-image" style="margin-top: 80px;margin-left: 10px;">
-                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                    alt="Photoshop Logo" class="image-logo-small">
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <section id="design-background9" class="fade-in-element project" data-page="6">
-                    <div class="mask">
-                        <div class="project-content">
-                            <h3>Background phong cách của tui :3</h3>
-                            <img src="img/phong cách.jpg" width="100%" alt="9" data-name="Background Phong Cách"
-                                data-description="Hình nền với phong cách độc đáo." data-style="Sáng tạo, nghệ thuật"
-                                data-date="03/2024" data-size="1920x1080px" data-format="JPG"
-                                data-software="Adobe Photoshop"
-                                data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png">
-                            <div class="small-logos-on-image" style="margin-top: 80px;margin-left: 10px;">
-                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                    alt="Photoshop Logo" class="image-logo-small">
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <section id="design-background10" class="fade-in-element project" data-page="6">
-                    <div class="mask">
-                        <div class="project-content">
-                            <h3>Background bóng đêm của tui :3</h3>
-                            <img src="img/nền.jpg" width="100%" alt="10" data-name="Background Bóng Đêm"
-                                data-description="Hình nền với chủ đề bóng đêm, huyền ảo." data-style="Tối, bí ẩn"
-                                data-date="04/2024" data-size="1920x1080px" data-format="JPG"
-                                data-software="Adobe Photoshop"
-                                data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png">
-                            <div class="small-logos-on-image" style="margin-top: 80px;margin-left: 10px;">
-                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                    alt="Photoshop Logo" class="image-logo-small">
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <section id="design-background11" class="fade-in-element project" data-page="6">
-                    <div class="mask">
-                        <div class="project-content">
-                            <h3>Background Giáng sinh</h3>
-                            <img src="img/ginags sinh.jpg" width="100%" alt="10" data-name="Background Giáng Sinh"
-                                data-description="Hình nền với chủ đề Giáng sinh." data-style="Lễ hội, ấm áp"
-                                data-date="12/2023" data-size="1920x1080px" data-format="JPG"
-                                data-software="Adobe Photoshop"
-                                data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png">
-                            <div class="small-logos-on-image" style="margin-top: 80px;margin-left: 10px;">
-                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                    alt="Photoshop Logo" class="image-logo-small">
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <section id="design-background12" class="fade-in-element project" data-page="6">
-                    <div class="mask">
-                        <div class="project-content">
-                            <h3>Background Cô gái</h3>
-                            <img src="img/cogai.jpg" width="100%" alt="10" data-name="Background Cô Gái"
-                                data-description="Hình nền với hình ảnh cô gái." data-style="Nghệ thuật, mềm mại"
-                                data-date="05/2024" data-size="1920x1080px" data-format="JPG"
-                                data-software="Adobe Photoshop"
-                                data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png">
-                            <div class="small-logos-on-image" style="margin-top: 80px;margin-left: 10px;">
-                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                    alt="Photoshop Logo" class="image-logo-small">
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <section id="design-Website1" class="fade-in-element project" data-page="7">
-                    <div class="mask">
-                        <div class="project-content">
-                            <h3>Website 1</h3>
-                            <img src="img/wep.jpg" width="100%" alt="mask" data-name="Thiết kế Website 1"
-                                data-description="Bố cục và thiết kế giao diện cho một website."
-                                data-style="Sạch sẽ, hiện đại" data-date="03/2023" data-size="1440x900px"
-                                data-format="PSD, PNG" data-software="Adobe Photoshop"
-                                data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png">
-                            <div class="small-logos-on-image" style="margin-top: 80px;margin-left: 10px;">
-                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                    alt="Photoshop Logo" class="image-logo-small">
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <section id="design-Website2" class="fade-in-element project" data-page="7">
-                    <div class="mask">
-                        <div class="project-content">
-                            <h3>Website 2</h3>
-                            <img src="img/web1.jpg" width="100%" alt="mask" data-name="Thiết kế Website 2"
-                                data-description="Bố cục và thiết kế giao diện cho một website khác."
-                                data-style="Tối giản, chuyên nghiệp" data-date="04/2023" data-size="1440x900px"
-                                data-format="PSD, PNG" data-software="Adobe Photoshop"
-                                data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png">
-                            <div class="small-logos-on-image" style="margin-top: 80px;margin-left: 10px;">
-                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                    alt="Photoshop Logo" class="image-logo-small">
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <section id="design-Website3" class="fade-in-element project" data-page="7">
-                    <div class="mask">
-                        <div class="project-content">
-                            <h3>Website học Trong lớp</h3>
-                            <img src="img/web3.png" width="100%" alt="mask" data-name="Thiết kế Website học trong lớp"
-                                data-description="Thiết kế website phục vụ việc học tập tại lớp."
-                                data-style="Thân thiện, dễ sử dụng" data-date="05/2023" data-size="1440x900px"
-                                data-format="HTML, CSS, JS" data-software="Visual Studio Code"
-                                data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Visual_Studio_Code_1.35_icon.svg/2048px-Visual_Studio_Code_1.35_icon.svg.png">
-                            <div class="small-logos-on-image" style="margin-top: 80px;margin-left: 10px;">
-                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                    alt="Photoshop Logo" class="image-logo-small">
-                            </div>
-                        </div>
-                    </div>
-                    <button class="lift-on-hover"
-                        style="display: flex;justify-content: center;align-items: center;padding: 8px;border-radius: 10px; background-color: rgb(0, 140, 255);"><a
-                            href="web-old/Bai-tap-ket-thuc-mon/trang chu.html" style="color: aliceblue;">Xem chi tiết
-                            Website</a></button>
-                </section>
-
-                <section id="design-Website4" class="fade-in-element project" data-page="7">
-                    <div class="mask">
-                        <div class="project-content">
-                            <h3>Website Bài tập kết thúc môn</h3>
-                            <img src="img/web2.png" width="100%" alt="mask"
-                                data-name="Thiết kế Website bài tập kết thúc môn"
-                                data-description="Thiết kế website cho bài tập cuối khóa."
-                                data-style="Chuyên nghiệp, hoàn chỉnh" data-date="06/2023" data-size="1440x900px"
-                                data-format="HTML, CSS, JS" data-software="Visual Studio Code"
-                                data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Visual_Studio_Code_1.35_icon.svg/2048px-Visual_Studio_Code_1.35_icon.svg.png">
-                            <div class="small-logos-on-image">
-                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                    alt="Photoshop Logo" class="image-logo-small">
-                            </div>
-                        </div>
-                    </div>
-                    <button class="lift-on-hover"
-                        style="display: flex;justify-content: center;align-items: center;padding: 8px;border-radius: 10px; background-color: rgb(0, 140, 255);"><a
-                            href="web-old/bai-tap-ket-thuc-mon-hoc/Home.html" style="color: aliceblue;">Xem chi tiết
-                            Website</a></button>
-                </section>
-
-                <section id="design-philosophy" class="fade-in-element">
-                    <h2>Phong cách thiết kế</h2>
-                    <p class="animated-text">Đơn giản dễ dàng không màu mè</p>
-                </section>
-
-            </div>
-        </main>
-    </div>
-    <footer style="padding: 20px 0px 90px 0px;">
-        <p>&copy; 2025 Phạm Viết Tiến. Mọi quyền được bảo lưu.</p>
-        <div class="social-links">
-            <a href="https://www.facebook.com/hai.trinhthi.3110" class="lift-on-hover">Facebook</a> | <a
-                href="https://zalo.me/0329240391" class="lift-on-hover">zalo</a> | <a
-                href="http://Phamviettien0329@gmail.com" class="lift-on-hover">Mail</a>
-        </div>
-    </footer>
-
-    <div class="pagination-container"></div>
-
-
-    <script src="js/designer_animation.js"></script>
-    <script src="https://kit.fontawesome.com/64dda980b3.js" crossorigin="anonymous"></script>
-    <script src="js/js-code-navbar.js"></script>
-    <!-- Nút Lên/Xuống (Đã nâng cấp) -->
-    <button id="back-to-top" title="Lên đầu trang" class="fixed bottom-28 right-5 w-12 h-12 bg-slate-700 text-white rounded-full shadow-lg opacity-0 invisible transition-all duration-300 hover:bg-slate-800 z-50">
-        <i class="fa-solid fa-arrow-up"></i>
-    </button>
-    <button id="go-to-bottom" title="Xuống cuối trang" class="fixed bottom-14 right-5 w-12 h-12 bg-slate-700 text-white rounded-full shadow-lg transition-all duration-300 hover:bg-slate-800 z-50">
-        <i class="fa-solid fa-arrow-down"></i>
-    </button>
-    <script src="js/next_tab.js"></script>
-    <script src="js/link_page.js"></script>
-
-    <div id="image-modal" class="image-modal">
-        <span class="image-modal-close">&times;</span>
-        <button class="image-modal-fullscreen" title="Phóng to toàn màn hình">&#x26F6;</button>
-        <button class="image-modal-prev" title="Ảnh trước">&#8592;</button>
-        <img class="image-modal-content" id="image-modal-img">
-        <button class="image-modal-next" title="Ảnh sau">&#8594;</button>
-    </div>
-
-    <button id="toggle-app-info"
-        style="position: fixed; bottom: 20px; right: 20px; z-index: 10000; padding: 10px 16px; background-color: #dc3545; color: white; border: none; border-radius: 5px;">
-        Ẩn Thông Tin Hình Ảnh
-    </button>
-
-    <button id="show-app-info"
-        style="position: fixed; bottom: 20px; right: 20px; z-index: 10000; padding: 10px 16px; background-color: #28a745; color: white; border: none; border-radius: 5px;">
-        Hiện Thông Tin Hình Ảnh
-    </button>
-
-
-    <div id="app-info-modal" class="app-info-modal">
-        <div class="app-info-content">
-            <h2>Thông Tin Thiết Kế</h2>
-            <div class="app-logos"></div>
-            <p><strong>Dạng Thiết Kế:</strong> <span id="app-name"></span></p>
-            <p><strong>Mô tả thiết kế:</strong> <span id="app-desc"></span></p>
-            <p><strong>Phong cách thiết kế:</strong> <span id="app-style"></span></p>
-            <p><strong>Ngày / Tháng / Năm:</strong> <span id="app-date"></span></p>
-            <p><strong>Kích thước:</strong> <span id="app-size"></span></p>
-            <p><strong>Định dạng file:</strong> <span id="app-format"></span></p>
-            <p><strong>Phần mềm sử dụng:</strong> <span id="app-soft"></span></p>
-            <button class="app-info-close-btn">&times;</button>
-        </div>
-    </div>
-    <div id="message-modal" class="message-modal">
-        <div class="message-modal-content">
-            <p id="message-modal-text"></p>
-            <button id="message-modal-ok-btn" class="message-modal-ok-btn">OK</button>
-        </div>
-    </div>
-    </div>
-    <script src="js/modal-img.js"></script>
-    <script src="js/loading.js"></script>
-    <!-- Thanh thông báo nhỏ -->
-    <div id="notice-popup">
-        📢 NHẤN VÀO HÌNH ĐỂ XEM CHI TIẾT
-    </div>
+      render();
+    });
+  </script>
 </body>
-
 </html>

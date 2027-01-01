@@ -1,745 +1,391 @@
 <!DOCTYPE html>
 <html lang="vi">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Trang Điểm Số</title>
-    <link rel="stylesheet" href="css/scores.css">
-    <link rel="stylesheet" href="css/loading.css">
-    <link rel="stylesheet" href="css/code_navbar.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
-        integrity="sha512-9usAa10IRO0HhonpyAIVpjrylPvoDwiPUiKdWk5t3PyolY1cOd4DSE0Ga+ri4AuTroPR5aQvXU9xC6qOPnzFeg=="
-        crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <style>
-        /* CSS tạm thời cho highlight kết quả tìm kiếm (giữ lại đề phòng có nhu cầu sau này) */
-        .highlight {
-            background-color: yellow;
-            font-weight: bold;
-        }
-        
-        .bang-ket-qua td {
-            text-align: center;
-            border: 1px solid #1a4c8b;
-            padding: 4px;
-        }
-        .bang-ket-qua th {
-            border: 1px solid #1a4c8b;
-            padding: 6px;
-            text-align: center;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bảng Điểm Học Tập — Phạm Viết Tiến</title>
+  <meta name="description" content="Bảng kết quả học tập và điểm rèn luyện chuyên ngành Thiết kế Đồ họa tại Trường CĐ KTCN Bà Rịa - Vũng Tàu (BCTECH).">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/site-shell.css">
+
+  <style>
+    .score-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    .score-table th,
+    .score-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-subtle);
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .score-table th {
+      font-family: var(--font-display);
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: rgba(255, 255, 255, 0.025);
+      font-size: 0.78rem;
+    }
+
+    .score-table td.col-name {
+      text-align: left;
+      white-space: normal;
+      min-width: 240px;
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .score-table tbody tr:hover {
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .grade-a {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .grade-b {
+      color: #7dd3fc;
+      font-weight: 600;
+    }
+
+    .grade-c {
+      color: #fbbf24;
+      font-weight: 600;
+    }
+  </style>
 </head>
-
 <body>
-    <div id="loader-overlay">
-        <div class="loader"></div>
-    </div>
-    <div id="password-protection">
-        <div id="password-form">
-            <a href="index.html" class="back-button">Back to Home</a>
-            <h3>Nhập mật khẩu để xem điểm</h3>
-            <div style="position: relative;">
-                <form id="passwordForm" onsubmit="checkPassword(); return false;">
-                    <input type="password" id="password" placeholder="Mật khẩu">
-                    <i class="far fa-eye" id="togglePassword"></i>
-                    <button type="submit">Xác nhận</button>
-                </form>
+  <div id="site-header-mount"></div>
+
+  <main id="page-content">
+    <!-- LOCKED PASSWORD GATE -->
+    <section id="passwordGate" class="page-hero min-h-[78vh] flex items-center">
+      <div class="site-container">
+        <div class="editorial-card p-8 md:p-10 max-w-md mx-auto">
+          <div class="w-12 h-12 rounded-xl bg-[#ccff00]/10 border border-[#ccff00]/30 flex items-center justify-center text-[#ccff00] mb-6">
+            <i class="fa-solid fa-lock text-lg" aria-hidden="true"></i>
+          </div>
+
+          <p class="editorial-kicker mb-2">Hồ sơ học tập được bảo vệ</p>
+          <h1 class="font-display text-3xl font-bold text-white">Xem Bảng Điểm</h1>
+          <p class="text-sm text-[#a2aac0] mt-2 leading-relaxed">
+            Nhập mã truy cập để mở bảng kết quả học phần và điểm rèn luyện chính quy tại Trường CĐ KTCN Bà Rịa - Vũng Tàu (BCTECH).
+          </p>
+
+          <form id="passwordForm" class="mt-6 flex flex-col gap-4" novalidate>
+            <div>
+              <label for="scorePasswordInput" class="block text-xs font-semibold text-[#c2c9dc] mb-2">Mật khẩu truy cập</label>
+              <div class="relative">
+                <input type="password" id="scorePasswordInput" class="editorial-input pr-12 font-mono-num" placeholder="Nhập mật khẩu..." autocomplete="off" required>
+                <button type="button" id="togglePasswordBtn" class="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center text-[#7c859e] hover:text-white" aria-label="Hiện hoặc ẩn mật khẩu">
+                  <i class="fa-regular fa-eye" aria-hidden="true"></i>
+                </button>
+              </div>
+              <p id="passwordError" class="hidden text-xs text-[#ff5c77] mt-2" role="alert">
+                Mật khẩu không chính xác. Vui lòng thử lại.
+              </p>
             </div>
-            <p id="incorrect-password" style="color: red; display: none;">Mật khẩu không đúng!</p>
+
+            <button type="submit" class="btn-primary w-full py-3">
+              <span>Mở bảng điểm</span>
+              <i class="fa-solid fa-unlock text-xs" aria-hidden="true"></i>
+            </button>
+
+            <a href="index.html" class="btn-secondary w-full py-2.5 text-xs">
+              <i class="fa-solid fa-arrow-left text-xs" aria-hidden="true"></i>
+              <span>Quay về trang chủ</span>
+            </a>
+          </form>
         </div>
-    </div>
+      </div>
+    </section>
 
-    <div id="mobile-warning">
-        Trang Điểm số này được tối ưu hóa cho máy tính. Vui lòng truy cập trên máy tính để có trải nghiệm tốt nhất.
-        <br>
-        <a href="index.html" class="back-button">Back to Home</a>
-    </div>
-
-    <header>
-        <a href="index.html"><img src="img/logo.png" alt="none" class="lift-on-hover"></a>
-        <p>Điểm Số Của Tôi</p>
-    </header>
-
-    <nav class="main-nav">
-        <ul>
-            <li><a href="index.html">Giới thiệu</a></li>
-            <li><a href="profile.html">Profile</a></li>
-            <li><a href="designer.html">Design</a></li>
-            <li><a href="scores.html" class="active">Điểm Số</a></li>
-            <li><a href="drawings.html" >Ảnh Sưu Tầm</a></li>
-            <li><a href="Portfolio.html">Portfolio</a></li>
-            <li><a href="contact.html">Liên hệ</a></li>
-            <li>
-                <div class="dropdown">
-                    <button class="dropdown-toggle">Web học tiếng anh <span class="arrow">&#9662;</span></button>
-                    <ul class="dropdown-menu" style="padding: 10px;">
-                        <li><a href="web-tieng-anh/de1.html">Đề 1</a></li>
-                        <li><a href="web-tieng-anh/de2.html">Đề 2</a></li>
-                        <li><a href="web-tieng-anh/DE2tienganh/De2.html">TA Cao Đẳng Đề 2</a></li>
-                        <li><a href="web-tieng-anh/DE1tienganh/De1.html">TA Cao Đẳng Đề 1</a></li>
-                    </ul>
-                </div>
-            </li>
-            <li>
-                <div class="dropdown">
-                    <button class="dropdown-toggle">Code Website <span class="arrow">&#9662;</span></button>
-                    <ul class="dropdown-menu" style="padding: 10px;">
-                        <li><a href="jalan/View.html">View</a></li>
-                        <li><a href="web-old/Bai-tap-ket-thuc-mon/trang chu.html">web học tại lớp</a></li>
-                        <li><a href="web-old/bai-tap-ket-thuc-mon-hoc/Home.html">web kết thúc môn học</a></li>
-                        <li><a href="web-tieng-anh/trinhtri.html">Web làm bài Chính Trị</a></li>
-                    </ul>
-                </div>
-            </li>
-        </ul>
-    </nav>
-
-    <div id="page-content" class="content-container">
-        <div class="hidden-on-lock">
-            <aside class="toc">
-                <h3>Mục lục Điểm Số</h3>
-                <ul id="toc-list">
-                    <li><a href="#bang-diem-ren-luyen">Điểm rèn luyện</a></li>
-                    <li><a href="#bang-ket-qua-hoc-tap">Điểm kết quả học tập</a></li>
-                </ul>
-                <div id="toc-content-display">
-                    <p>Chọn một mục từ mục lục để cuộn đến nội dung.</p>
-                </div>
-            </aside>
-        </div>
-
-        <main class="hidden-on-lock">
-            <h2>Tổng quan Điểm Số</h2>
-            <p class="animated-text">Xem chi tiết điểm học tập và kỹ năng của tôi qua các trang dưới đây.</p>
-
-            <div id="paginated-scores">
-                <section id="bang-diem-ren-luyen" class="fade-in-element score-section" data-page="2">
-                    <div class="header_CHINH">
-                        <div class="header_CHINH"
-                            style="display: flex; justify-content: space-between; align-items: flex-start;">
-                            <div class="left" style="width: 50%; text-align: center; color: #0000cc;">
-                                <div style="font-size: 1.1em;"><b>UBND TỈNH BÀ RỊA - VŨNG TÀU</b></div>
-                                <div style="font-size: 1.1em;">
-                                    <b class="animated-text"><u>TRƯỜNG CĐ KTCN BÀ RỊA VŨNG TÀU</u></b>
-                                </div>
-                            </div>
-                            <div class="right" style="width: 50%; text-align: center; color: #0000cc;">
-                                <div style="font-size: 1.1em;"><b>CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</b></div>
-                                <div style="font-size: 1.1em;">
-                                    <u class="animated-text"><b>Độc lập - Tự do - Hạnh phúc</b></u>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <h1>BẢNG ĐIỂM RÈN LUYỆN</h1>
-                    <div class="info-grid">
-                        <div><strong>Mã Sinh Viên:</strong></div>
-                        <div>235216067</div>
-                        <div><strong>Lớp học:</strong></div>
-                        <div>T23TKDH3</div>
-                        <div><strong>Họ tên SV:</strong></div>
-                        <div>Phạm Viết Tiến</div>
-                        <div><strong>Loại đào tạo:</strong></div>
-                        <div>Chính quy</div>
-                        <div><strong>Ngày sinh:</strong></div>
-                        <div>21/7/2008</div>
-                        <div><strong>Nơi sinh:</strong></div>
-                        <div>BR-VT</div>
-                        <div><strong>Bậc đào tạo:</strong></div>
-                        <div>Trung cấp</div>
-                        <div><strong>Chuyên ngành:</strong></div>
-                        <div>Thiết kế đồ họa</div>
-                    </div>
-
-                    <table class="bang-ren-luyen" style="width:100%; border-collapse:collapse; margin-bottom:24px;">
-                        <tr>
-                            <th style="border:1px solid #1a4c8b; padding:6px;">STT</th>
-                            <th style="border:1px solid #1a4c8b; padding:6px;">Năm học</th>
-                            <th style="border:1px solid #1a4c8b; padding:6px;">Học kỳ</th>
-                            <th style="border:1px solid #1a4c8b; padding:6px;">Điểm</th>
-                            <th style="border:1px solid #1a4c8b; padding:6px;">Xếp loại</th>
-                        </tr>
-                        <tr>
-                            <td style="border:1px solid #1a4c8b; text-align:center;">1</td>
-                            <td style="border:1px solid #1a4c8b; text-align:center;">Năm học: 2023 - 2024</td>
-                            <td style="border:1px solid #1a4c8b; text-align:center;">Học kỳ: 1</td>
-                            <td style="border:1px solid #1a4c8b; text-align:center;">84</td>
-                            <td style="border:1px solid #1a4c8b; text-align:center;">Tốt</td>
-                        </tr>
-                        <tr>
-                            <td style="border:1px solid #1a4c8b; text-align:center;">2</td>
-                            <td style="border:1px solid #1a4c8b; text-align:center;">Năm học: 2023 - 2024</td>
-                            <td style="border:1px solid #1a4c8b; text-align:center;">Học kỳ: 2</td>
-                            <td style="border:1px solid #1a4c8b; text-align:center;">86</td>
-                            <td style="border:1px solid #1a4c8b; text-align:center;">Tốt</td>
-                        </tr>
-                        <tr>
-                            <td style="border:1px solid #1a4c8b; text-align:center;">3</td>
-                            <td style="border:1px solid #1a4c8b; text-align:center;">Năm học: 2024 - 2025</td>
-                            <td style="border:1px solid #1a4c8b; text-align:center;">Học kỳ: 1</td>
-                            <td style="border:1px solid #1a4c8b; text-align:center;">90</td>
-                            <td style="border:1px solid #1a4c8b; text-align:center;">Xuất sắc</td>
-                        </tr>
-                        <tr>
-                            <td style="border:1px solid #1a4c8b; text-align:center;">4</td>
-                            <td style="border:1px solid #1a4c8b; text-align:center;">Năm học: 2024 - 2025</td>
-                            <td style="border:1px solid #1a4c8b; text-align:center;">Học kỳ: 2</td>
-                            <td style="border:1px solid #1a4c8b; text-align:center;">87</td>
-                            <td style="border:1px solid #1a4c8b; text-align:center;">Tốt</td>
-                        </tr>
-                    </table>
-                    <h2 style="color: red;">Tổng kết điểm rèn luyện toàn khóa học: 88</h2>
-                    <h2 style="color: red;">Xếp loại rèn luyện toàn khóa học: Tốt</h2>
-                </section>
-
-                <section id="bang-ket-qua-hoc-tap" class="fade-in-element score-section" data-page="1">
-                    <div class="header_CHINH">
-                        <div class="header_CHINH"
-                            style="display: flex; justify-content: space-between; align-items: flex-start;">
-                            <div class="left" style="width: 50%; text-align: center; color: #0000cc;">
-                                <div style="font-size: 1.1em;"><b>UBND TỈNH BÀ RỊA - VŨNG TÀU</b></div>
-                                <div style="font-size: 1.1em;">
-                                    <b class="animated-text"><u>TRƯỜNG CĐ KTCN BÀ RỊA VŨNG TÀU</u></b>
-                                </div>
-                            </div>
-                            <div class="right" style="width: 50%; text-align: center; color: #0000cc;">
-                                <div style="font-size: 1.1em;"><b>CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</b></div>
-                                <div style="font-size: 1.1em;">
-                                    <u class="animated-text"><b>Độc lập - Tự do - Hạnh phúc</b></u>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <h1>BẢNG KẾT QUẢ HỌC TẬP</h1>
-
-                    <div class="info-grid">
-                        <div><strong>Mã Sinh Viên:</strong></div>
-                        <div>235216067</div>
-                        <div><strong>Lớp học:</strong></div>
-                        <div>T23TKDH3</div>
-                        <div><strong>Họ tên SV:</strong></div>
-                        <div>Phạm Viết Tiến</div>
-                        <div><strong>Loại đào tạo:</strong></div>
-                        <div>Chính quy</div>
-                        <div><strong>Ngày sinh:</strong></div>
-                        <div>21/7/2008</div>
-                        <div><strong>Nơi sinh:</strong></div>
-                        <div>BR-VT</div>
-                        <div><strong>Bậc đào tạo:</strong></div>
-                        <div>Trung cấp</div>
-                        <div><strong>Chuyên ngành:</strong></div>
-                        <div>Thiết kế đồ họa</div>
-                    </div>
-                    
-                    <div class="table-responsive">
-                        <table class="bang-ket-qua" style="width: 100%; border-collapse: collapse;">
-                            <tr style="color: #0033a0; background-color: #f8f9fa;">
-                                <th rowspan="3">STT</th>
-                                <th rowspan="3">Tên học phần</th>
-                                <th rowspan="3">TC</th>
-                                <th colspan="4">Điểm quá trình</th>
-                                <th rowspan="3">TBKT</th>
-                                <th rowspan="3">Thi1</th>
-                                <th rowspan="3">Thi2</th>
-                                <th rowspan="3">HP</th>
-                                <th rowspan="3">Điểm<br>Chữ</th>
-                                <th rowspan="3">Điểm<br>QĐ</th>
-                            </tr>
-                            <tr style="color: #0033a0; background-color: #f8f9fa;">
-                                <th colspan="2">KTTX</th>
-                                <th colspan="2">KTĐK</th>
-                            </tr>
-                            <tr style="color: #0033a0; background-color: #f8f9fa;">
-                                <th>01</th>
-                                <th>02</th>
-                                <th>01</th>
-                                <th>02</th>
-                            </tr>
-
-                            <tr>
-                                <td colspan="13" style="color: #d32f2f; padding: 6px 15px; font-size: 1.05em; background-color: #fff9f9;">
-                                    <div style="display: flex; justify-content: space-between; align-items: center;">
-                                        <span style="flex: 1; text-align: left;">Năm học: 2023 - 2024</span>
-                                        <span style="flex: 1; text-align: center;">Học kỳ: 1</span>
-                                        <span style="flex: 1; text-align: right;">TBC Học kỳ: 3.67</span>
-                                    </div>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>1</td>
-                                <td style="text-align: left;">Đồ họa ứng dụng Photoshop</td>
-                                <td>4</td>
-                                <td>7.0</td>
-                                <td>7.5</td>
-                                <td>7.0</td>
-                                <td>7.0</td>
-                                <td>7.4</td>
-                                <td>8.5</td>
-                                <td></td>
-                                <td>8.1</td>
-                                <td>B+</td>
-                                <td>3.5</td>
-                            </tr>
-                            <tr>
-                                <td>2</td>
-                                <td style="text-align: left;">Giáo dục Chính trị</td>
-                                <td>1</td>
-                                <td>8.0</td>
-                                <td></td>
-                                <td>8.0</td>
-                                <td>8.5</td>
-                                <td>8.2</td>
-                                <td>6.0</td>
-                                <td></td>
-                                <td>6.9</td>
-                                <td>C+</td>
-                                <td>2.5</td>
-                            </tr>
-                            <tr>
-                                <td>3</td>
-                                <td style="text-align: left;">Giáo dục thể chất</td>
-                                <td>1</td>
-                                <td>7.0</td>
-                                <td></td>
-                                <td>7.0</td>
-                                <td></td>
-                                <td>7.0</td>
-                                <td>7.0</td>
-                                <td></td>
-                                <td>7.0</td>
-                                <td>B</td>
-                                <td>3.0</td>
-                            </tr>
-                            <tr>
-                                <td>4</td>
-                                <td style="text-align: left;">Lắp ráp và cài đặt máy tính</td>
-                                <td>3</td>
-                                <td>8.0</td>
-                                <td>7.0</td>
-                                <td>7.0</td>
-                                <td>8.0</td>
-                                <td>7.9</td>
-                                <td>9.5</td>
-                                <td></td>
-                                <td>8.9</td>
-                                <td>A</td>
-                                <td>4.0</td>
-                            </tr>
-                            <tr>
-                                <td>5</td>
-                                <td style="text-align: left;">Mỹ thuật căn bản</td>
-                                <td>4</td>
-                                <td>7.5</td>
-                                <td>8.5</td>
-                                <td>8.0</td>
-                                <td>8.5</td>
-                                <td>8.1</td>
-                                <td>9.0</td>
-                                <td></td>
-                                <td>8.6</td>
-                                <td>A</td>
-                                <td>4.0</td>
-                            </tr>
-                            <tr>
-                                <td>6</td>
-                                <td style="text-align: left;">Pháp luật</td>
-                                <td>1</td>
-                                <td>7.5</td>
-                                <td></td>
-                                <td>8.0</td>
-                                <td></td>
-                                <td>7.8</td>
-                                <td>6.0</td>
-                                <td></td>
-                                <td>6.7</td>
-                                <td>C+</td>
-                                <td>2.5</td>
-                            </tr>
-                            <tr>
-                                <td>7</td>
-                                <td style="text-align: left;">Tin học</td>
-                                <td>2</td>
-                                <td>8.0</td>
-                                <td></td>
-                                <td>8.5</td>
-                                <td></td>
-                                <td>8.3</td>
-                                <td>9.0</td>
-                                <td></td>
-                                <td>8.7</td>
-                                <td>A</td>
-                                <td>4.0</td>
-                            </tr>
-
-                            <tr>
-                                <td colspan="13" style="color: #d32f2f; padding: 6px 15px; font-size: 1.05em; background-color: #fff9f9;">
-                                    <div style="display: flex; justify-content: space-between; align-items: center;">
-                                        <span style="flex: 1; text-align: left;">Năm học: 2023 - 2024</span>
-                                        <span style="flex: 1; text-align: center;">Học kỳ: 2</span>
-                                        <span style="flex: 1; text-align: right;">TBC Học kỳ: 3.75</span>
-                                    </div>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>8</td>
-                                <td style="text-align: left;">Đồ họa vector với Adobe Illustrator</td>
-                                <td>4</td>
-                                <td>7.0</td>
-                                <td>7.0</td>
-                                <td>7.0</td>
-                                <td>8.0</td>
-                                <td>7.3</td>
-                                <td>8.0</td>
-                                <td></td>
-                                <td>7.7</td>
-                                <td>B</td>
-                                <td>3.0</td>
-                            </tr>
-                            <tr>
-                                <td>9</td>
-                                <td style="text-align: left;">Lập trình cơ bản</td>
-                                <td>4</td>
-                                <td>8.0</td>
-                                <td>7.5</td>
-                                <td>8.0</td>
-                                <td>9.0</td>
-                                <td>8.3</td>
-                                <td>9.5</td>
-                                <td></td>
-                                <td>9.0</td>
-                                <td>A</td>
-                                <td>4.0</td>
-                            </tr>
-                            <tr>
-                                <td>10</td>
-                                <td style="text-align: left;">Thiết kế web</td>
-                                <td>4</td>
-                                <td>9.0</td>
-                                <td>8.0</td>
-                                <td>8.0</td>
-                                <td>8.0</td>
-                                <td>8.4</td>
-                                <td>8.8</td>
-                                <td></td>
-                                <td>8.6</td>
-                                <td>A</td>
-                                <td>4.0</td>
-                            </tr>
-                            <tr>
-                                <td>11</td>
-                                <td style="text-align: left;">Tiếng anh</td>
-                                <td>4</td>
-                                <td>9.5</td>
-                                <td>9.0</td>
-                                <td>8.5</td>
-                                <td>8.5</td>
-                                <td>8.6</td>
-                                <td>8.6</td>
-                                <td></td>
-                                <td>8.6</td>
-                                <td>A</td>
-                                <td>4.0</td>
-                            </tr>
-
-                            <tr>
-                                <td colspan="13" style="color: #d32f2f; padding: 6px 15px; font-size: 1.05em; background-color: #fff9f9;">
-                                    <div style="display: flex; justify-content: space-between; align-items: center;">
-                                        <span style="flex: 1; text-align: left;">Năm học: 2024 - 2025</span>
-                                        <span style="flex: 1; text-align: center;">Học kỳ: 1</span>
-                                        <span style="flex: 1; text-align: right;">TBC Học kỳ: 3.92</span>
-                                    </div>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>12</td>
-                                <td style="text-align: left;">Anh văn nâng cao</td>
-                                <td>3</td>
-                                <td>8.0</td>
-                                <td>8.5</td>
-                                <td>9.2</td>
-                                <td>9.4</td>
-                                <td>8.8</td>
-                                <td>9.0</td>
-                                <td></td>
-                                <td>8.9</td>
-                                <td>A</td>
-                                <td>4.0</td>
-                            </tr>
-                            <tr>
-                                <td>13</td>
-                                <td style="text-align: left;">Hiệu ứng âm thanh với Adobe Audition</td>
-                                <td>4</td>
-                                <td>9.0</td>
-                                <td>9.0</td>
-                                <td>8.0</td>
-                                <td>9.5</td>
-                                <td>8.8</td>
-                                <td>9.3</td>
-                                <td></td>
-                                <td>9.1</td>
-                                <td>A</td>
-                                <td>4.0</td>
-                            </tr>
-                            <tr>
-                                <td>14</td>
-                                <td style="text-align: left;">Kỹ năng mềm</td>
-                                <td>1</td>
-                                <td>9.0</td>
-                                <td></td>
-                                <td>9.0</td>
-                                <td></td>
-                                <td>9.0</td>
-                                <td>9.0</td>
-                                <td></td>
-                                <td>9.0</td>
-                                <td>A</td>
-                                <td>4.0</td>
-                            </tr>
-                            <tr>
-                                <td>15</td>
-                                <td style="text-align: left;">Thiết kế hoạt hình Adobe Animation</td>
-                                <td>3</td>
-                                <td>10.0</td>
-                                <td></td>
-                                <td>9.5</td>
-                                <td>8.5</td>
-                                <td>9.2</td>
-                                <td>9.3</td>
-                                <td></td>
-                                <td>9.3</td>
-                                <td>A</td>
-                                <td>4.0</td>
-                            </tr>
-                            <tr>
-                                <td>16</td>
-                                <td style="text-align: left;">Thực tế tại trung tâm in ấn quảng cáo</td>
-                                <td>1</td>
-                                <td>7.0</td>
-                                <td></td>
-                                <td>7.0</td>
-                                <td></td>
-                                <td>7.0</td>
-                                <td>8.0</td>
-                                <td></td>
-                                <td>7.6</td>
-                                <td>B</td>
-                                <td>3.0</td>
-                            </tr>
-                            <tr>
-                                <td>17</td>
-                                <td style="text-align: left;">Tiếng Anh chuyên ngành</td>
-                                <td>1</td>
-                                <td>9.2</td>
-                                <td></td>
-                                <td>10.0</td>
-                                <td>8.8</td>
-                                <td>9.5</td>
-                                <td>10.0</td>
-                                <td></td>
-                                <td>9.8</td>
-                                <td>A</td>
-                                <td>4.0</td>
-                            </tr>
-
-                            <tr>
-                                <td colspan="13" style="color: #d32f2f; padding: 6px 15px; font-size: 1.05em; background-color: #fff9f9;">
-                                    <div style="display: flex; justify-content: space-between; align-items: center;">
-                                        <span style="flex: 1; text-align: left;">Năm học: 2024 - 2025</span>
-                                        <span style="flex: 1; text-align: center;">Học kỳ: 2</span>
-                                        <span style="flex: 1; text-align: right;">TBC Học kỳ: 3.82</span>
-                                    </div>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>18</td>
-                                <td style="text-align: left;">Chuyên đề tốt nghiệp</td>
-                                <td>2</td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td>7.6</td>
-                                <td></td>
-                                <td>7.6</td>
-                                <td>B</td>
-                                <td>3.0</td>
-                            </tr>
-                            <tr>
-                                <td>19</td>
-                                <td style="text-align: left;">Dựng phim với Adobe Premiere</td>
-                                <td>4</td>
-                                <td>8.0</td>
-                                <td>9.0</td>
-                                <td>8.5</td>
-                                <td>8.0</td>
-                                <td>8.5</td>
-                                <td>9.0</td>
-                                <td></td>
-                                <td>8.8</td>
-                                <td>A</td>
-                                <td>4.0</td>
-                            </tr>
-                            <tr>
-                                <td>20</td>
-                                <td style="text-align: left;">Giáo dục quốc phòng – An ninh</td>
-                                <td>1</td>
-                                <td>8.0</td>
-                                <td>7.0</td>
-                                <td>8.0</td>
-                                <td></td>
-                                <td>7.8</td>
-                                <td>8.0</td>
-                                <td></td>
-                                <td>7.9</td>
-                                <td>B+</td>
-                                <td>3.5</td>
-                            </tr>
-                            <tr>
-                                <td>21</td>
-                                <td style="text-align: left;">Hiệu ứng phim với Adobe After Effect (TC*)</td>
-                                <td>4</td>
-                                <td>9.0</td>
-                                <td>8.0</td>
-                                <td>8.5</td>
-                                <td>9.0</td>
-                                <td>8.8</td>
-                                <td>9.5</td>
-                                <td></td>
-                                <td>9.2</td>
-                                <td>A</td>
-                                <td>4.0</td>
-                            </tr>
-                            <tr>
-                                <td>22</td>
-                                <td style="text-align: left;">Thực hành nâng cao</td>
-                                <td>2</td>
-                                <td>9.0</td>
-                                <td></td>
-                                <td>8.0</td>
-                                <td>8.0</td>
-                                <td>8.1</td>
-                                <td>9.0</td>
-                                <td></td>
-                                <td>8.6</td>
-                                <td>A</td>
-                                <td>4.0</td>
-                            </tr>
-                            <tr>
-                                <td>23</td>
-                                <td style="text-align: left;">Thực tập tốt nghiệp</td>
-                                <td>8</td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td>9.6</td>
-                                <td></td>
-                                <td>9.6</td>
-                                <td>A</td>
-                                <td>4.0</td>
-                            </tr>
-                            <tr>
-                                <td>24</td>
-                                <td style="text-align: left;">Tin học nâng cao</td>
-                                <td>5</td>
-                                <td>8.0</td>
-                                <td>9.0</td>
-                                <td>8.0</td>
-                                <td>7.5</td>
-                                <td>8.0</td>
-                                <td>8.5</td>
-                                <td></td>
-                                <td>8.3</td>
-                                <td>B+</td>
-                                <td>3.5</td>
-                            </tr>
-                        </table>
-                        
-                        <p class="note">
-                            <strong class="animated-text">Ghi chú:</strong> TC: Số tín chỉ, KTTX: Kiểm tra thường xuyên,
-                            KTĐK: Kiểm tra định kỳ, TBKT: Trung bình kiểm tra, HP: Học phần, QĐ: Quy đổi
-                        </p>
-                    </div>
+    <!-- UNLOCKED ACADEMIC RECORD -->
+    <div id="scoresUnlocked" class="hidden">
+      <section class="page-hero pb-12">
+        <div class="site-container">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div>
+              <p class="editorial-kicker">Trường CĐ KTCN Bà Rịa - Vũng Tàu · BCTECH</p>
+              <h1 class="font-display text-4xl md:text-6xl font-extrabold text-white leading-[1.04]">
+                Kết quả <span class="text-[#ccff00]">Học tập</span>
+              </h1>
+              <div class="editorial-meta mt-4">
+                <span>Phạm Viết Tiến</span>
+                <span class="sep" aria-hidden="true">·</span>
+                <span class="font-mono-num">MSV: 235216067</span>
+                <span class="sep" aria-hidden="true">·</span>
+                <span>Lớp T23TKDH3</span>
+                <span class="sep" aria-hidden="true">·</span>
+                <span>Thiết kế Đồ họa (Chính quy)</span>
+              </div>
             </div>
-        </main>
-    </div>
 
-    <footer class="hidden-on-lock">
-        <p>&copy; 2025 Phạm Viết Tiến. Mọi quyền được bảo lưu.</p>
-        <div class="social-links">
-            <a href="https://www.facebook.com/hai.trinhthi.3110" class="lift-on-hover">Facebook</a> | <a
-                href="https://zalo.me/0329240391" class="lift-on-hover">zalo</a> | <a
-                href="http://Phamviettien0329@gmail.com" class="lift-on-hover">Mail</a>
+            <button type="button" id="lockScoresBtn" class="btn-secondary text-xs shrink-0">
+              <i class="fa-solid fa-lock text-xs" aria-hidden="true"></i>
+              <span>Khóa lại</span>
+            </button>
+          </div>
+
+          <!-- KPI Strip (Tabular Numerals) -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-5 mt-10">
+            <div class="editorial-card p-6">
+              <div class="text-xs text-[#7c859e]">GPA Tích lũy (Hệ 4)</div>
+              <div id="statGpa" class="font-display font-bold text-3xl text-[#ccff00] font-mono-num mt-1">—</div>
+              <div class="text-xs text-[#a2aac0] mt-1">Xếp loại Xuất sắc / Giỏi</div>
+            </div>
+            <div class="editorial-card p-6">
+              <div class="text-xs text-[#7c859e]">Trung bình (Hệ 10)</div>
+              <div id="statAvg10" class="font-display font-bold text-3xl text-white font-mono-num mt-1">—</div>
+              <div class="text-xs text-[#a2aac0] mt-1">Trung bình theo tín chỉ</div>
+            </div>
+            <div class="editorial-card p-6">
+              <div class="text-xs text-[#7c859e]">Điểm rèn luyện toàn khóa</div>
+              <div class="font-display font-bold text-3xl text-white font-mono-num mt-1">88 / 100</div>
+              <div class="text-xs text-[#ccff00] mt-1">Xếp loại: Tốt</div>
+            </div>
+            <div class="editorial-card p-6">
+              <div class="text-xs text-[#7c859e]">Môn đạt điểm A</div>
+              <div id="statACount" class="font-display font-bold text-3xl text-white font-mono-num mt-1">—</div>
+              <div id="statCredits" class="text-xs text-[#a2aac0] mt-1 font-mono-num">—</div>
+            </div>
+          </div>
+
+          <!-- View Switch + Semester Filter -->
+          <div class="mt-8 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="filter-bar" role="tablist" aria-label="Chọn bảng điểm" id="scoreViewTabs">
+              <button type="button" class="filter-tab is-active" data-view="academic" role="tab" aria-selected="true">Bảng điểm học phần</button>
+              <button type="button" class="filter-tab" data-view="conduct" role="tab" aria-selected="false">Điểm rèn luyện</button>
+            </div>
+
+            <div class="filter-bar overflow-x-auto" role="tablist" aria-label="Lọc theo học kỳ" id="semesterTabs">
+              <button type="button" class="filter-tab is-active" data-sem="all" role="tab" aria-selected="true">Tất cả học kỳ</button>
+              <button type="button" class="filter-tab" data-sem="2023-2024-1" role="tab" aria-selected="false">2023–2024 · HK1</button>
+              <button type="button" class="filter-tab" data-sem="2023-2024-2" role="tab" aria-selected="false">2023–2024 · HK2</button>
+              <button type="button" class="filter-tab" data-sem="2024-2025-1" role="tab" aria-selected="false">2024–2025 · HK1</button>
+              <button type="button" class="filter-tab" data-sem="2024-2025-2" role="tab" aria-selected="false">2024–2025 · HK2</button>
+            </div>
+          </div>
         </div>
-    </footer>
+      </section>
 
-    <div class="pagination-container">
+      <!-- ACADEMIC TABLE VIEW -->
+      <section id="academicView" class="pb-24">
+        <div class="site-container">
+          <div class="editorial-card overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="score-table font-mono-num">
+                <thead>
+                  <tr>
+                    <th>STT</th>
+                    <th style="text-align:left">Tên học phần</th>
+                    <th>Học kỳ</th>
+                    <th>TC</th>
+                    <th>TBKT</th>
+                    <th>Thi 1</th>
+                    <th>HP (10)</th>
+                    <th>Điểm chữ</th>
+                    <th>Quy đổi (4)</th>
+                  </tr>
+                </thead>
+                <tbody id="academicTableBody"></tbody>
+              </table>
+            </div>
+            <div class="p-5 border-t border-white/[0.08] text-xs text-[#7c859e]">
+              <strong class="text-[#c2c9dc]">Ghi chú:</strong> TC: Số tín chỉ · TBKT: Trung bình kiểm tra quá trình · HP: Điểm tổng kết học phần.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONDUCT TABLE VIEW -->
+      <section id="conductView" class="hidden pb-24">
+        <div class="site-container">
+          <div class="editorial-card overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="score-table font-mono-num">
+                <thead>
+                  <tr>
+                    <th>STT</th>
+                    <th>Năm học</th>
+                    <th>Học kỳ</th>
+                    <th>Điểm rèn luyện</th>
+                    <th>Xếp loại</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>1</td><td>2023 - 2024</td><td>Học kỳ 1</td><td>84</td><td class="grade-b">Tốt</td></tr>
+                  <tr><td>2</td><td>2023 - 2024</td><td>Học kỳ 2</td><td>86</td><td class="grade-b">Tốt</td></tr>
+                  <tr><td>3</td><td>2024 - 2025</td><td>Học kỳ 1</td><td>90</td><td class="grade-a">Xuất sắc</td></tr>
+                  <tr><td>4</td><td>2024 - 2025</td><td>Học kỳ 2</td><td>87</td><td class="grade-b">Tốt</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="p-6 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-4">
+              <span class="text-sm text-[#a2aac0]">Tổng kết điểm rèn luyện toàn khóa học</span>
+              <span class="font-display font-bold text-lg text-[#ccff00] font-mono-num">88 / 100 · Xếp loại Tốt</span>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
+  </main>
 
-    <script src="js/scores_animation.js"></script>
-    <script>
-        const correctPassword = "032924"; // Thay đổi mật khẩu này
-        const passwordProtection = document.getElementById("password-protection");
-        const elementsToHide = document.querySelectorAll(".hidden-on-lock");
+  <div id="site-footer-mount"></div>
 
-        function checkPassword() {
-            event.preventDefault(); // Ngăn chặn submit form mặc định
-            const password = document.getElementById("password").value;
-            if (password === correctPassword) {
-                document.getElementById("password-protection").style.display = "none";
-                elementsToHide.forEach(element => element.classList.remove("hidden-on-lock"));
-            } else {
-                document.getElementById("incorrect-password").style.display = "block";
-            }
+  <script src="js/portfolio-logic.js"></script>
+  <script src="js/site-shell.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const ACCESS_CODE = '032924';
+      const STORAGE_KEY = 'scores_unlocked_session';
+
+      const courses = [
+        { stt: 1, sem: '2023-2024-1', semLabel: '23-24 HK1', name: 'Đồ họa ứng dụng Photoshop', credits: 4, tbkt: '7.4', thi1: '8.5', hp: 8.1, letter: 'B+', gpa: 3.5 },
+        { stt: 2, sem: '2023-2024-1', semLabel: '23-24 HK1', name: 'Giáo dục Chính trị', credits: 1, tbkt: '8.2', thi1: '6.0', hp: 6.9, letter: 'C+', gpa: 2.5 },
+        { stt: 3, sem: '2023-2024-1', semLabel: '23-24 HK1', name: 'Giáo dục thể chất', credits: 1, tbkt: '7.0', thi1: '7.0', hp: 7.0, letter: 'B', gpa: 3.0 },
+        { stt: 4, sem: '2023-2024-1', semLabel: '23-24 HK1', name: 'Lắp ráp và cài đặt máy tính', credits: 3, tbkt: '7.9', thi1: '9.5', hp: 8.9, letter: 'A', gpa: 4.0 },
+        { stt: 5, sem: '2023-2024-1', semLabel: '23-24 HK1', name: 'Mỹ thuật căn bản', credits: 4, tbkt: '8.1', thi1: '9.0', hp: 8.6, letter: 'A', gpa: 4.0 },
+        { stt: 6, sem: '2023-2024-1', semLabel: '23-24 HK1', name: 'Pháp luật', credits: 1, tbkt: '7.8', thi1: '6.0', hp: 6.7, letter: 'C+', gpa: 2.5 },
+        { stt: 7, sem: '2023-2024-1', semLabel: '23-24 HK1', name: 'Tin học', credits: 2, tbkt: '8.3', thi1: '9.0', hp: 8.7, letter: 'A', gpa: 4.0 },
+
+        { stt: 8, sem: '2023-2024-2', semLabel: '23-24 HK2', name: 'Đồ họa vector với Adobe Illustrator', credits: 4, tbkt: '7.3', thi1: '8.0', hp: 7.7, letter: 'B', gpa: 3.0 },
+        { stt: 9, sem: '2023-2024-2', semLabel: '23-24 HK2', name: 'Lập trình cơ bản', credits: 4, tbkt: '8.3', thi1: '9.5', hp: 9.0, letter: 'A', gpa: 4.0 },
+        { stt: 10, sem: '2023-2024-2', semLabel: '23-24 HK2', name: 'Thiết kế web', credits: 4, tbkt: '8.4', thi1: '8.8', hp: 8.6, letter: 'A', gpa: 4.0 },
+        { stt: 11, sem: '2023-2024-2', semLabel: '23-24 HK2', name: 'Tiếng Anh', credits: 4, tbkt: '8.6', thi1: '8.6', hp: 8.6, letter: 'A', gpa: 4.0 },
+
+        { stt: 12, sem: '2024-2025-1', semLabel: '24-25 HK1', name: 'Anh văn nâng cao', credits: 3, tbkt: '8.8', thi1: '9.0', hp: 8.9, letter: 'A', gpa: 4.0 },
+        { stt: 13, sem: '2024-2025-1', semLabel: '24-25 HK1', name: 'Hiệu ứng âm thanh với Adobe Audition', credits: 4, tbkt: '8.8', thi1: '9.3', hp: 9.1, letter: 'A', gpa: 4.0 },
+        { stt: 14, sem: '2024-2025-1', semLabel: '24-25 HK1', name: 'Kỹ năng mềm', credits: 1, tbkt: '9.0', thi1: '9.0', hp: 9.0, letter: 'A', gpa: 4.0 },
+        { stt: 15, sem: '2024-2025-1', semLabel: '24-25 HK1', name: 'Thiết kế hoạt hình Adobe Animate', credits: 3, tbkt: '9.2', thi1: '9.3', hp: 9.3, letter: 'A', gpa: 4.0 },
+        { stt: 16, sem: '2024-2025-1', semLabel: '24-25 HK1', name: 'Thực tế tại trung tâm in ấn quảng cáo', credits: 1, tbkt: '7.0', thi1: '8.0', hp: 7.6, letter: 'B', gpa: 3.0 },
+        { stt: 17, sem: '2024-2025-1', semLabel: '24-25 HK1', name: 'Tiếng Anh chuyên ngành', credits: 1, tbkt: '9.5', thi1: '10.0', hp: 9.8, letter: 'A', gpa: 4.0 },
+
+        { stt: 18, sem: '2024-2025-2', semLabel: '24-25 HK2', name: 'Chuyên đề tốt nghiệp', credits: 2, tbkt: '—', thi1: '7.6', hp: 7.6, letter: 'B', gpa: 3.0 },
+        { stt: 19, sem: '2024-2025-2', semLabel: '24-25 HK2', name: 'Dựng phim với Adobe Premiere', credits: 4, tbkt: '8.5', thi1: '9.0', hp: 8.8, letter: 'A', gpa: 4.0 },
+        { stt: 20, sem: '2024-2025-2', semLabel: '24-25 HK2', name: 'Giáo dục quốc phòng – An ninh', credits: 1, tbkt: '7.8', thi1: '8.0', hp: 7.9, letter: 'B+', gpa: 3.5 },
+        { stt: 21, sem: '2024-2025-2', semLabel: '24-25 HK2', name: 'Hiệu ứng phim với Adobe After Effects', credits: 4, tbkt: '8.8', thi1: '9.5', hp: 9.2, letter: 'A', gpa: 4.0 },
+        { stt: 22, sem: '2024-2025-2', semLabel: '24-25 HK2', name: 'Thực hành nâng cao', credits: 2, tbkt: '8.1', thi1: '9.0', hp: 8.6, letter: 'A', gpa: 4.0 },
+        { stt: 23, sem: '2024-2025-2', semLabel: '24-25 HK2', name: 'Thực tập tốt nghiệp', credits: 8, tbkt: '—', thi1: '9.6', hp: 9.6, letter: 'A', gpa: 4.0 },
+        { stt: 24, sem: '2024-2025-2', semLabel: '24-25 HK2', name: 'Tin học nâng cao', credits: 5, tbkt: '8.0', thi1: '8.5', hp: 8.3, letter: 'B+', gpa: 3.5 },
+      ];
+
+      const gate = document.getElementById('passwordGate');
+      const unlocked = document.getElementById('scoresUnlocked');
+      const form = document.getElementById('passwordForm');
+      const input = document.getElementById('scorePasswordInput');
+      const errorEl = document.getElementById('passwordError');
+      const toggleBtn = document.getElementById('togglePasswordBtn');
+      const tbody = document.getElementById('academicTableBody');
+      const viewTabs = Array.from(document.querySelectorAll('#scoreViewTabs .filter-tab'));
+      const semTabs = Array.from(document.querySelectorAll('#semesterTabs .filter-tab'));
+      const semTabsContainer = document.getElementById('semesterTabs');
+      const academicView = document.getElementById('academicView');
+      const conductView = document.getElementById('conductView');
+
+      let activeSem = 'all';
+
+      function renderAcademicTable() {
+        const list = activeSem === 'all' ? courses : courses.filter((c) => c.sem === activeSem);
+        const stats = PortfolioLogic.computeAcademicStats(list);
+        document.getElementById('statGpa').textContent = stats.gpa.toFixed(2);
+        document.getElementById('statAvg10').textContent = stats.avg10.toFixed(2);
+        document.getElementById('statACount').textContent = `${stats.aCount} / ${stats.courseCount}`;
+        document.getElementById('statCredits').textContent = `Tổng ${stats.totalCredits} tín chỉ`;
+
+        tbody.innerHTML = list
+          .map((c) => {
+            const gradeClass = c.letter === 'A' ? 'grade-a' : c.letter.startsWith('B') ? 'grade-b' : 'grade-c';
+            return `
+              <tr>
+                <td class="text-[#7c859e]">${c.stt}</td>
+                <td class="col-name">${SiteUI.escapeHtml(c.name)}</td>
+                <td class="text-[#a2aac0]">${c.semLabel}</td>
+                <td>${c.credits}</td>
+                <td class="text-[#a2aac0]">${c.tbkt}</td>
+                <td class="text-[#a2aac0]">${c.thi1}</td>
+                <td class="font-semibold text-white">${c.hp.toFixed(1)}</td>
+                <td class="${gradeClass}">${c.letter}</td>
+                <td class="${gradeClass}">${c.gpa.toFixed(1)}</td>
+              </tr>
+            `;
+          })
+          .join('');
+      }
+
+      function setUnlocked(isOpen) {
+        gate.classList.toggle('hidden', isOpen);
+        unlocked.classList.toggle('hidden', !isOpen);
+        if (isOpen) {
+          sessionStorage.setItem(STORAGE_KEY, '1');
+          renderAcademicTable();
+        } else {
+          sessionStorage.removeItem(STORAGE_KEY);
+          input.value = '';
+          errorEl.classList.add('hidden');
         }
+      }
 
-        // Thêm class khi trang tải
-        elementsToHide.forEach(element => element.classList.add("hidden-on-lock"));
+      toggleBtn.addEventListener('click', () => {
+        const isPw = input.type === 'password';
+        input.type = isPw ? 'text' : 'password';
+        toggleBtn.innerHTML = `<i class="fa-regular ${isPw ? 'fa-eye-slash' : 'fa-eye'}" aria-hidden="true"></i>`;
+      });
 
-        const togglePassword = document.querySelector('#togglePassword');
-        const passwordInput = document.querySelector('#password');
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (input.value.trim() === ACCESS_CODE) {
+          errorEl.classList.add('hidden');
+          setUnlocked(true);
+          SiteUI.showToast('Đã mở bảng điểm học tập.');
+        } else {
+          errorEl.classList.remove('hidden');
+          input.focus();
+        }
+      });
 
-        togglePassword.addEventListener('click', function (e) {
-            // toggle the type attribute
-            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
-            passwordInput.setAttribute('type', type);
-            // toggle the eye slash icon
-            this.classList.toggle('fa-eye-slash');
-            this.classList.toggle('fa-eye');
+      document.getElementById('lockScoresBtn')?.addEventListener('click', () => setUnlocked(false));
+
+      viewTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const view = tab.dataset.view;
+          viewTabs.forEach((t) => {
+            const active = t === tab;
+            t.classList.toggle('is-active', active);
+            t.setAttribute('aria-selected', String(active));
+          });
+          academicView.classList.toggle('hidden', view !== 'academic');
+          conductView.classList.toggle('hidden', view !== 'conduct');
+          semTabsContainer.classList.toggle('hidden', view !== 'academic');
         });
-        document.querySelectorAll('nav ul li a').forEach(link => {
-            link.addEventListener('click', function (e) {
-                // Nếu là link ngoài thì bỏ qua
-                if (this.target === '_blank' || this.href.startsWith('http')) return;
-                e.preventDefault();
-                const pageContent = document.getElementById('page-content');
-                if (pageContent) {
-                    pageContent.classList.add('fade-out');
-                    setTimeout(() => {
-                        window.location = this.href;
-                    }, 400); // Thời gian khớp với transition trong CSS
-                } else {
-                    window.location = this.href;
-                }
-            });
-        });
-        window.addEventListener('DOMContentLoaded', function () {
-            const pageContent = document.getElementById('page-content');
-            if (pageContent) pageContent.classList.add('fade-in');
-        });
-    </script>
-    <script src="js/js-code-navbar.js"></script>
-    <!-- Nút đi lên -->
-    <button id="back-to-top" title="Lên đầu trang">&#8679;</button>
+      });
 
-    <!-- Nút đi xuống -->
-    <button id="go-to-bottom" title="Xuống cuối trang">&#8681;</button>
-    <script src="js/next_tab.js"></script>
-    <script src="js/loading.js"></script>
+      semTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          activeSem = tab.dataset.sem;
+          semTabs.forEach((t) => {
+            const active = t === tab;
+            t.classList.toggle('is-active', active);
+            t.setAttribute('aria-selected', String(active));
+          });
+          renderAcademicTable();
+        });
+      });
+
+      if (sessionStorage.getItem(STORAGE_KEY) === '1') {
+        setUnlocked(true);
+      }
+    });
+  </script>
 </body>
-
 </html>

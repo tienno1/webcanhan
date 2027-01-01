@@ -1,729 +1,239 @@
 <!DOCTYPE html>
 <html lang="vi">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ảnh vẽ của tôi</title>
-    <!-- Tải Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Tải Font Awesome (cho các icon) -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" xintegrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link rel="stylesheet" href="css/drawings.css">
-    <link rel="stylesheet" href="css/profile.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <link rel="stylesheet" href="css/code_navbar.css">
-    <link rel="stylesheet" href="css/modal-drawing.css"> <!-- Thêm file modal.css -->
-    <style>
-        /* CSS tạm thời cho highlight kết quả tìm kiếm */
-        .highlight {
-            background-color: yellow;
-            font-weight: bold;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tranh Vẽ & Ảnh Sưu Tầm — Phạm Viết Tiến</title>
+  <meta name="description" content="Bộ sưu tập tranh vẽ chân dung, tĩnh vật và hình ảnh thiết kế sưu tầm cảm hứng bởi Phạm Viết Tiến.">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/site-shell.css">
+
+  <style>
+    .art-card {
+      position: relative;
+      display: block;
+      width: 100%;
+      break-inside: avoid;
+      margin-bottom: 22px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.28s var(--ease-out-expo), border-color 0.22s ease;
+    }
+
+    .art-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(204, 255, 0, 0.36);
+    }
+
+    .art-card-img-wrap {
+      overflow: hidden;
+      background: #090b12;
+    }
+
+    .art-card img {
+      width: 100%;
+      display: block;
+      transition: transform 0.6s var(--ease-out-expo);
+    }
+
+    .art-card:hover img {
+      transform: scale(1.055);
+    }
+  </style>
 </head>
-
 <body>
-    <!-- Lớp phủ Loading -->
-    <div id="loader-overlay" class="fixed inset-0 bg-white z-[100] flex justify-center items-center transition-opacity duration-500">
-        <div class="loader w-16 h-16 border-4 border-blue-500 border-t-transparent rounded-full animate-spin"></div>
-    </div>
-    <header>
-        <a href="index.html"><img src="img/logo.png" alt="none" class="lift-on-hover"></a>
-        <p>Bộ sưu tập và tranh vẽ của tôi</p>
-        <button aria-label="Menu" class="menu-toggle">
-            <i class="fa-solid fa-bars fa-2xl"></i>
-        </button>
-    </header>
+  <div id="site-header-mount"></div>
 
-    <nav class="main-nav">
-        <ul>
-            <li><a href="index.html">Giới thiệu</a></li>
-            <li><a href="profile.html">Profile</a></li>
-            <li><a href="designer.html">Design</a></li>
-            <li><a href="scores.html">Điểm Số</a></li>
-            <li><a href="drawings.html" class="active">Ảnh Sưu Tầm</a></li>
-            <li><a href="Portfolio.html">Portfolio</a></li>
-            <li><a href="contact.html">Liên hệ</a></li>
-            <li>
-                <div class="dropdown">
-                    <button class="dropdown-toggle">Web học tiếng anh <span class="arrow">&#9662;</span></button>
-                    <ul class="dropdown-menu" style="padding: 10px;">
-                        <li><a href="web-tieng-anh/de1.html">Đề 1</a></li>
-                        <li><a href="web-tieng-anh/de2.html">Đề 2</a></li>
-                        <li><a href="web-tieng-anh/DE2tienganh/De2.html">TA Cao Đẳng Đề 2</a></li>
-                        <li><a href="web-tieng-anh/DE1tienganh/De1.html">TA Cao Đẳng Đề 1</a></li>
-                    </ul>
-                </div>
-            </li>
-            <li>
-                <div class="dropdown">
-                    <button class="dropdown-toggle">Code Website <span class="arrow">&#9662;</span></button>
-                    <ul class="dropdown-menu" style="padding: 10px;">
-                        <li><a href="jalan/View.html">View</a></li>
-                        <li><a href="web-old/Bai-tap-ket-thuc-mon/trang chu.html">web học tại lớp</a></li>
-                        <li><a href="web-old/bai-tap-ket-thuc-mon-hoc/Home.html">web kết thúc môn học</a></li>
-                        <li><a href="web-tieng-anh/trinhtri.html">Web làm bài Chính Trị</a></li>
-                    </ul>
-                </div>
-            </li>
-        </ul>
-    </nav>
-
-    <div id="page-content" class="content-container">
-
-        <main>
-            <div class="search-container">
-                <input type="text" id="search-input" placeholder="Tìm kiếm trong trang này...">
-                <button id="search-button">Tìm kiếm</button>
-            </div>
-
-            <h2>Bộ sưu tập Ảnh </h2>
-            <p class="animated-text">Chào mừng đến với bộ sưu tập các bức ảnh của tôi. Click vào ảnh để xem chi tiết ở
-                thanh bên phải.</p>
-
-            <div id="paginated-drawings">
-                <section id="drawing-1" class="fade-in-element drawing" data-page="1">
-                    <div class="drawing-content">
-                        <h3>Bức vẽ 1: yourichi tự nghĩ</h3>
-                        <div class="gallery">
-                            <div class="image-wrapper">
-                                <img src="img/yourichi.jpg" alt="Bức vẽ 1" class="lift-on-hover"
-                                    data-name="Yourichi tự nghĩ" data-description="Một bức vẽ Yourichi tự sáng tạo."
-                                    data-style="Phong cách cá nhân" data-date="2023-01-15" data-size="A4"
-                                    data-format="Digital Painting" data-software="Clip Studio Paint, Adobe Photoshop"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                        alt="Photoshop Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                        </div>
-                        <p>ok nhen :D</p>
-                    </div>
-                </section>
-
-                <section id="drawing-7" class="fade-in-element drawing" data-page="1">
-                    <div class="drawing-content">
-                        <h3>Bức vẽ 2: chân dung nữ tự nghĩ</h3>
-                        <div class="gallery">
-                            <div class="image-wrapper">
-                                <img src="img/whiteblacknew.jpg" alt="Bức vẽ 1" class="lift-on-hover"
-                                    data-name="Chân dung nữ tự nghĩ"
-                                    data-description="Một bức vẽ chân dung nữ đen trắng." data-style="Chân dung"
-                                    data-date="2023-02-20" data-size="A4" data-format="Digital Painting"
-                                    data-software="Clip Studio Paint, Adobe Photoshop"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                        alt="Photoshop Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                        </div>
-                        <p>tóc xấu quá.</p>
-                    </div>
-                </section>
-
-                <section id="drawing-8" class="fade-in-element drawing" data-page="1">
-                    <div class="drawing-content">
-                        <h3>Bức vẽ 3: chân dung nam tự nghĩ</h3>
-                        <div class="gallery">
-                            <div class="image-wrapper">
-                                <img src="img/nam nhân.jpg" alt="Bức vẽ 1" class="lift-on-hover"
-                                    data-name="Chân dung nam tự nghĩ" data-description="Một bức vẽ chân dung nam."
-                                    data-style="Chân dung" data-date="2023-03-10" data-size="A4"
-                                    data-format="Digital Painting" data-software="Clip Studio Paint, Adobe Photoshop"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                        alt="Photoshop Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                        </div>
-                        <p>lệch mặt nhưng vẫn xấu :v</p>
-                    </div>
-                </section>
-
-                <section id="drawing-4" class="fade-in-element drawing" data-page="1">
-                    <div class="drawing-content">
-                        <h3>Bức vẽ 4: chân dung nữ tự nghĩ</h3>
-                        <div class="gallery">
-                            <div class="image-wrapper">
-                                <img src="img/bừa.jpg" class="lift-on-hover" data-name="Chân dung nữ (bừa)"
-                                    data-description="Vẽ vui vui, không cầu kỳ." data-style="Phác thảo"
-                                    data-date="2023-04-01" data-size="A5" data-format="Chì" data-software="None"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                        alt="Photoshop Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                        </div>
-                        <p>Vẽ zui zui cũng xấu.</p>
-                    </div>
-                </section>
-
-                <section id="drawing-5" class="fade-in-element drawing" data-page="1">
-                    <div class="drawing-content">
-                        <h3>Bức vẽ 5: chân dung nam tự nghĩ 2</h3>
-                        <div class="gallery">
-                            <div class="image-wrapper">
-                                <img src="img/mắt biếc.jpg" class="lift-on-hover" data-name="Chân dung nam mắt biếc"
-                                    data-description="Bức vẽ tập trung vào đôi mắt." data-style="Chân dung"
-                                    data-date="2023-05-12" data-size="A4" data-format="Digital Painting"
-                                    data-software="Clip Studio Paint, Adobe Photoshop"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                        alt="Photoshop Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                        </div>
-                        <p>bóng quá má</p>
-                    </div>
-                </section>
-
-                <section id="drawing-6" class="fade-in-element drawing" data-page="1">
-                    <div class="drawing-content">
-                        <h3>Bức vẽ 6: chân dung 2 nam tự nghĩ</h3>
-                        <div class="gallery">
-                            <div class="image-wrapper">
-                                <img src="img/thấu hiểu.jpg" class="lift-on-hover" data-name="Chân dung hai nam"
-                                    data-description="Bức vẽ về sự thấu hiểu." data-style="Truyện tranh"
-                                    data-date="2023-06-01" data-size="A4" data-format="Digital Painting"
-                                    data-software="Clip Studio Paint, Adobe Photoshop"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                        alt="Photoshop Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                        </div>
-                        <p>Cũng cũng</p>
-                    </div>
-                </section>
-
-                <section id="drawing-9" class="fade-in-element drawing" data-page="2">
-                    <div class="drawing-content">
-                        <h3>Bức vẽ 1: tĩnh vật bát cơm tự nghĩ</h3>
-                        <div class="gallery">
-                            <div class="image-wrapper">
-                                <img src="img/hình draw/IMG_20250709_0001.jpg" alt="Bức vẽ 2" class="lift-on-hover"
-                                    data-name="Tĩnh vật bát cơm" data-description="Tĩnh vật đơn giản về bát cơm."
-                                    data-style="Tĩnh vật" data-date="2023-07-05" data-size="A4" data-format="Chì màu"
-                                    data-software="None"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                        alt="Photoshop Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                        </div>
-                        <p>đẹp mà vẫn ko ưng :Đ</p>
-                    </div>
-                </section>
-
-                <section id="drawing-10" class="fade-in-element drawing" data-page="2">
-                    <div class="drawing-content">
-                        <h3>Bức vẽ 1: tĩnh vật bát cơm tự nghĩ</h3>
-                        <div class="gallery">
-                            <div class="image-wrapper">
-                                <img src="img/hình draw/IMG_20250709_0002.jpg" alt="Bức vẽ 2" class="lift-on-hover"
-                                    data-name="Tĩnh vật bát cơm" data-description="Tĩnh vật đơn giản về bát cơm."
-                                    data-style="Tĩnh vật" data-date="2023-07-05" data-size="A4" data-format="Chì màu"
-                                    data-software="None"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                        alt="Photoshop Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                        </div>
-                        <p>đẹp mà vẫn ko ưng :Đ</p>
-                    </div>
-                </section>
-
-                <section id="drawing-11" class="fade-in-element drawing" data-page="2">
-                    <div class="drawing-content">
-                        <h3>Bức vẽ 1: tĩnh vật bát cơm tự nghĩ</h3>
-                        <div class="gallery">
-                            <div class="image-wrapper">
-                                <img src="img/hình draw/IMG_20250709_0003.jpg" alt="Bức vẽ 2" class="lift-on-hover"
-                                    data-name="Tĩnh vật bát cơm" data-description="Tĩnh vật đơn giản về bát cơm."
-                                    data-style="Tĩnh vật" data-date="2023-07-05" data-size="A4" data-format="Chì màu"
-                                    data-software="None"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                        alt="Photoshop Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                        </div>
-                        <p>đẹp mà vẫn ko ưng :Đ</p>
-                    </div>
-                </section>
-
-                <section id="drawing-12" class="fade-in-element drawing" data-page="2">
-                    <div class="drawing-content">
-                        <h3>Bức vẽ 1: tĩnh vật bát cơm tự nghĩ</h3>
-                        <div class="gallery">
-                            <div class="image-wrapper">
-                                <img src="img/hình draw/IMG_20250709_0004.jpg" alt="Bức vẽ 2" class="lift-on-hover"
-                                    data-name="Tĩnh vật bát cơm" data-description="Tĩnh vật đơn giản về bát cơm."
-                                    data-style="Tĩnh vật" data-date="2023-07-05" data-size="A4" data-format="Chì màu"
-                                    data-software="None"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                        alt="Photoshop Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                        </div>
-                        <p>đẹp mà vẫn ko ưng :Đ</p>
-                    </div>
-                </section>
-
-                <section id="drawing-13" class="fade-in-element drawing" data-page="2">
-                    <div class="drawing-content">
-                        <h3>Bức vẽ 1: tĩnh vật bát cơm tự nghĩ</h3>
-                        <div class="gallery">
-                            <div class="image-wrapper">
-                                <img src="img/hình draw/IMG_20250709_0005.jpg" alt="Bức vẽ 2" class="lift-on-hover"
-                                    data-name="Tĩnh vật bát cơm" data-description="Tĩnh vật đơn giản về bát cơm."
-                                    data-style="Tĩnh vật" data-date="2023-07-05" data-size="A4" data-format="Chì màu"
-                                    data-software="None"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                        alt="Photoshop Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                        </div>
-                        <p>đẹp mà vẫn ko ưng :Đ</p>
-                    </div>
-                </section>
-
-                <section id="drawing-14" class="fade-in-element drawing" data-page="2">
-                    <div class="drawing-content">
-                        <h3>Bức vẽ 1: tĩnh vật bát cơm tự nghĩ</h3>
-                        <div class="gallery">
-                            <div class="image-wrapper">
-                                <img src="img/hình draw/IMG_20250709_0006.jpg" alt="Bức vẽ 2" class="lift-on-hover"
-                                    data-name="Tĩnh vật bát cơm" data-description="Tĩnh vật đơn giản về bát cơm."
-                                    data-style="Tĩnh vật" data-date="2023-07-05" data-size="A4" data-format="Chì màu"
-                                    data-software="None"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                        alt="Photoshop Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                        </div>
-                        <p>đẹp mà vẫn ko ưng :Đ</p>
-                    </div>
-                </section>
-
-                <section id="drawing-15" class="fade-in-element drawing" data-page="2">
-                    <div class="drawing-content">
-                        <h3>Bức vẽ 1: tĩnh vật bát cơm tự nghĩ</h3>
-                        <div class="gallery">
-                            <div class="image-wrapper">
-                                <img src="img/hình draw/IMG_20250709_0007.jpg" alt="Bức vẽ 2" class="lift-on-hover"
-                                    data-name="Tĩnh vật bát cơm" data-description="Tĩnh vật đơn giản về bát cơm."
-                                    data-style="Tĩnh vật" data-date="2023-07-05" data-size="A4" data-format="Chì màu"
-                                    data-software="None"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                        alt="Photoshop Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                        </div>
-                        <p>đẹp mà vẫn ko ưng :Đ</p>
-                    </div>
-                </section>
-
-                <section id="drawing-2" class="fade-in-element drawing" data-page="2">
-                    <div class="drawing-content">
-                        <h3>Bức vẽ 1: tĩnh vật bát cơm tự nghĩ</h3>
-                        <div class="gallery">
-                            <div class="image-wrapper">
-                                <img src="img/bát cơm.jpg" alt="Bức vẽ 2" class="lift-on-hover"
-                                    data-name="Tĩnh vật bát cơm" data-description="Tĩnh vật đơn giản về bát cơm."
-                                    data-style="Tĩnh vật" data-date="2023-07-05" data-size="A4" data-format="Chì màu"
-                                    data-software="None"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                        alt="Photoshop Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                        </div>
-                        <p>đẹp mà vẫn ko ưng :Đ</p>
-                    </div>
-                </section>
-
-                <section id="drawing-3" class="fade-in-element drawing" data-page="2">
-                    <div class="drawing-content">
-                        <h3>Bức vẽ 2: tĩnh vật bình bông héo tự nghĩ</h3>
-                        <div class="gallery">
-                            <div class="image-wrapper">
-                                <img src="img/BÔNG.jpg" alt="Bức vẽ 3" class="lift-on-hover"
-                                    data-name="Tĩnh vật bình hoa" data-description="Bức vẽ tĩnh vật bình hoa đã héo."
-                                    data-style="Tĩnh vật" data-date="2023-08-18" data-size="A4" data-format="Chì màu"
-                                    data-software="None"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                        alt="Photoshop Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                        </div>
-                        <p>ko cân lười vẽ lại xấu nhưng thích up :D</p>
-                    </div>
-                </section>
-                <section id="Story-1" class="fade-in-element drawing" data-page="3">
-                    <div class="drawing-content">
-                        <h3>HÌnh sưu tầm 1</h3>
-                        <div class="gallery">
-                            <div class="image-wrapper">
-                                <img src="img/Hình ảnh sưu tầm/axi.jpg" alt="Suu tam" class="lift-on-hover"
-                                    data-name="Sưu tầm 1" data-description="Hình ảnh sưu tầm từ internet."
-                                    data-style="Graphic Design" data-date="2024-01-01" data-size="Unknown"
-                                    data-format="Digital" data-software="Adobe Photoshop"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                        alt="Photoshop Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                        </div>
-                        <p></p>
-                    </div>
-                </section>
-                <section id="Story-2" class="fade-in-element drawing" data-page="3">
-                    <div class="drawing-content">
-                        <h3>HÌnh sưu tầm 2</h3>
-                        <div class="gallery">
-                            <div class="image-wrapper">
-                                <img src="img/Hình ảnh sưu tầm/bake lab.jpg" alt="Suu tam" class="lift-on-hover"
-                                    data-name="Sưu tầm 2" data-description="Hình ảnh sưu tầm từ internet."
-                                    data-style="Graphic Design" data-date="2024-01-02" data-size="Unknown"
-                                    data-format="Digital" data-software="Adobe Photoshop"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                        alt="Photoshop Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                        </div>
-                        <p></p>
-                    </div>
-                </section>
-                <section id="Story-3" class="fade-in-element drawing" data-page="3">
-                    <div class="drawing-content">
-                        <h3>HÌnh sưu tầm 3</h3>
-                        <div class="gallery">
-                            <div class="image-wrapper">
-                                <img src="img/Hình ảnh sưu tầm/cơmhop.jpg" alt="Suu tam" class="lift-on-hover"
-                                    data-name="Sưu tầm 3" data-description="Hình ảnh sưu tầm từ internet."
-                                    data-style="Photography" data-date="2024-01-03" data-size="Unknown"
-                                    data-format="Digital" data-software="Adobe Photoshop"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                        alt="Photoshop Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                        </div>
-                        <p></p>
-                    </div>
-                </section>
-                <section id="Story-4" class="fade-in-element drawing" data-page="3">
-                    <div class="drawing-content">
-                        <h3>HÌnh sưu tầm 4</h3>
-                        <div class="gallery">
-                            <div class="image-wrapper">
-                                <img src="img/Hình ảnh sưu tầm/floreal.jpg" alt="Suu tam" class="lift-on-hover"
-                                    data-name="Sưu tầm 4" data-description="Hình ảnh sưu tầm từ internet."
-                                    data-style="Graphic Design" data-date="2024-01-04" data-size="Unknown"
-                                    data-format="Digital" data-software="Adobe Photoshop"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                        alt="Photoshop Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                        </div>
-                        <p></p>
-                    </div>
-                </section>
-                <section id="Story-5" class="fade-in-element drawing" data-page="3">
-                    <div class="drawing-content">
-                        <h3>HÌnh sưu tầm 5</h3>
-                        <div class="gallery">
-                            <div class="image-wrapper">
-                                <img src="img/Hình ảnh sưu tầm/gompho.jpg" alt="Suu tam" class="lift-on-hover"
-                                    data-name="Sưu tầm 5" data-description="Hình ảnh sưu tầm từ internet."
-                                    data-style="Illustration" data-date="2024-01-05" data-size="Unknown"
-                                    data-format="Digital" data-software="Adobe Illustrator"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/2101px-Adobe_Illustrator_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/2101px-Adobe_Illustrator_CC_icon.svg.png"
-                                        alt="Illustrator Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                        </div>
-                        <p></p>
-                    </div>
-                </section>
-                <section id="Story-6" class="fade-in-element drawing" data-page="3">
-                    <div class="drawing-content">
-                        <h3>HÌnh sưu tầm 6</h3>
-                        <div class="gallery">
-                            <div class="image-wrapper">
-                                <img src="img/Hình ảnh sưu tầm/hungphung.jpg" alt="Suu tam" class="lift-on-hover"
-                                    data-name="Sưu tầm 6" data-description="Hình ảnh sưu tầm từ internet."
-                                    data-style="Photography" data-date="2024-01-06" data-size="Unknown"
-                                    data-format="Digital" data-software="Adobe Photoshop"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                        alt="Photoshop Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                        </div>
-                        <p></p>
-                    </div>
-                </section>
-                <section id="Story-7" class="fade-in-element drawing" data-page="3">
-                    <div class="drawing-content">
-                        <h3>HÌnh sưu tầm 7</h3>
-                        <div class="gallery">
-                            <div class="image-wrapper">
-                                <img src="img/Hình ảnh sưu tầm/lang spa.jpg" alt="Suu tam" class="lift-on-hover"
-                                    data-name="Sưu tầm 7" data-description="Hình ảnh sưu tầm từ internet."
-                                    data-style="Graphic Design" data-date="2024-01-07" data-size="Unknown"
-                                    data-format="Digital" data-software="Adobe Photoshop"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                        alt="Photoshop Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                        </div>
-                        <p></p>
-                    </div>
-                </section>
-                <section id="Story-8" class="fade-in-element drawing" data-page="3">
-                    <div class="drawing-content">
-                        <h3>HÌnh sưu tầm 8</h3>
-                        <div class="gallery">
-                            <div class="image-wrapper">
-                                <img src="img/Hình ảnh sưu tầm/limc.jpg" alt="Suu tam" class="lift-on-hover"
-                                    data-name="Sưu tầm 8" data-description="Hình ảnh sưu tầm từ internet."
-                                    data-style="Graphic Design" data-date="2024-01-08" data-size="Unknown"
-                                    data-format="Digital" data-software="Adobe Photoshop"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                        alt="Photoshop Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                        </div>
-                        <p></p>
-                    </div>
-                </section>
-                <section id="Story-9" class="fade-in-element drawing" data-page="3">
-                    <div class="drawing-content">
-                        <h3>HÌnh sưu tầm 9</h3>
-                        <div class="gallery">
-                            <div class="image-wrapper">
-                                <img src="img/Hình ảnh sưu tầm/ngamnghi.jpg" alt="Suu tam" class="lift-on-hover"
-                                    data-name="Sưu tầm 9" data-description="Hình ảnh sưu tầm từ internet."
-                                    data-style="Photography" data-date="2024-01-09" data-size="Unknown"
-                                    data-format="Digital" data-software="Adobe Photoshop"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                        alt="Photoshop Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                        </div>
-                        <p></p>
-                    </div>
-                </section>
-                <section id="Story-10" class="fade-in-element drawing" data-page="3">
-                    <div class="drawing-content">
-                        <h3>HÌnh sưu tầm 10</h3>
-                        <div class="gallery">
-                            <div class="image-wrapper">
-                                <img src="img/Hình ảnh sưu tầm/tra sen.jpg" alt="Suu tam" class="lift-on-hover"
-                                    data-name="Sưu tầm 10" data-description="Hình ảnh sưu tầm từ internet."
-                                    data-style="Graphic Design" data-date="2024-01-10" data-size="Unknown"
-                                    data-format="Digital" data-software="Adobe Photoshop"
-                                    data-logos="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png">
-                                <div class="small-logos-on-image">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png"
-                                        alt="Photoshop Logo" class="image-logo-small">
-                                </div>
-                            </div>
-                        </div>
-                        <p></p>
-                    </div>
-                </section>
-
-                <section id="drawing-philosophy" class="fade-in-element">
-                    <h2>Niềm Yêu Thích Của Tui Đơn giản Là Được Ngồi Vẽ</h2>
-                    <p class="animated-text">Có cảm hứng thì vẽ không thì thôi, có nhiều thời gian và họa cụ thì gì cũng
-                        vẽ được, cố gắng là được!!!</p>
-                </section>
-            </div>
-
-        </main>
-        <aside class="toc">
-            <div class="toc-wrapper"></div>
-            <h3>Mục lục</h3>
-            <ul id="toc-list">
-                <li><a href="#drawing-9">Con Phượng</a></li>
-                <li><a href="#drawing-10">Samurai</a></li>
-                <li><a href="#drawing-11">Cô gái</a></li>
-                <li><a href="#drawing-12">mẹ thiên nhiên</a></li>
-                <li><a href="#drawing-13">Bát cơm</a></li>
-                <li><a href="#drawing-14">Bình bông</a></li>
-                <li><a href="#drawing-15">Bát cơm</a></li>
-                <li><a href="#drawing-2">Bát cơm</a></li>
-                <li><a href="#drawing-3">Bình bông</a></li>
-                <li><a href="#drawing-1">Yorichi</a></li>
-                <li><a href="#drawing-4">Nữ góc nghiêng</a></li>
-                <li><a href="#drawing-5">Nam góc nghiêng</a></li>
-                <li><a href="#drawing-6">2 Nam góc nghiêng</a></li>
-                <li><a href="#drawing-7">nữ tóc rối</a></li>
-                <li><a href="#drawing-8">Hình nam ngước mặt lên</a></li>
-                <li><a href="#Story-1">Sưu tầm 1</a></li>
-                <li><a href="#Story-2">Sưu tầm 2</a></li>
-                <li><a href="#Story-3">Sưu tầm 3</a></li>
-                <li><a href="#Story-4">Sưu tầm 4</a></li>
-                <li><a href="#Story-5">Sưu tầm 5</a></li>
-                <li><a href="#Story-6">Sưu tầm 6</a></li>
-                <li><a href="#Story-7">Sưu tầm 7</a></li>
-                <li><a href="#Story-8">Sưu tầm 8</a></li>
-                <li><a href="#Story-9">Sưu tầm 9</a></li>
-                <li><a href="#Story-10">Sưu tầm 10</a></li>
-            </ul>
-            <div id="toc-content-display">
-                <p>Chọn một mục từ mục lục để xem chi tiết tại đây.</p>
-            </div>
-        </aside>
-
-    </div>
-    <footer style="padding: 20px 0px 90px 0px;">
-        <p>&copy; 2025 Phạm Viết Tiến. Mọi quyền được bảo lưu.</p>
-        <div class="social-links">
-            <a href="https://www.facebook.com/hai.trinhthi.3110" class="lift-on-hover">Facebook</a> | <a
-                href="https://zalo.me/0329240391" class="lift-on-hover">zalo</a> | <a
-                href="http://tiendepzai0908@gmail.com/" class="lift-on-hover">Mail</a>
+  <main id="page-content">
+    <section class="page-hero">
+      <div class="site-container">
+        <div class="max-w-3xl">
+          <p class="editorial-kicker">Phòng trưng bày cá nhân · Drawings & Curated Art</p>
+          <h1 class="font-display text-4xl md:text-6xl font-extrabold text-white leading-[1.04]">
+            Tranh vẽ & <span class="text-[#ccff00]">Ảnh Sưu Tầm</span>
+          </h1>
+          <p class="mt-4 text-[#a2aac0] text-base md:text-lg leading-relaxed max-w-2xl">
+            Góc lưu giữ những bức vẽ chân dung, tĩnh vật vẽ tay lẫn các ấn phẩm thị giác sưu tầm để nuôi dưỡng gu thẩm mỹ và cảm hứng sáng tạo mỗi ngày.
+          </p>
         </div>
-    </footer>
 
-    <div class="pagination-container">
-    </div>
+        <div class="mt-10 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="filter-bar overflow-x-auto" role="tablist" aria-label="Lọc bộ sưu tập tranh" id="drawingsTabs">
+            <button type="button" class="filter-tab is-active" data-cat="all" role="tab" aria-selected="true">Tất cả</button>
+            <button type="button" class="filter-tab" data-cat="portrait" role="tab" aria-selected="false">Chân dung & Phác thảo</button>
+            <button type="button" class="filter-tab" data-cat="stilllife" role="tab" aria-selected="false">Tĩnh vật & Vẽ tay</button>
+            <button type="button" class="filter-tab" data-cat="curated" role="tab" aria-selected="false">Ảnh sưu tầm</button>
+          </div>
 
-    <!-- Modal for image display -->
-    <div id="image-modal" class="image-modal">
-        <span class="image-modal-close">&times;</span>
-        <button class="image-modal-fullscreen" title="Phóng to toàn màn hình">&#x26F6;</button>
-        <button class="image-modal-prev" title="Ảnh trước">&#8592;</button>
-        <img class="image-modal-content" id="image-modal-img">
-        <button class="image-modal-next" title="Ảnh sau">&#8594;</button>
-    </div>
-
-    <!-- Modal for messages -->
-    <div id="message-modal" class="message-modal">
-        <div class="message-modal-content">
-            <p id="message-modal-text"></p>
-            <button id="message-modal-ok-btn" class="message-modal-close-btn">OK</button>
+          <div class="relative w-full sm:w-72">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-xs text-[#7c859e]" aria-hidden="true"></i>
+            <input type="search" id="drawingsSearch" class="editorial-input pl-9 py-2.5 text-sm" placeholder="Tìm tên tranh, phong cách..." aria-label="Tìm kiếm trong bộ sưu tập">
+          </div>
         </div>
-    </div>
 
-    <!-- Modal for app info (from designer.html) -->
-    <button id="toggle-app-info"
-        style="position: fixed; bottom: 20px; right: 20px; z-index: 10000; padding: 10px 16px; background-color: #dc3545; color: white; border: none; border-radius: 5px; display: none;">
-        Ẩn Thông Tin Hình Ảnh
-    </button>
-
-    <button id="show-app-info"
-        style="position: fixed; bottom: 20px; right: 20px; z-index: 10000; padding: 10px 16px; background-color: #28a745; color: white; border: none; border-radius: 5px; display: none;">
-        Hiện Thông Tin Hình Ảnh
-    </button>
-
-    <div id="app-info-modal" class="app-info-modal">
-        <div class="app-info-content">
-            <h2>Thông Tin Ảnh</h2>
-            <div class="app-logos"></div>
-            <p><strong>Tên ảnh:</strong> <span id="app-name"></span></p>
-            <p><strong>Mô tả ảnh:</strong> <span id="app-desc"></span></p>
-            <p><strong>Phong cách:</strong> <span id="app-style"></span></p>
-            <p><strong>Ngày tạo:</strong> <span id="app-date"></span></p>
-            <p><strong>Kích thước:</strong> <span id="app-size"></span></p>
-            <p><strong>Định dạng:</strong> <span id="app-format"></span></p>
-            <p><strong>Phần mềm:</strong> <span id="app-soft"></span></p>
-            <button class="app-info-close-btn">Đóng</button>
+        <div class="mt-5 flex items-center justify-between text-xs text-[#7c859e]">
+          <span id="drawingsCount" class="font-mono-num"></span>
+          <span>Nhấn vào tác phẩm để phóng to & xem ghi chú chi tiết</span>
         </div>
-    </div>
+      </div>
+    </section>
 
+    <section class="pb-20">
+      <div class="site-container">
+        <div id="drawingsMasonry" class="columns-1 sm:columns-2 lg:columns-3 gap-6"></div>
 
-    <script src="js/drawings_animation.js"></script>
-    <script src="js/modal-draw-img.js"></script> <!-- Ensure modal-img.js is loaded after drawings_animation.js -->
-    <script>
-        document.querySelectorAll('nav ul li a').forEach(link => {
-            link.addEventListener('click', function (e) {
-                // Nếu là link ngoài thì bỏ qua
-                if (this.target === '_blank' || this.href.startsWith('http')) return;
-                e.preventDefault();
-                const pageContent = document.getElementById('page-content');
-                if (pageContent) {
-                    pageContent.classList.add('fade-out');
-                    setTimeout(() => {
-                        window.location = this.href;
-                    }, 400); // Thời gian khớp với transition trong CSS
-                } else {
-                    window.location = this.href;
-                }
-            });
-        });
-        window.addEventListener('DOMContentLoaded', function () {
-            const pageContent = document.getElementById('page-content');
-            if (pageContent) pageContent.classList.add('fade-in');
-        });
-    </script>
-    <script>
-        const box = document.getElementById('box'); // If 'box' is not defined in drawings.html, this will cause an error.
-        // Assuming 'box' element might exist in a similar context or is a leftover.
-        // For a cleaner approach, this block might be removed if 'box' is not used.
+        <div id="drawingsEmpty" class="hidden editorial-card p-12 text-center">
+          <i class="fa-regular fa-images text-3xl text-[#7c859e] mb-3" aria-hidden="true"></i>
+          <h2 class="font-display text-xl font-bold text-white">Không tìm thấy tác phẩm phù hợp</h2>
+          <p class="text-sm text-[#a2aac0] mt-2">Hãy thử từ khóa khác hoặc chọn lại danh mục Tất cả.</p>
+          <button type="button" id="drawingsReset" class="btn-secondary mt-5">Hiển thị tất cả</button>
+        </div>
+      </div>
+    </section>
 
-        if (box) { // Add a check to ensure 'box' exists
-            window.addEventListener('scroll', () => {
-                const scrollY = window.scrollY;
-                // Di chuyển div theo chiều dọc khi cuộn
-                box.style.top = 50 + scrollY * 0.5 + 'px'; // Tăng nhanh/chậm bằng hệ số
-            });
+    <section class="pb-24">
+      <div class="site-container">
+        <div class="editorial-card p-8 md:p-12 text-center max-w-4xl mx-auto" data-reveal>
+          <p class="editorial-kicker justify-center">Ghi chú sáng tác</p>
+          <h2 class="font-display text-2xl md:text-4xl font-bold text-white">
+            Niềm yêu thích đơn giản là được ngồi vẽ.
+          </h2>
+          <p class="mt-4 text-[#a2aac0] text-sm md:text-base max-w-2xl mx-auto">
+            Có cảm hứng thì vẽ, có thời gian và họa cụ thì bất cứ ý tưởng nào cũng có thể bước lên trang giấy — quan trọng nhất vẫn là giữ lửa bền bỉ và không ngừng luyện tập.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="js/portfolio-logic.js"></script>
+  <script src="js/site-shell.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const artworks = [
+        { src: 'img/yourichi.jpg', title: 'Yourichi tự sáng tạo', category: 'portrait', categoryLabel: 'Chân dung & Phác thảo', style: 'Phong cách cá nhân', format: 'Digital Painting', size: 'A4', date: '2023-01', software: 'Clip Studio Paint, Photoshop', description: 'Bức vẽ nhân vật Yourichi theo nét vẽ tự do.' },
+        { src: 'img/whiteblacknew.jpg', title: 'Chân dung nữ đen trắng', category: 'portrait', categoryLabel: 'Chân dung & Phác thảo', style: 'Chân dung', format: 'Digital Painting', size: 'A4', date: '2023-02', software: 'Clip Studio Paint, Photoshop', description: 'Nghiên cứu sáng tối trên chân dung nữ đơn sắc.' },
+        { src: 'img/nam nhân.jpg', title: 'Chân dung nam ngước nhìn', category: 'portrait', categoryLabel: 'Chân dung & Phác thảo', style: 'Chân dung', format: 'Digital Painting', size: 'A4', date: '2023-03', software: 'Clip Studio Paint, Photoshop', description: 'Thực hành tỷ lệ gương mặt và góc nhìn từ dưới lên.' },
+        { src: 'img/bừa.jpg', title: 'Phác thảo chân dung nữ góc nghiêng', category: 'portrait', categoryLabel: 'Chân dung & Phác thảo', style: 'Phác thảo', format: 'Vẽ chì', size: 'A5', date: '2023-04', software: 'Vẽ tay', description: 'Bản phác nhanh bằng chì ghi lại biểu cảm góc nghiêng.' },
+        { src: 'img/mắt biếc.jpg', title: 'Chân dung nam mắt biếc', category: 'portrait', categoryLabel: 'Chân dung & Phác thảo', style: 'Chân dung', format: 'Digital Painting', size: 'A4', date: '2023-05', software: 'Clip Studio Paint, Photoshop', description: 'Tập trung xử lý chiều sâu ánh mắt và độ chuyển sắc.' },
+        { src: 'img/thấu hiểu.jpg', title: 'Chân dung hai nhân vật — Thấu hiểu', category: 'portrait', categoryLabel: 'Chân dung & Phác thảo', style: 'Truyện tranh', format: 'Digital Painting', size: 'A4', date: '2023-06', software: 'Clip Studio Paint, Photoshop', description: 'Minh họa tương tác cảm xúc theo phong cách truyện tranh.' },
+        { src: 'img/bát cơm.jpg', title: 'Tĩnh vật bát cơm', category: 'stilllife', categoryLabel: 'Tĩnh vật & Vẽ tay', style: 'Tĩnh vật', format: 'Chì màu', size: 'A4', date: '2023-07', software: 'Vẽ tay', description: 'Bài luyện sắc độ và chất liệu gốm sứ qua tranh tĩnh vật.' },
+        { src: 'img/BÔNG.jpg', title: 'Tĩnh vật bình hoa', category: 'stilllife', categoryLabel: 'Tĩnh vật & Vẽ tay', style: 'Tĩnh vật', format: 'Chì màu', size: 'A4', date: '2023-08', software: 'Vẽ tay', description: 'Nghiên cứu hình khối cánh hoa và bóng đổ mềm.' },
+        { src: 'img/hình draw/IMG_20250709_0004.jpg', title: 'Ký họa tay — Mẹ thiên nhiên', category: 'stilllife', categoryLabel: 'Tĩnh vật & Vẽ tay', style: 'Mỹ thuật căn bản', format: 'Vẽ giấy', size: 'A4', date: '2025-07', software: 'Họa cụ truyền thống', description: 'Bài ký họa rèn luyện nét chì và bố cục thủ công.' },
+        { src: 'img/hình draw/IMG_20250709_0005.jpg', title: 'Nghiên cứu tạo hình thủ công', category: 'stilllife', categoryLabel: 'Tĩnh vật & Vẽ tay', style: 'Mỹ thuật căn bản', format: 'Vẽ giấy', size: 'A4', date: '2025-07', software: 'Họa cụ truyền thống', description: 'Luyện sắc độ tương phản và hình khối trực quan trên giấy.' },
+        { src: 'img/Hình ảnh sưu tầm/axi.jpg', title: 'Sưu tầm cảm hứng — Axi Visual', category: 'curated', categoryLabel: 'Ảnh sưu tầm', style: 'Graphic Design', format: 'Digital', date: '2024', software: 'Reference', description: 'Tư liệu tham khảo bố cục và màu sắc nhận diện thương hiệu.' },
+        { src: 'img/Hình ảnh sưu tầm/bake lab.jpg', title: 'Sưu tầm cảm hứng — Bake Lab', category: 'curated', categoryLabel: 'Ảnh sưu tầm', style: 'Branding & Packaging', format: 'Digital', date: '2024', software: 'Reference', description: 'Tham khảo phong cách bao bì và nhận diện F&B hiện đại.' },
+        { src: 'img/Hình ảnh sưu tầm/cơmhop.jpg', title: 'Sưu tầm cảm hứng — Cơm Hộp Editorial', category: 'curated', categoryLabel: 'Ảnh sưu tầm', style: 'Photography', format: 'Digital', date: '2024', software: 'Reference', description: 'Tham khảo ánh sáng và góc chụp sản phẩm ẩm thực.' },
+        { src: 'img/Hình ảnh sưu tầm/floreal.jpg', title: 'Sưu tầm cảm hứng — Floreal', category: 'curated', categoryLabel: 'Ảnh sưu tầm', style: 'Graphic Design', format: 'Digital', date: '2024', software: 'Reference', description: 'Tham khảo hệ thống typography thanh lịch và tinh giản.' },
+        { src: 'img/Hình ảnh sưu tầm/gompho.jpg', title: 'Sưu tầm cảm hứng — Gốm Phố', category: 'curated', categoryLabel: 'Ảnh sưu tầm', style: 'Illustration', format: 'Digital', date: '2024', software: 'Reference', description: 'Tham khảo minh họa văn hóa truyền thống ứng dụng hiện đại.' },
+        { src: 'img/Hình ảnh sưu tầm/hungphung.jpg', title: 'Sưu tầm cảm hứng — Hùng Phụng', category: 'curated', categoryLabel: 'Ảnh sưu tầm', style: 'Photography', format: 'Digital', date: '2024', software: 'Reference', description: 'Tham khảo màu sắc điện ảnh và tạo hình nhân vật.' },
+        { src: 'img/Hình ảnh sưu tầm/lang spa.jpg', title: 'Sưu tầm cảm hứng — Làng Spa', category: 'curated', categoryLabel: 'Ảnh sưu tầm', style: 'Brand Identity', format: 'Digital', date: '2024', software: 'Reference', description: 'Tham khảo bảng màu tự nhiên cho thương hiệu chăm sóc sức khỏe.' },
+        { src: 'img/Hình ảnh sưu tầm/limc.jpg', title: 'Sưu tầm cảm hứng — LIMC', category: 'curated', categoryLabel: 'Ảnh sưu tầm', style: 'Graphic Design', format: 'Digital', date: '2024', software: 'Reference', description: 'Tham khảo bố cục lưới ấn phẩm biên tập.' },
+        { src: 'img/Hình ảnh sưu tầm/ngamnghi.jpg', title: 'Sưu tầm cảm hứng — Ngẫm Nghĩ', category: 'curated', categoryLabel: 'Ảnh sưu tầm', style: 'Photography', format: 'Digital', date: '2024', software: 'Reference', description: 'Tham khảo ánh sáng tự nhiên và không gian tĩnh.' },
+        { src: 'img/Hình ảnh sưu tầm/tra sen.jpg', title: 'Sưu tầm cảm hứng — Trà Sen', category: 'curated', categoryLabel: 'Ảnh sưu tầm', style: 'Packaging', format: 'Digital', date: '2024', software: 'Reference', description: 'Tham khảo mỹ thuật bao bì nông sản và đồ uống Việt.' },
+      ];
+
+      const masonryEl = document.getElementById('drawingsMasonry');
+      const emptyEl = document.getElementById('drawingsEmpty');
+      const countEl = document.getElementById('drawingsCount');
+      const searchInput = document.getElementById('drawingsSearch');
+      const tabs = Array.from(document.querySelectorAll('#drawingsTabs .filter-tab'));
+
+      let activeCat = 'all';
+      let query = '';
+      let currentList = artworks;
+
+      function render() {
+        currentList = PortfolioLogic.filterItems(artworks, { category: activeCat, query });
+        countEl.textContent = `${currentList.length} tác phẩm`;
+
+        if (!currentList.length) {
+          masonryEl.innerHTML = '';
+          emptyEl.classList.remove('hidden');
+          return;
         }
-    </script>
+        emptyEl.classList.add('hidden');
 
-    <script src="https://kit.fontawesome.com/64dda980b3.js" crossorigin="anonymous"></script>
-    <script src="js/js-code-navbar.js"></script>
-    <!-- Nút đi lên -->
-    <button id="back-to-top" title="Lên đầu trang">&#8679;</button>
+        masonryEl.innerHTML = currentList
+          .map(
+            (art, idx) => `
+            <button type="button" class="art-card" data-art-index="${idx}" aria-label="Xem chi tiết ${SiteUI.escapeHtml(art.title)}">
+              <div class="art-card-img-wrap">
+                <img src="${art.src}" loading="lazy" alt="${SiteUI.escapeHtml(art.title)}" referrerpolicy="no-referrer" onerror="window.SiteUI && SiteUI.handleImageFallback(this)">
+              </div>
+              <div class="p-5">
+                <div class="editorial-meta text-xs mb-1.5">
+                  <span class="text-[#ccff00]">${SiteUI.escapeHtml(art.categoryLabel)}</span>
+                  <span class="sep" aria-hidden="true">·</span>
+                  <span>${SiteUI.escapeHtml(art.style)}</span>
+                </div>
+                <h3 class="font-display text-lg font-bold text-white">${SiteUI.escapeHtml(art.title)}</h3>
+                <p class="text-xs text-[#a2aac0] mt-1.5 leading-relaxed">${SiteUI.escapeHtml(art.description)}</p>
+              </div>
+            </button>
+          `
+          )
+          .join('');
+      }
 
-    <!-- Nút đi xuống -->
-    <button id="go-to-bottom" title="Xuống cuối trang">&#8681;</button>
-    <script src="js/next_tab.js"></script>
-    <script src="js/loading.js"></script>
-    <div id="notice-popup">
-        📢 NHẤN VÀO HÌNH ĐỂ XEM CHI TIẾT
-    </div>
+      masonryEl.addEventListener('click', (e) => {
+        const card = e.target.closest('[data-art-index]');
+        if (!card) return;
+        const lbItems = currentList.map((a) => ({
+          src: a.src,
+          title: a.title,
+          tag: a.categoryLabel,
+          description: a.description,
+          style: a.style,
+          software: a.software,
+          date: a.date,
+          size: a.size,
+        }));
+        SiteUI.openLightbox(lbItems, Number(card.dataset.artIndex));
+      });
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          activeCat = tab.dataset.cat;
+          tabs.forEach((t) => {
+            const active = t === tab;
+            t.classList.toggle('is-active', active);
+            t.setAttribute('aria-selected', String(active));
+          });
+          render();
+        });
+      });
+
+      searchInput.addEventListener('input', (e) => {
+        query = e.target.value;
+        render();
+      });
+
+      document.getElementById('drawingsReset')?.addEventListener('click', () => {
+        activeCat = 'all';
+        query = '';
+        searchInput.value = '';
+        tabs.forEach((t) => {
+          const active = t.dataset.cat === 'all';
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', String(active));
+        });
+        render();
+      });
+
+      render();
+    });
+  </script>
 </body>
-
 </html>

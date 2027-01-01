@@ -1,926 +1,510 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Graphic Design Portfolio - Upgrade Version</title>
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Google Fonts: Syne (Artistic) & Inter (Clean) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
-    <!-- FontAwesome for Menu Icon -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    
-    <!-- Three.js & GSAP -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phạm Viết Tiến — Graphic Design Portfolio</title>
+  <meta name="description" content="Personal graphic design portfolio showcasing branding, catalog, 3D modeling, photography, and web projects by Phạm Viết Tiến.">
+  <meta property="og:title" content="Phạm Viết Tiến — Graphic Design Portfolio">
+  <meta property="og:description" content="Personal graphic design portfolio showcasing branding, catalog, 3D modeling, photography, and web projects.">
 
-    <style>
-        :root {
-            --bg-color: transparent; /* Đã đổi sang transparent để hiện nền sao */
-            --text-color: #ffffff;
-            --accent-color: #ccff00; /* Neon Lime */
-            --secondary-color: #888888;
-            --transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
-        }
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/site-shell.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
 
-        /* KHẮC PHỤC LỖI TRÀN VIỀN NGANG (OVERFLOW-X) */
-        html, body {
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            font-family: 'Inter', sans-serif;
-            overflow-x: hidden;
-            width: 100%;
-            max-width: 100vw; /* Khóa chặt chiều rộng, không cho vượt qua màn hình */
-            margin: 0;
-            padding: 0;
-            position: relative;
-        }
+  <style>
+    .hero-section {
+      position: relative;
+      min-height: calc(100vh - 20px);
+      padding-top: var(--header-height);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow: hidden;
+    }
 
-        /* Typography Customization */
-        h1, h2, h3, .display-text {
-            font-family: 'Syne', sans-serif;
-            line-height: 0.9;
-        }
+    #hero-canvas-container {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.78;
+    }
 
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #000;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #333;
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: var(--accent-color);
-        }
+    .hero-title {
+      font-size: clamp(3.1rem, 8.6vw, 7.6rem);
+      line-height: 0.96;
+      letter-spacing: -0.04em;
+      font-weight: 800;
+    }
 
-        /* =========================================
-           CẤU TRÚC BẦU TRỜI SAO CHUYỂN ĐỘNG (PARALLAX STARS)
-           ========================================= */
-        #starfield-container {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -10; /* Đặt dưới tất cả nội dung */
-            overflow: hidden;
-            background: radial-gradient(circle at center, #0a1030 0%, #010411 100%); /* Hiệu ứng chiều sâu bầu trời */
-        }
+    .work-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: transform 0.3s var(--ease-out-expo), border-color 0.25s ease;
+    }
 
-        /* Ba lớp sao với kích thước và độ mờ khác nhau để tạo chiều sâu */
-        .stars, .stars2, .stars3 {
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            width: 100%;
-            height: 100%;
-            display: block;
-            background-repeat: repeat;
-        }
+    .work-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(204, 255, 0, 0.36);
+    }
 
-        /* Lớp 1: Sao nhỏ nhất, xa nhất (di chuyển chậm nhất) */
-        .stars {
-            z-index: 0;
-            background-image: 
-                radial-gradient(1px 1px at 25px 30px, #eee, rgba(0,0,0,0)),
-                radial-gradient(1px 1px at 75px 150px, #fff, rgba(0,0,0,0)),
-                radial-gradient(1px 1px at 150px 250px, #ddd, rgba(0,0,0,0)),
-                radial-gradient(1.5px 1.5px at 220px 50px, #fff, rgba(0,0,0,0)),
-                radial-gradient(1px 1px at 300px 350px, #fff, rgba(0,0,0,0)),
-                radial-gradient(1.5px 1.5px at 450px 100px, #ddd, rgba(0,0,0,0));
-            background-size: 550px 550px; /* Kích thước lặp lại */
-            opacity: 0.5;
-        }
+    .work-card-media {
+      position: relative;
+      overflow: hidden;
+      background: #090b12;
+    }
 
-        /* Lớp 2: Sao vừa (di chuyển trung bình) */
-        .stars2 {
-            z-index: 1;
-            background-image: 
-                radial-gradient(2px 2px at 100px 100px, #fff, rgba(0,0,0,0)),
-                radial-gradient(2px 2px at 300px 200px, #eee, rgba(0,0,0,0)),
-                radial-gradient(2.5px 2.5px at 500px 400px, #fff, rgba(0,0,0,0)),
-                radial-gradient(2px 2px at 700px 150px, #ddd, rgba(0,0,0,0));
-            background-size: 800px 800px;
-            opacity: 0.7;
-        }
+    .work-card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.65s var(--ease-out-expo);
+      display: block;
+    }
 
-        /* Lớp 3: Sao lớn nhất, gần nhất, sáng nhất (di chuyển nhanh nhất) */
-        .stars3 {
-            z-index: 2;
-            background-image: 
-                radial-gradient(3px 3px at 200px 300px, var(--accent-color), rgba(0,0,0,0)), /* Một vài sao màu xanh neon */
-                radial-gradient(3px 3px at 600px 600px, #fff, rgba(0,0,0,0)),
-                radial-gradient(4px 4px at 800px 100px, #fff, rgba(0,0,0,0));
-            background-size: 1000px 1000px;
-            opacity: 0.9;
-        }
+    .work-card:hover .work-card-media img {
+      transform: scale(1.055);
+    }
 
-        /* Custom Cursor */
-        .cursor-dot,
-        .cursor-outline {
-            position: fixed;
-            top: 0;
-            left: 0;
-            transform: translate(-50%, -50%);
-            border-radius: 50%;
-            z-index: 9999;
-            pointer-events: none;
-        }
-        /* Ẩn cursor tự tạo trên màn hình cảm ứng để tránh lag */
-        @media (max-width: 768px) {
-            .cursor-dot, .cursor-outline { display: none !important; }
-        }
-        
-        .cursor-dot {
-            width: 8px;
-            height: 8px;
-            background-color: var(--accent-color);
-        }
-        .cursor-outline {
-            width: 40px;
-            height: 40px;
-            border: 1px solid rgba(255, 255, 255, 0.5);
-            transition: width 0.2s, height 0.2s, background-color 0.2s;
-        }
+    .work-arrow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      flex-shrink: 0;
+      transition: transform 0.22s var(--ease-out-expo), background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
 
-        /* Image Reveal Effect */
-        .reveal-img {
-            clip-path: inset(0 100% 0 0);
-            transition: clip-path 1s cubic-bezier(0.77, 0, 0.175, 1);
-        }
-        .reveal-img.active {
-            clip-path: inset(0 0 0 0);
-        }
+    .work-card:hover .work-arrow {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+      transform: translate(2px, -2px);
+    }
 
-        /* Noise Overlay */
-        .noise-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 9000;
-            opacity: 0.05;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-        }
+    .studio-tool-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 18px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--border-subtle);
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.22s var(--ease-out-expo);
+    }
 
-        /* Text Effects */
-        .text-outline {
-            -webkit-text-stroke: 1px rgba(255,255,255,0.3);
-            color: transparent;
-            transition: all 0.5s ease;
-        }
-        .text-outline:hover {
-            color: var(--accent-color);
-            -webkit-text-stroke: 0px;
-        }
-        
-        .gallery-item:hover .gallery-img {
-            transform: scale(1.1);
-        }
-
-        /* Lift on Hover Effect for Logo */
-        .lift-on-hover {
-            transition: transform 0.3s ease;
-            display: block;
-        }
-        .lift-on-hover:hover {
-            transform: translateY(-3px);
-        }
-
-        /* =========================================
-           MOBILE NAVIGATION INTEGRATION (Đã sửa lỗi tràn màn hình)
-           ========================================= */
-        
-        /* Làm cho header và nav mờ đi đồng bộ với trang Portfolio */
-        header {
-            background-color: rgba(1, 4, 17, 0.7);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-        }
-
-        .menu-toggle {
-            background: none; 
-            border: none; 
-            cursor: pointer; 
-            display: none; 
-            flex-direction: column; 
-            gap: 15px; 
-            z-index: 1000001; 
-            padding: 10px;
-        }
-
-        .menu-toggle i {
-            color: #ffffff; 
-            font-size: 1.5rem; 
-            transition: var(--transition); 
-            transform-origin: center center;
-        }
-
-        .menu-toggle.nav-open i {
-            color: var(--accent-color) !important;
-        }
-
-        .menu-toggle.rotated i {
-            transform: rotate(90deg);
-        }
-
-        /* Navigation Styles */
-        nav.main-nav ul {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
-
-        /* Dropdown Styles */
-        .dropdown {
-            position: relative;
-            display: inline-block;
-        }
-
-        .dropdown-toggle {
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-        }
-
-        /* Cập nhật Dropdown menu giống hệt Portfolio */
-        .dropdown-menu {
-            opacity: 0;
-            visibility: hidden;
-            position: absolute;
-            top: 100%;
-            left: 0;
-            background-color: rgba(15, 15, 15, 0.9);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            backdrop-filter: blur(10px);
-            min-width: 200px;
-            z-index: 1000;
-            transform: translateY(10px);
-            transition: all 0.3s ease;
-            border-radius: 8px;
-            overflow: hidden;
-        }
-
-        /* Desktop Dropdown Hover */
-        @media (min-width: 768px) {
-            .dropdown:hover .dropdown-menu {
-                opacity: 1;
-                visibility: visible;
-                transform: translateY(0);
-            }
-            .dropdown:hover .dropdown-toggle {
-                color: var(--accent-color);
-            }
-        }
-
-        /* --- MOBILE SPECIFIC STYLES --- */
-        @media (max-width: 767px) {
-            .menu-toggle { display: block; }
-
-            nav.main-nav {
-                display: block !important; 
-                position: fixed;
-                top: 0;
-                /* FIX LỖI TRAN VIỀN NGANG: Chuyển từ right: -70% sang dùng transform an toàn hơn */
-                right: 0; 
-                transform: translateX(100%); /* Giấu ra khỏi màn hình mà không làm giãn website */
-                width: 70%;
-                height: 100vh;
-                background-color: #010411; 
-                border-left: 1px solid rgba(255, 255, 255, 0.08); 
-                z-index: 1000000;
-                padding-top: 80px;
-                overflow-y: auto;
-                box-shadow: -10px 0 30px rgba(0,0,0,0.9);
-                transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1); /* Animate transform mượt hơn */
-            }
-
-            nav.main-nav.open {
-                transform: translateX(0); /* Trượt vào màn hình */
-            }
-
-            nav.main-nav ul {
-                flex-direction: column;
-                align-items: flex-start;
-                padding: 0 20px;
-                width: 100%;
-            }
-
-            nav.main-nav ul li {
-                width: 100%;
-                margin-bottom: 15px;
-            }
-
-            nav.main-nav ul li a,
-            nav.main-nav ul li .dropdown-toggle {
-                font-size: 1.1rem;
-                display: block;
-                width: 100%;
-                padding: 12px 15px;
-                border-radius: 4px;
-                color: #fff;
-                transition: all 0.3s;
-                background-color: rgba(255, 255, 255, 0.03);
-            }
-            
-            nav.main-nav ul li a.active {
-                background-color: rgba(204, 255, 0, 0.15); 
-                color: var(--accent-color);
-                border-left: 3px solid var(--accent-color);
-            }
-
-            nav.main-nav ul li .dropdown-menu {
-                position: static;
-                visibility: visible; 
-                opacity: 1;
-                transform: none;
-                background: rgba(30, 30, 30, 0.5); 
-                border: none;
-                max-height: 0;
-                overflow: hidden;
-                transition: max-height 0.4s ease, margin-top 0.3s ease;
-                width: 100%;
-                margin-top: 0;
-                border-radius: 4px;
-            }
-
-            nav.main-nav ul li.dropdown.open .dropdown-menu {
-                max-height: 500px; 
-                padding-bottom: 10px;
-                margin-top: 5px;
-            }
-            
-            .arrow {
-                transition: transform 0.3s;
-                float: right;
-            }
-            
-            nav.main-nav ul li.dropdown.open .arrow {
-                transform: rotate(180deg);
-                color: var(--accent-color);
-            }
-        }
-
-        .gallery-item:target {
-            border-color: #ff4757; 
-            box-shadow: 0 0 25px rgba(255, 71, 87, 0.7); 
-            transform: scale(1.05); 
-            z-index: 10; 
-        }
-    </style>
+    .studio-tool-row:hover {
+      border-color: rgba(204, 255, 0, 0.4);
+      background: rgba(204, 255, 0, 0.06);
+      transform: translateX(4px);
+    }
+  </style>
 </head>
 <body>
+  <div id="site-header-mount"></div>
 
-    <!-- LỚP CHỨA BẦU TRỜI SAO PARALLAX -->
-    <div id="starfield-container">
-        <div class="stars"></div>
-        <div class="stars2"></div>
-        <div class="stars3"></div>
-    </div>
+  <main id="page-content">
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+      <div id="hero-canvas-container" aria-hidden="true"></div>
 
-    <!-- Custom Cursor Elements -->
-    <div class="cursor-dot hidden md:block"></div>
-    <div class="cursor-outline hidden md:block"></div>
+      <div class="site-container relative z-10 py-16 md:py-24">
+        <div class="max-w-4xl mx-auto text-center">
+          <div class="editorial-meta justify-center mb-6 text-[#ccff00] font-medium">
+            <span>Phạm Viết Tiến</span>
+            <span class="sep" aria-hidden="true">·</span>
+            <span>Graphic Designer</span>
+            <span class="sep" aria-hidden="true">·</span>
+            <span>Vũng Tàu</span>
+          </div>
 
-    <!-- Noise Texture -->
-    <div class="noise-overlay"></div>
+          <h1 class="hero-title font-display text-white">
+            <span class="block">Sáng Tạo</span>
+            <span class="block text-outline-accent">Vô Tận</span>
+          </h1>
 
-    <!-- HEADER ĐÃ ĐƯỢC ĐỒNG BỘ TỪ PORTFOLIO.HTML -->
-    <header id="header" class="fixed top-0 left-0 w-full z-50 px-8 py-6 flex justify-between items-center text-white">
-        
-        <!-- LOGO -->
-        <div class="logo-container z-[1000002]">
-            <a href="index.html">
-                <img src="img/logo.png" alt="Logo" class="h-12 w-auto object-contain hover:-translate-y-1 transition-transform" onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'font-syne text-2xl font-bold tracking-tighter\'>PORTFOLIO.</span>'">
+          <p class="mt-7 text-[#a2aac0] max-w-xl mx-auto text-base md:text-lg leading-relaxed">
+            Biến những ý tưởng táo bạo thành hệ thống nhận diện thương hiệu, ấn phẩm biên tập và không gian 3D giàu cảm xúc thị giác.
+          </p>
+
+          <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
+            <a href="Portfolio.html" class="btn-primary px-7 py-3.5 text-sm">
+              <span>Khám phá Portfolio</span>
+              <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
             </a>
+            <a href="profile.html" class="btn-secondary px-7 py-3.5 text-sm">
+              <span>Xem Hồ sơ & Kỹ năng</span>
+            </a>
+          </div>
         </div>
+      </div>
 
-        <!-- MENU TOGGLE BUTTON -->
-        <button class="menu-toggle" aria-label="Toggle Menu">
-            <i class="fas fa-bars"></i>
-        </button>
+      <!-- Subtle Scroll Cue -->
+      <div class="relative z-10 pb-8 flex flex-col items-center gap-2 text-center" aria-hidden="true">
+        <span class="text-[11px] tracking-[0.2em] uppercase text-[#7c859e]">Cuộn xuống</span>
+        <div class="w-px h-10 bg-gradient-to-b from-[#ccff00] to-transparent"></div>
+      </div>
+    </section>
 
-        <!-- NAVIGATION -->
-        <nav class="main-nav hidden md:block">
-            <ul class="flex md:flex-row flex-col gap-6 text-sm uppercase tracking-widest items-center">
-                
-                <li><a href="index.html" class="active hover:text-[#ccff00] transition-colors text-[#ccff00]">Giới thiệu</a></li>
-                <li><a href="profile.html" class="hover:text-[#ccff00] transition-colors">Profile</a></li>
-                <li><a href="designer.html" class="hover:text-[#ccff00] transition-colors">Design</a></li>
-                <li><a href="scores.html" class="hover:text-[#ccff00] transition-colors">Điểm Số</a></li>
-                <li><a href="drawings.html" class="hover:text-[#ccff00] transition-colors">Ảnh Sưu Tầm</a></li>
-                <li><a href="Portfolio.html" class="hover:text-[#ccff00] transition-colors">Portfolio</a></li>
-                <li><a href="contact.html" class=" hover:text-[#ccff00] transition-colors">Liên hệ</a></li>
-                <li><a href="Album Studio.html" class=" hover:text-[#ccff00] transition-colors">Album studio</a></li>
-                <li><a href="Thiet_Ke_Anh_Cong.html" class=" hover:text-[#ccff00] transition-colors">Ảnh cổng</a></li>
-                <li><a href="Thiet_Ke_Bia_Album.html" class=" hover:text-[#ccff00] transition-colors">Bìa album</a></li>
-                <!-- Dropdown: Web học tiếng anh -->
-                <li class="relative dropdown group">
-                    <div class="dropdown-toggle hover:text-[#ccff00] transition-colors py-2 flex justify-between md:justify-start w-full">
-                        <span>Web học tiếng anh</span> 
-                        <span class="arrow ml-1 text-[10px]">&#9662;</span>
-                    </div>
-                    <!-- Dropdown Menu -->
-                    <ul class="dropdown-menu">
-                        <li class="border-b border-gray-800 last:border-none">
-                            <a href="web-tieng-anh/de1.html" class="block px-4 py-3 hover:bg-[#ccff00] hover:text-black transition-colors">Đề 1</a>
-                        </li>
-                        <li class="border-b border-gray-800 last:border-none">
-                            <a href="web-tieng-anh/de2.html" class="block px-4 py-3 hover:bg-[#ccff00] hover:text-black transition-colors">Đề 2</a>
-                        </li>
-                        <li class="border-b border-gray-800 last:border-none">
-                            <a href="web-tieng-anh/DE2tienganh/De2.html" class="block px-4 py-3 hover:bg-[#ccff00] hover:text-black transition-colors">TA Cao Đẳng Đề 2</a>
-                        </li>
-                        <li>
-                            <a href="web-tieng-anh/DE1tienganh/De1.html" class="block px-4 py-3 hover:bg-[#ccff00] hover:text-black transition-colors">TA Cao Đẳng Đề 1</a>
-                        </li>
-                    </ul>
-                </li>
+    <!-- METRICS STRIP -->
+    <section class="border-t border-b border-white/[0.08] bg-[#080a12]/80 backdrop-blur-sm">
+      <div class="site-container py-10">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-8">
+          <div data-reveal style="--reveal-delay: 0ms">
+            <div class="font-display font-bold text-3xl md:text-4xl text-white font-mono-num">120+</div>
+            <p class="text-sm text-[#a2aac0] mt-1">Tác phẩm thiết kế đã hoàn thiện</p>
+          </div>
+          <div data-reveal style="--reveal-delay: 70ms">
+            <div class="font-display font-bold text-3xl md:text-4xl text-[#ccff00] font-mono-num">06</div>
+            <p class="text-sm text-[#a2aac0] mt-1">Chuyên mảng Branding, 3D & Ấn phẩm</p>
+          </div>
+          <div data-reveal style="--reveal-delay: 140ms">
+            <div class="font-display font-bold text-3xl md:text-4xl text-white font-mono-num">03</div>
+            <p class="text-sm text-[#a2aac0] mt-1">Ứng dụng Studio dàn trang tự xây dựng</p>
+          </div>
+          <div data-reveal style="--reveal-delay: 210ms">
+            <div class="font-display font-bold text-3xl md:text-4xl text-white font-mono-num">3.77</div>
+            <p class="text-sm text-[#a2aac0] mt-1">GPA Thiết kế Đồ họa tại BCTECH</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-                <!-- Dropdown: Code Website -->
-                <li class="relative dropdown group">
-                    <div class="dropdown-toggle hover:text-[#ccff00] transition-colors py-2 flex justify-between md:justify-start w-full">
-                        <span>Code Website</span> 
-                        <span class="arrow ml-1 text-[10px]">&#9662;</span>
-                    </div>
-                    <!-- Dropdown Menu -->
-                    <ul class="dropdown-menu md:right-0 md:left-auto">
-                        <li class="border-b border-gray-800 last:border-none">
-                            <a href="jalan/View.html" class="block px-4 py-3 hover:bg-[#ccff00] hover:text-black transition-colors">View</a>
-                        </li>
-                        <li class="border-b border-gray-800 last:border-none">
-                            <a href="web-old/Bai-tap-ket-thuc-mon/trang chu.html" class="block px-4 py-3 hover:bg-[#ccff00] hover:text-black transition-colors">Web học tại lớp</a>
-                        </li>
-                        <li class="border-b border-gray-800 last:border-none">
-                            <a href="web-old/bai-tap-ket-thuc-mon-hoc/Home.html" class="block px-4 py-3 hover:bg-[#ccff00] hover:text-black transition-colors">Web kết thúc môn</a>
-                        </li>
-                        <li>
-                            <a href="web-tieng-anh/trinhtri.html" class="block px-4 py-3 hover:bg-[#ccff00] hover:text-black transition-colors">Web làm bài Chính Trị</a>
-                        </li>
-                    </ul>
-                </li> 
-            </ul>
-        </nav>
-    </header>
+    <!-- MARQUEE DIVIDER -->
+    <section class="py-7 border-b border-white/[0.08] bg-[#05060b] overflow-hidden marquee-wrapper" aria-label="Các lĩnh vực thiết kế">
+      <div class="marquee-track">
+        <div class="flex items-center gap-10 pr-10 font-display text-2xl md:text-4xl font-bold text-white/25 tracking-tight select-none">
+          <span>Brand Identity</span>
+          <span class="text-[#ccff00]/60">·</span>
+          <span class="text-white/75">Editorial Catalog</span>
+          <span class="text-[#ccff00]/60">·</span>
+          <span>3D Architecture</span>
+          <span class="text-[#ccff00]/60">·</span>
+          <span class="text-[#ccff00]">Campaign Posters</span>
+          <span class="text-[#ccff00]/60">·</span>
+          <span>Digital Banners</span>
+          <span class="text-[#ccff00]/60">·</span>
+          <span>Album Studio Tools</span>
+          <span class="text-[#ccff00]/60">·</span>
+        </div>
+        <div class="flex items-center gap-10 pr-10 font-display text-2xl md:text-4xl font-bold text-white/25 tracking-tight select-none" aria-hidden="true">
+          <span>Brand Identity</span>
+          <span class="text-[#ccff00]/60">·</span>
+          <span class="text-white/75">Editorial Catalog</span>
+          <span class="text-[#ccff00]/60">·</span>
+          <span>3D Architecture</span>
+          <span class="text-[#ccff00]/60">·</span>
+          <span class="text-[#ccff00]">Campaign Posters</span>
+          <span class="text-[#ccff00]/60">·</span>
+          <span>Digital Banners</span>
+          <span class="text-[#ccff00]/60">·</span>
+          <span>Album Studio Tools</span>
+          <span class="text-[#ccff00]/60">·</span>
+        </div>
+      </div>
+    </section>
 
-    <main id="page-content" class="relative z-10">
-
-        <!-- SECTION 1: HERO - 3D INTERACTIVE -->
-        <section class="relative h-screen w-full flex items-center justify-center overflow-hidden">
-            <!-- 3D Canvas Container -->
-            <div id="canvas-container" class="absolute inset-0 z-0"></div>
-            
-            <div class="relative z-10 w-full text-center pointer-events-none px-2 max-w-[100vw] overflow-hidden">
-                
-                <p class="text-[#ccff00] text-[10px] sm:text-sm md:text-base uppercase tracking-[0.5em] mb-4 md:mb-6 animate-fade-in-up">Graphic Designer</p>
-                
-                <h1 class="font-bold uppercase tracking-tighter mix-blend-exclusion flex flex-col items-center justify-center w-full">
-                    <span class="block whitespace-nowrap text-[12vw] leading-none sm:text-7xl md:text-8xl lg:text-9xl transform hover:skew-x-6 transition-transform duration-500">Sáng Tạo</span>
-                    <span class="block whitespace-nowrap text-[12vw] leading-none sm:text-7xl md:text-8xl lg:text-9xl text-outline transform hover:-skew-x-6 transition-transform duration-500">Vô Tận</span>
-                </h1>
-                
-                <p class="mt-6 md:mt-8 text-gray-400 max-w-[280px] md:max-w-md mx-auto text-xs md:text-lg font-light leading-relaxed">
-                    Biến những ý tưởng điên rồ nhất thành trải nghiệm thị giác.
-                </p>
-            </div>
-
-            <!-- Scroll Indicator -->
-            <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 flex flex-col items-center gap-2">
-                <span class="text-[10px] uppercase tracking-widest text-gray-500">Cuộn xuống</span>
-                <div class="w-[1px] h-12 bg-gradient-to-b from-[#ccff00] to-transparent"></div>
-            </div>
-        </section>
-
-        <!-- SECTION 2: MARQUEE TEXT -->
-        <section class="py-12 border-t border-b border-gray-900 bg-[#0a0a0a] overflow-hidden w-full">
-            <div class="whitespace-nowrap flex gap-8 animate-marquee w-max">
-                <div class="flex gap-8 text-4xl md:text-6xl font-bold text-gray-800 uppercase italic font-syne select-none">
-                    <span>Poster</span> <span>•</span> 
-                    <span class="text-[#ccff00]">Branding</span> <span>•</span> 
-                    <span>Banner design</span> <span>•</span> 
-                    <span>3D Modeling</span> <span>•</span> 
-                    <span>Catalog</span> <span>•</span>
-                    <span>Branding</span> <span>•</span> 
-                    <span class="text-[#ccff00]">Branding</span> <span>•</span> 
-                    <span>Banner design</span> <span>•</span> 
-                    <span>3D Modeling</span> <span>•</span> 
-                    <span>Catalog</span> <span>•</span>
-                </div>
-            </div>
-        </section>
-
-        <!-- SECTION 3: SELECTED WORKS -->
-        <section class="py-24 px-6 md:px-12 max-w-7xl mx-auto w-full">
-            <div class="flex flex-col md:flex-row justify-between items-end mb-16">
-                <h2 class="text-5xl md:text-7xl font-bold uppercase">Dự án <br><span class="text-[#ccff00]">Tiêu biểu</span></h2>
-                <p class="text-gray-400 max-w-sm text-right mt-6 md:mt-0">
-                    Tuyển tập những tác phẩm tâm đắc nhất, nơi kỹ thuật gặp gỡ cảm xúc.
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-24">
-                
-                <!-- Project 1 -->
-                <div class="gallery-item group cursor-pointer mt-0 md:mt-12"><a href="Portfolio.html#camnang" target="_blank">
-                    <div class="overflow-hidden rounded-sm relative aspect-[4/5] bg-gray-900">
-                            <img src="img/hình new final/file FINAL_trang bìa .jpg" alt="Project 1" class="gallery-img w-full h-full object-cover transition-transform duration-700 ease-out opacity-80 group-hover:opacity-100">
-                        <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors"></div>
-                    </div></a>
-                    <div class="mt-6 flex justify-between items-start border-b border-gray-800 pb-4">
-                        <a href="Portfolio.html#camnang" target="_blank">
-                        <div>
-                            <h3 class="text-2xl font-bold group-hover:text-[#ccff00] transition-colors">Cuốn cẩm nang giới thiệu ngành thiết kế đồ họa tại trường BCtech</h3>
-                            <p class="text-sm text-gray-500">Catalog / design</p>
-                        </div></a> 
-                        <span class="text-xl group-hover:rotate-45 transition-transform duration-300">↗</span>
-                    </div>
-                </div>
-
-                <!-- Project 2 -->
-                <div class="gallery-item group cursor-pointer"><a href="Portfolio.html#mainShowcaseBox" target="_blank">
-
-                    <div class="overflow-hidden rounded-sm relative aspect-[4/5] bg-gray-900">
-                        <img src="img/hình file 3D/du an 3D/all.jpeg" 
-                             alt="Project 2" 
-                             class="gallery-img w-full h-full object-cover transition-transform duration-700 ease-out opacity-80 group-hover:opacity-100">
-                    </div>
-                    <div class="mt-6 flex justify-between items-start border-b border-gray-800 pb-4">
-                        <div>
-                            <h3 class="text-2xl font-bold group-hover:text-[#ccff00] transition-colors">Thiết kế Căn villa 3D </h3>
-                            <p class="text-sm text-gray-500">3D / kiến trúc</p>
-                        </div></a>
-                        <span class="text-xl group-hover:rotate-45 transition-transform duration-300">↗</span>
-                    </div>
-                </div>
-
-                 <!-- Project 3 -->
-                 <div class="gallery-item group cursor-pointer mt-0 md:mt-12"><a href="Portfolio.html#quockhanh1" target="_blank">
-                    <div class="overflow-hidden rounded-sm relative aspect-[16/9] bg-gray-900">
-                        <img src="img/portfolio/QUOC KHANH/1.jpg" 
-                             alt="Project 3" 
-                             class="gallery-img w-full h-full object-cover transition-transform duration-700 ease-out opacity-80 group-hover:opacity-100">
-                    </div>
-                    <div class="mt-6 flex justify-between items-start border-b border-gray-800 pb-4">
-                        <div>
-                            <h3 class="text-2xl font-bold group-hover:text-[#ccff00] transition-colors">Banner quốc Khánh 2/9</h3>
-                            <p class="text-sm text-gray-500">social media / Banner</p>
-                        </div></a>
-                        <span class="text-xl group-hover:rotate-45 transition-transform duration-300">↗</span>
-                    </div>
-                </div>
-
-                <!-- Project 4 -->
-                <div class="gallery-item group cursor-pointer flex flex-col justify-center">
-                    <div class="p-8 border border-gray-800 hover:border-[#ccff00] transition-colors h-full flex flex-col justify-center items-center text-center rounded-sm">
-                        <h3 class="text-3xl font-bold mb-4">Xem tất cả dự án</h3>
-                        <p class="text-gray-500 mb-6">Khám phá kho tàng thiết kế đầy đủ của tôi.</p>
-                        <a href="Portfolio.html" class="px-8 py-3 bg-white text-black font-bold hover:bg-[#ccff00] transition-colors uppercase text-sm tracking-widest">
-                            Portfolio Full
-                        </a>
-                    </div>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- SECTION 4: SERVICES -->
-        <section class="py-24 relative overflow-hidden w-full">
-            <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-[#ccff00] rounded-full blur-[150px] opacity-10 pointer-events-none"></div>
-
-            <div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
-                <div class="mb-12">
-                    <span class="text-[#ccff00] uppercase tracking-widest text-sm">Chuyên môn</span>
-                    <h2 class="text-4xl md:text-6xl font-bold mt-2">Tôi có thể giúp gì?</h2>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    <div class="p-8 border border-gray-800 bg-gray-900/50 backdrop-blur-sm hover:border-[#ccff00] transition-all duration-300 group">
-                        <div class="text-4xl mb-6 text-gray-600 group-hover:text-[#ccff00] transition-colors">01.</div>
-                        <h3 class="text-xl font-bold uppercase mb-4">Thương hiệu</h3>
-                        <p class="text-gray-400 text-sm leading-relaxed">
-                            Xây dựng bộ nhận diện thương hiệu mạnh mẽ, từ Logo đến hệ thống Visual Key, giúp doanh nghiệp nổi bật giữa đám đông.
-                        </p>
-                    </div>
-
-                    <div class="p-8 border border-gray-800 bg-gray-900/50 backdrop-blur-sm hover:border-[#ccff00] transition-all duration-300 group">
-                        <div class="text-4xl mb-6 text-gray-600 group-hover:text-[#ccff00] transition-colors">02.</div>
-                        <h3 class="text-xl font-bold uppercase mb-4">Digital Design</h3>
-                        <p class="text-gray-400 text-sm leading-relaxed">
-                            Thiết kế giao diện Website và App tập trung vào trải nghiệm người dùng (UX) và tính thẩm mỹ hiện đại (UI).
-                        </p>
-                    </div>
-
-                    <div class="p-8 border border-gray-800 bg-gray-900/50 backdrop-blur-sm hover:border-[#ccff00] transition-all duration-300 group">
-                        <div class="text-4xl mb-6 text-gray-600 group-hover:text-[#ccff00] transition-colors">03.</div>
-                        <h3 class="text-xl font-bold uppercase mb-4">Art Direction</h3>
-                        <p class="text-gray-400 text-sm leading-relaxed">
-                            Định hướng phong cách nghệ thuật cho các chiến dịch quảng cáo, chụp ảnh sản phẩm và biên tập tạp chí.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- SECTION 5: CTA -->
-        <section class="py-32 px-6 text-center bg-[#ccff00] text-black w-full overflow-hidden">
-            <h2 class="text-4xl md:text-7xl font-bold uppercase mb-8 leading-none tracking-tight">
-                Sẵn sàng tạo ra <br>sự khác biệt?
+    <!-- SELECTED WORKS -->
+    <section class="py-24">
+      <div class="site-container">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14" data-reveal>
+          <div>
+            <p class="editorial-kicker">Tuyển chọn nổi bật</p>
+            <h2 class="font-display text-4xl md:text-6xl font-bold text-white leading-[1.04]">
+              Dự án <span class="text-[#ccff00]">Tiêu biểu</span>
             </h2>
-            <p class="text-lg md:text-xl font-medium mb-10 max-w-2xl mx-auto opacity-80">
-                Hãy cùng nhau biến ý tưởng của bạn thành một tác phẩm nghệ thuật kỹ thuật số.
-            </p>
-            <a href="contact.html" class="inline-block border-2 border-black px-10 py-4 text-lg font-bold uppercase tracking-widest hover:bg-black hover:text-[#ccff00] transition-all">
-                Liên hệ ngay
-            </a>
-        </section>
-
-    </main>
-
-    <footer class="py-20 text-white px-8">
-        <div class="max-w-4xl mx-auto text-center font-inter">
-            <p class="text-gray-500 uppercase tracking-widest mb-4 text-sm">Thông tin liên hệ</p>
-            <h3 class="font-syne text-2xl md:text-3xl font-bold text-white hover:text-[#ccff00] transition-colors cursor-pointer">Phamviettien0329@gmail.com / SĐT: 0329240391</h3>
-            <p class="mt-12 text-gray-600 text-xs tracking-widest uppercase">&copy; 2026 Phạm Viết Tiến. Sáng tạo không giới hạn giữa ngàn sao.</p>
+          </div>
+          <p class="text-[#a2aac0] max-w-md text-sm md:text-base">
+            Tuyển tập những dự án tâm đắc nhất, nơi tư duy bố cục biên tập gặp gỡ kỹ thuật dựng hình và cảm xúc thương hiệu.
+          </p>
         </div>
-    </footer>
 
-    <!-- JAVASCRIPT LOGIC -->
-     <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const backToNormalButton = document.getElementById('back-to-normal-button');
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          <!-- Featured Project 1 -->
+          <a href="Portfolio.html#publication-section" class="work-card lg:col-span-6" data-reveal style="--reveal-delay: 0ms">
+            <div class="work-card-media aspect-[4/3]">
+              <img src="img/hình new final/file FINAL_trang bìa .jpg" alt="Cẩm nang ngành Thiết kế Đồ họa BCTECH" loading="lazy" referrerpolicy="no-referrer" onerror="window.SiteUI && SiteUI.handleImageFallback(this)">
+            </div>
+            <div class="p-7 flex items-start justify-between gap-4 flex-1">
+              <div>
+                <div class="editorial-meta mb-2">
+                  <span>Catalog & Editorial</span>
+                  <span class="sep" aria-hidden="true">·</span>
+                  <span>BCTECH</span>
+                </div>
+                <h3 class="font-display text-xl md:text-2xl font-bold text-white">Cẩm nang ngành Thiết kế Đồ họa</h3>
+                <p class="text-sm text-[#a2aac0] mt-2">Thiết kế ấn phẩm đa trang hoàn chỉnh từ bìa, hệ thống lưới, typography đến bản lật trang số hóa.</p>
+              </div>
+              <span class="work-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-up-right-from-square text-xs"></i></span>
+            </div>
+          </a>
 
-      if (backToNormalButton) {
-        backToNormalButton.addEventListener('click', () => {
-          sessionStorage.removeItem('hasShownWelcomeModal_profile');
-          window.location.href = 'profile.html';
+          <!-- Featured Project 2 -->
+          <a href="Portfolio.html#villa-section" class="work-card lg:col-span-6" data-reveal style="--reveal-delay: 90ms">
+            <div class="work-card-media aspect-[4/3]">
+              <img src="img/hình file 3D/du an 3D/all.jpeg" alt="Thiết kế Căn Villa 3D có hồ bơi và sân vườn" loading="lazy" referrerpolicy="no-referrer" onerror="window.SiteUI && SiteUI.handleImageFallback(this)">
+            </div>
+            <div class="p-7 flex items-start justify-between gap-4 flex-1">
+              <div>
+                <div class="editorial-meta mb-2">
+                  <span>3D Architecture</span>
+                  <span class="sep" aria-hidden="true">·</span>
+                  <span>17 góc render</span>
+                </div>
+                <h3 class="font-display text-xl md:text-2xl font-bold text-white">Thiết kế Căn Villa 3D & Sân vườn</h3>
+                <p class="text-sm text-[#a2aac0] mt-2">Hệ sinh thái kiến trúc và nội thất toàn diện gồm hồ bơi vô cực, phòng khách, bếp, phòng làm việc và phòng ngủ.</p>
+              </div>
+              <span class="work-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-up-right-from-square text-xs"></i></span>
+            </div>
+          </a>
+
+          <!-- Featured Project 3 -->
+          <a href="Portfolio.html#poster" class="work-card lg:col-span-7" data-reveal style="--reveal-delay: 60ms">
+            <div class="work-card-media aspect-[16/9]">
+              <img src="img/portfolio/QUOC KHANH/1.jpg" alt="Chiến dịch Banner Quốc Khánh 2/9" loading="lazy" referrerpolicy="no-referrer" onerror="window.SiteUI && SiteUI.handleImageFallback(this)">
+            </div>
+            <div class="p-7 flex items-start justify-between gap-4 flex-1">
+              <div>
+                <div class="editorial-meta mb-2">
+                  <span>Campaign Visual</span>
+                  <span class="sep" aria-hidden="true">·</span>
+                  <span>12 biến thể</span>
+                </div>
+                <h3 class="font-display text-xl md:text-2xl font-bold text-white">Chuỗi Banner Sự kiện Quốc Khánh 2/9</h3>
+                <p class="text-sm text-[#a2aac0] mt-2">Bộ ấn phẩm truyền thông sự kiện và social media với key visual đồng bộ, độ tương phản thị giác cao.</p>
+              </div>
+              <span class="work-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-up-right-from-square text-xs"></i></span>
+            </div>
+          </a>
+
+          <!-- Studio Tools Spotlight (Direct access to the 3 untouched apps) -->
+          <div class="editorial-card lg:col-span-5 p-7 md:p-8 flex flex-col justify-between gap-6" data-reveal style="--reveal-delay: 140ms">
+            <div>
+              <div class="editorial-meta mb-2 text-[#ccff00]">
+                <span>Ứng dụng Web chuyên dụng</span>
+                <span class="sep" aria-hidden="true">·</span>
+                <span>Studio Suite</span>
+              </div>
+              <h3 class="font-display text-2xl font-bold text-white">Bộ công cụ dàn trang Studio</h3>
+              <p class="text-sm text-[#a2aac0] mt-2">
+                Ba ứng dụng thiết kế tương tác trực tiếp trên trình duyệt dành cho ảnh cưới, ảnh cổng và bìa album.
+              </p>
+
+              <div class="mt-6 flex flex-col gap-3">
+                <a href="Album Studio.html" class="studio-tool-row">
+                  <div>
+                    <div class="font-semibold text-white text-sm">Album Studio v4</div>
+                    <div class="text-xs text-[#7c859e]">Dàn trang album cưới thông minh</div>
+                  </div>
+                  <i class="fa-solid fa-arrow-right text-xs text-[#ccff00]" aria-hidden="true"></i>
+                </a>
+                <a href="Thiet_Ke_Anh_Cong.html" class="studio-tool-row">
+                  <div>
+                    <div class="font-semibold text-white text-sm">Thiết kế Ảnh Cổng</div>
+                    <div class="text-xs text-[#7c859e]">Tạo khung và bố cục ảnh cổng studio</div>
+                  </div>
+                  <i class="fa-solid fa-arrow-right text-xs text-[#ccff00]" aria-hidden="true"></i>
+                </a>
+                <a href="Thiet_Ke_Bia_Album.html" class="studio-tool-row">
+                  <div>
+                    <div class="font-semibold text-white text-sm">Thiết kế Bìa Album</div>
+                    <div class="text-xs text-[#7c859e]">Dàn bìa và gáy album theo khổ in</div>
+                  </div>
+                  <i class="fa-solid fa-arrow-right text-xs text-[#ccff00]" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-white/[0.08] flex items-center justify-between">
+              <span class="text-xs text-[#7c859e]">Xem toàn bộ kho dự án thiết kế</span>
+              <a href="Portfolio.html" class="text-sm font-semibold text-[#ccff00] hover:underline">Mở Portfolio →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section class="py-24 border-t border-white/[0.08]">
+      <div class="site-container">
+        <div class="max-w-2xl mb-14" data-reveal>
+          <p class="editorial-kicker">Chuyên môn cốt lõi</p>
+          <h2 class="font-display text-3xl md:text-5xl font-bold text-white">Tôi có thể đồng hành ở mảng nào?</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <article class="editorial-card editorial-card-interactive p-8" data-reveal style="--reveal-delay: 0ms">
+            <div class="font-mono-num text-sm text-[#ccff00] mb-6">01.</div>
+            <h3 class="font-display text-xl font-bold text-white mb-3">Thương hiệu & Nhận diện</h3>
+            <p class="text-sm text-[#a2aac0] leading-relaxed">
+              Xây dựng bộ nhận diện nhất quán từ Logo, bao bì mỹ phẩm đến hệ thống ấn phẩm truyền thông giúp thương hiệu ghi dấu rõ nét.
+            </p>
+          </article>
+
+          <article class="editorial-card editorial-card-interactive p-8" data-reveal style="--reveal-delay: 90ms">
+            <div class="font-mono-num text-sm text-[#ccff00] mb-6">02.</div>
+            <h3 class="font-display text-xl font-bold text-white mb-3">Digital & Campaign Design</h3>
+            <p class="text-sm text-[#a2aac0] leading-relaxed">
+              Thiết kế poster quảng cáo, banner Facebook/Google Ads, bộ ảnh Social Grid và giao diện web hiện đại tối ưu trải nghiệm người xem.
+            </p>
+          </article>
+
+          <article class="editorial-card editorial-card-interactive p-8" data-reveal style="--reveal-delay: 180ms">
+            <div class="font-mono-num text-sm text-[#ccff00] mb-6">03.</div>
+            <h3 class="font-display text-xl font-bold text-white mb-3">Ấn phẩm & Không gian 3D</h3>
+            <p class="text-sm text-[#a2aac0] leading-relaxed">
+              Dàn trang tạp chí, lookbook, cẩm nang in ấn chuyên nghiệp kết hợp dựng hình không gian kiến trúc 3D và biên tập video.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- HIGH-CONTRAST EDITORIAL CTA -->
+    <section class="py-24 bg-[#ccff00] text-[#06070c]">
+      <div class="site-container text-center max-w-3xl" data-reveal>
+        <h2 class="font-display text-4xl md:text-6xl font-extrabold leading-[1.02] tracking-tight">
+          Sẵn sàng tạo ra sự khác biệt cho dự án của bạn?
+        </h2>
+        <p class="mt-5 text-base md:text-lg font-medium text-[#06070c]/80 max-w-xl mx-auto">
+          Hãy chia sẻ ý tưởng của bạn để cùng biến nó thành hệ thống hình ảnh và ấn phẩm chuyên nghiệp.
+        </p>
+        <div class="mt-9 flex flex-wrap items-center justify-center gap-4">
+          <a href="contact.html" class="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-[#06070c] text-[#ccff00] font-bold text-sm hover:bg-[#141824] transition-colors">
+            <span>Liên hệ ngay</span>
+            <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
+          </a>
+          <a href="Portfolio.html" class="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl border border-[#06070c]/30 text-[#06070c] font-bold text-sm hover:bg-[#06070c]/10 transition-colors">
+            <span>Xem thêm tác phẩm</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="js/portfolio-logic.js"></script>
+  <script src="js/site-shell.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      const container = document.getElementById('hero-canvas-container');
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!container || typeof THREE === 'undefined') return;
+
+      try {
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(65, container.clientWidth / Math.max(1, container.clientHeight), 0.1, 100);
+        camera.position.z = 5.2;
+
+        const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'high-performance' });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+        const resize = () => {
+          const w = container.clientWidth || window.innerWidth;
+          const h = container.clientHeight || window.innerHeight;
+          renderer.setSize(w, h);
+          camera.aspect = w / Math.max(1, h);
+          camera.updateProjectionMatrix();
+        };
+        resize();
+        container.appendChild(renderer.domElement);
+
+        const geometry = new THREE.IcosahedronGeometry(2.15, 2);
+        const material = new THREE.MeshBasicMaterial({
+          color: 0x9aa4bf,
+          wireframe: true,
+          transparent: true,
+          opacity: 0.24,
         });
+        const mesh = new THREE.Mesh(geometry, material);
+        scene.add(mesh);
+
+        const innerGeo = new THREE.IcosahedronGeometry(1.35, 1);
+        const innerMat = new THREE.MeshBasicMaterial({
+          color: 0xccff00,
+          wireframe: true,
+          transparent: true,
+          opacity: 0.14,
+        });
+        const innerMesh = new THREE.Mesh(innerGeo, innerMat);
+        scene.add(innerMesh);
+
+        const basePos = geometry.attributes.position.array.slice();
+        const tempVec = new THREE.Vector3();
+        let time = 0;
+        let mouseX = 0;
+        let mouseY = 0;
+
+        if (!reducedMotion && window.matchMedia('(pointer: fine)').matches) {
+          window.addEventListener('mousemove', (e) => {
+            mouseX = (e.clientX / window.innerWidth - 0.5) * 1.1;
+            mouseY = (e.clientY / window.innerHeight - 0.5) * 1.1;
+          }, { passive: true });
+        }
+
+        const renderFrame = () => {
+          mesh.rotation.x += 0.0014;
+          mesh.rotation.y += 0.0022;
+          innerMesh.rotation.x -= 0.002;
+          innerMesh.rotation.y -= 0.0015;
+
+          const pos = geometry.attributes.position.array;
+          for (let i = 0; i < pos.length; i += 3) {
+            const x = basePos[i];
+            const y = basePos[i + 1];
+            const z = basePos[i + 2];
+            const wave = Math.sin(x * 1.9 + time * 2.4) * Math.cos(y * 1.4 + time) * 0.26;
+            tempVec.set(x, y, z).normalize();
+            pos[i] = x + tempVec.x * wave;
+            pos[i + 1] = y + tempVec.y * wave;
+            pos[i + 2] = z + tempVec.z * wave;
+          }
+          geometry.attributes.position.needsUpdate = true;
+
+          camera.position.x += (mouseX - camera.position.x) * 0.04;
+          camera.position.y += (-mouseY - camera.position.y) * 0.04;
+          camera.lookAt(scene.position);
+          renderer.render(scene, camera);
+        };
+
+        renderFrame();
+
+        if (!reducedMotion) {
+          let rafId = null;
+          const tick = () => {
+            rafId = requestAnimationFrame(tick);
+            if (document.hidden || window.scrollY > window.innerHeight * 1.2) return;
+            time += 0.006;
+            renderFrame();
+          };
+          tick();
+          window.addEventListener('beforeunload', () => {
+            if (rafId) cancelAnimationFrame(rafId);
+            renderer.dispose();
+          });
+        }
+
+        window.addEventListener('resize', resize, { passive: true });
+      } catch {
+        // Fallback silently to CSS starfield if WebGL unavailable
       }
     });
   </script>
-    <script>
-        
-        // ==========================================
-        // KHỞI TẠO HIỆU ỨNG PARALLAX CHO BẦU TRỜI SAO
-        // ==========================================
-        const starfield = document.getElementById('starfield-container');
-        if (starfield) {
-            const stars1 = starfield.querySelector('.stars');
-            const stars2 = starfield.querySelector('.stars2');
-            const stars3 = starfield.querySelector('.stars3');
-
-            window.addEventListener('scroll', () => {
-                const scrolly = window.scrollY;
-                
-                // Di chuyển mỗi lớp sao với tốc độ khác nhau dựa trên scrolly
-                // Tốc độ âm để tạo cảm giác sao bay lên khi lướt xuống
-                stars1.style.transform = `translateY(${scrolly * -0.05}px)`; // Chậm nhất (xa nhất)
-                stars2.style.transform = `translateY(${scrolly * -0.12}px)`; // Trung bình
-                stars3.style.transform = `translateY(${scrolly * -0.25}px)`; // Nhanh nhất (gần nhất)
-            });
-        }
-
-        // 1. MOBILE MENU LOGIC (INTEGRATED)
-        document.addEventListener('DOMContentLoaded', function () {
-            const dropdowns = document.querySelectorAll('.dropdown');
-            const menuToggle = document.querySelector('.menu-toggle');
-            const nav = document.querySelector('nav.main-nav');
-            const menuIcon = menuToggle.querySelector('i');
-
-            // --- LOGIC DROPDOWN ---
-            dropdowns.forEach(dropdown => {
-                const toggleBtn = dropdown.querySelector('.dropdown-toggle');
-                
-                if(toggleBtn) {
-                    toggleBtn.addEventListener('click', function (e) {
-                        if (window.innerWidth < 768) {
-                            e.preventDefault();
-                            e.stopPropagation();
-                            dropdown.classList.toggle('open');
-                            
-                            dropdowns.forEach(other => {
-                                if (other !== dropdown && other.classList.contains('open')) {
-                                    other.classList.remove('open');
-                                }
-                            });
-                        }
-                    });
-                }
-            });
-
-            // Close dropdowns when clicking outside
-            document.addEventListener('click', function (e) {
-                if (!nav.contains(e.target)) {
-                    dropdowns.forEach(d => d.classList.remove('open'));
-                    if(nav.classList.contains('open') && !menuToggle.contains(e.target)) {
-                         nav.classList.remove('open');
-                         menuToggle.classList.remove('nav-open');
-                         menuToggle.classList.remove('rotated');
-                         menuIcon.classList.remove('fa-times');
-                         menuIcon.classList.add('fa-bars');
-                    }
-                }
-            });
-
-            // Mobile Menu Toggle
-            if (menuToggle && nav) {
-                menuToggle.addEventListener('click', function (e) {
-                    e.stopPropagation();
-                    nav.classList.toggle('open');
-                    menuToggle.classList.toggle('nav-open');
-                    menuToggle.classList.toggle('rotated');
-                    
-                    // Switch Icon
-                    if (nav.classList.contains('open')) {
-                         menuIcon.classList.remove('fa-bars');
-                         menuIcon.classList.add('fa-times');
-                    } else {
-                         menuIcon.classList.remove('fa-times');
-                         menuIcon.classList.add('fa-bars');
-                    }
-                });
-            }
-        });
-
-        // 2. CUSTOM CURSOR
-        const cursorDot = document.querySelector('.cursor-dot');
-        const cursorOutline = document.querySelector('.cursor-outline');
-
-        // Chỉ kích hoạt hiệu ứng chuột nếu không phải là thiết bị cảm ứng
-        if(window.matchMedia("(pointer: fine)").matches) {
-            window.addEventListener('mousemove', (e) => {
-                const posX = e.clientX;
-                const posY = e.clientY;
-
-                cursorDot.style.left = `${posX}px`;
-                cursorDot.style.top = `${posY}px`;
-
-                cursorOutline.animate({
-                    left: `${posX}px`,
-                    top: `${posY}px`
-                }, { duration: 500, fill: "forwards" });
-            });
-
-            const hoverables = document.querySelectorAll('a, button, .gallery-item, .dropdown-toggle');
-            hoverables.forEach(el => {
-                el.addEventListener('mouseenter', () => {
-                    cursorOutline.style.transform = 'translate(-50%, -50%) scale(2)';
-                    cursorOutline.style.backgroundColor = 'rgba(255, 255, 255, 0.1)';
-                });
-                el.addEventListener('mouseleave', () => {
-                    cursorOutline.style.transform = 'translate(-50%, -50%) scale(1)';
-                    cursorOutline.style.backgroundColor = 'transparent';
-                });
-            });
-        }
-
-        // 3. THREE.JS BACKGROUND ANIMATION
-        const initThreeJS = () => {
-            const container = document.getElementById('canvas-container');
-            if (!container) return;
-
-            const scene = new THREE.Scene();
-            scene.fog = new THREE.FogExp2(0x050505, 0.002);
-
-            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
-            camera.position.z = 5;
-
-            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
-            
-            // Xóa scrollbar khi resize canvas
-            const resizeCanvas = () => {
-                const width = window.innerWidth;
-                const height = window.innerHeight;
-                renderer.setSize(width, height);
-                camera.aspect = width / height;
-                camera.updateProjectionMatrix();
-            }
-            
-            resizeCanvas();
-            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2)); // Tối ưu hiệu suất mobile
-            container.appendChild(renderer.domElement);
-
-            const geometry = new THREE.IcosahedronGeometry(2, 2);
-            const material = new THREE.MeshBasicMaterial({ 
-                color: 0x888888, 
-                wireframe: true,
-                transparent: true,
-                opacity: 0.3
-            });
-            
-            const sphere = new THREE.Mesh(geometry, material);
-            scene.add(sphere);
-
-            const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
-            scene.add(ambientLight);
-
-            let time = 0;
-            const originalPositions = geometry.attributes.position.array.slice();
-
-            const animate = () => {
-                requestAnimationFrame(animate);
-                time += 0.005;
-
-                sphere.rotation.x += 0.001;
-                sphere.rotation.y += 0.002;
-
-                const positions = geometry.attributes.position.array;
-                
-                for (let i = 0; i < positions.length; i += 3) {
-                    const x = originalPositions[i];
-                    const y = originalPositions[i + 1];
-                    const z = originalPositions[i + 2];
-
-                    const perlin = Math.sin(x * 2 + time * 3) * Math.cos(y * 1.5 + time) * 0.5;
-                    const vector = new THREE.Vector3(x, y, z).normalize();
-                    
-                    positions[i] = originalPositions[i] + vector.x * perlin;
-                    positions[i+1] = originalPositions[i+1] + vector.y * perlin;
-                    positions[i+2] = originalPositions[i+2] + vector.z * perlin;
-                }
-                
-                geometry.attributes.position.needsUpdate = true;
-                renderer.render(scene, camera);
-            };
-
-            animate();
-
-            window.addEventListener('resize', resizeCanvas);
-            
-            let mouseX = 0;
-            let mouseY = 0;
-            
-            if(window.matchMedia("(pointer: fine)").matches) {
-                document.addEventListener('mousemove', (event) => {
-                    mouseX = (event.clientX - window.innerWidth / 2) / 100;
-                    mouseY = (event.clientY - window.innerHeight / 2) / 100;
-                });
-            }
-            
-            const updateCamera = () => {
-                camera.position.x += (mouseX - camera.position.x) * 0.05;
-                camera.position.y += (-mouseY - camera.position.y) * 0.05;
-                camera.lookAt(scene.position);
-                requestAnimationFrame(updateCamera);
-            };
-            updateCamera();
-        };
-
-        initThreeJS();
-
-        // 4. GSAP SCROLL ANIMATIONS
-        gsap.registerPlugin(ScrollTrigger);
-
-        gsap.to(".animate-marquee", {
-            xPercent: -50,
-            ease: "none",
-            duration: 20,
-            repeat: -1
-        });
-
-        const images = document.querySelectorAll('.reveal-img');
-        images.forEach(img => {
-            gsap.to(img, {
-                scrollTrigger: {
-                    trigger: img,
-                    start: "top 80%",
-                    end: "bottom 20%",
-                    toggleClass: "active",
-                    once: true
-                }
-            });
-        });
-
-        const sections = document.querySelectorAll('section');
-        sections.forEach(sec => {
-            const headings = sec.querySelectorAll('h2, h3');
-            if(headings.length > 0) {
-                gsap.from(headings, {
-                    scrollTrigger: {
-                        trigger: sec,
-                        start: "top 75%",
-                    },
-                    y: 50,
-                    opacity: 0,
-                    duration: 1,
-                    stagger: 0.2,
-                    ease: "power3.out"
-                });
-            }
-        });
-    </script>
 </body>
 </html>
