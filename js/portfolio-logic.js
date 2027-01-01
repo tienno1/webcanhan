@@ -94,11 +94,78 @@
     };
   }
 
+  const SINGLE_COLLECTION_META = {
+    poster: {
+      title: 'Bộ sưu tập Poster, Banner & Đồ họa',
+      description: 'Tổng hợp các thiết kế poster quảng cáo, banner sự kiện, lịch và minh họa đơn lẻ hiển thị trọn vẹn theo đúng tỉ lệ gốc.',
+      layout: 'masonry',
+    },
+    background: {
+      title: 'Bộ sưu tập Background & Digital Art',
+      description: 'Các tác phẩm hình nền và minh họa kỹ thuật số với đa dạng bảng màu, ánh sáng và chất liệu thị giác.',
+      layout: 'landscape',
+    },
+    website: {
+      title: 'Bộ sưu tập Giao diện Website',
+      description: 'Các đồ án thiết kế giao diện web từ bản dựng bố cục đến trang web hoàn chỉnh có thể mở trực tiếp.',
+      layout: 'website',
+    },
+  };
+
+  function groupDesignerProjects(projects) {
+    const list = Array.isArray(projects) ? projects : [];
+    const blocks = [];
+    const collectionMap = new Map();
+
+    for (const proj of list) {
+      const imgs = Array.isArray(proj.images) ? proj.images : [];
+      const isSingleImage = !proj.video && imgs.length === 1;
+
+      if (!isSingleImage) {
+        blocks.push({ type: 'project', project: proj });
+        continue;
+      }
+
+      const cat = proj.category || 'other';
+      let collection = collectionMap.get(cat);
+      if (!collection) {
+        const meta = SINGLE_COLLECTION_META[cat] || {
+          title: `Bộ sưu tập ${proj.categoryLabel || 'Thiết kế đơn lẻ'}`,
+          description: 'Các tác phẩm thiết kế đơn lẻ được tổng hợp theo chủ đề.',
+          layout: 'masonry',
+        };
+        collection = {
+          type: 'collection',
+          id: `collection-${cat}`,
+          category: cat,
+          categoryLabel: proj.categoryLabel || 'Thiết kế',
+          title: meta.title,
+          description: meta.description,
+          layout: meta.layout,
+          items: [],
+        };
+        collectionMap.set(cat, collection);
+        blocks.push(collection);
+      }
+
+      collection.items.push({
+        id: proj.id,
+        projectTitle: proj.title,
+        categoryLabel: proj.categoryLabel,
+        link: proj.link || null,
+        image: imgs[0],
+      });
+    }
+
+    return blocks;
+  }
+
   return {
     normalizeVi,
     filterItems,
     resolveActiveNav,
     computeAcademicStats,
     paginateItems,
+    groupDesignerProjects,
   };
 });

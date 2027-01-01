@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Thiết Kế & Lưu Trữ — Phạm Viết Tiến</title>
-  <meta name="description" content="Kho lưu trữ 30 dự án thiết kế đồ họa, lookbook, catalog, poster, background và website của Phạm Viết Tiến.">
+  <title>Thiết Kế &amp; Lưu Trữ — Phạm Viết Tiến</title>
+  <meta name="description" content="Kho lưu trữ các dự án thiết kế đồ họa, lookbook, catalog, bộ sưu tập poster, background và giao diện website của Phạm Viết Tiến.">
 
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="css/site-shell.css">
 
   <style>
+    /* Multi-page project thumbnails */
     .design-thumb {
       position: relative;
       border-radius: 12px;
@@ -22,12 +23,13 @@
       border: 1px solid var(--border-subtle);
       cursor: pointer;
       aspect-ratio: 4 / 3;
+      width: 100%;
       transition: transform 0.25s var(--ease-out-expo), border-color 0.2s ease;
     }
 
     .design-thumb:hover {
       transform: translateY(-3px);
-      border-color: rgba(204, 255, 0, 0.4);
+      border-color: rgba(204, 255, 0, 0.45);
     }
 
     .design-thumb img {
@@ -39,13 +41,13 @@
     }
 
     .design-thumb:hover img {
-      transform: scale(1.06);
+      transform: scale(1.05);
     }
 
     .design-thumb-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, transparent 40%, rgba(5, 6, 12, 0.88) 100%);
+      background: linear-gradient(180deg, transparent 42%, rgba(5, 6, 12, 0.9) 100%);
       opacity: 0;
       transition: opacity 0.22s ease;
       display: flex;
@@ -58,6 +60,103 @@
     .design-thumb:hover .design-thumb-overlay,
     .design-thumb:focus-visible .design-thumb-overlay {
       opacity: 1;
+    }
+
+    /* Grouped single-image masonry (natural aspect ratio, zero cropping) */
+    .design-masonry {
+      column-count: 1;
+      column-gap: 20px;
+    }
+
+    @media (min-width: 640px) {
+      .design-masonry {
+        column-count: 2;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .design-masonry {
+        column-count: 3;
+      }
+    }
+
+    .single-card {
+      break-inside: avoid;
+      display: flex;
+      flex-direction: column;
+      background: #090b12;
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: transform 0.25s var(--ease-out-expo), border-color 0.2s ease, box-shadow 0.25s ease;
+    }
+
+    .design-masonry .single-card {
+      margin-bottom: 20px;
+    }
+
+    .single-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(204, 255, 0, 0.45);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.38);
+    }
+
+    .single-card-trigger {
+      position: relative;
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      background: #070910;
+      cursor: pointer;
+      overflow: hidden;
+      text-align: left;
+    }
+
+    .single-card-trigger img {
+      width: 100%;
+      display: block;
+      transition: transform 0.55s var(--ease-out-expo);
+    }
+
+    .single-card:hover .single-card-trigger img {
+      transform: scale(1.035);
+    }
+
+    .single-card-landscape {
+      aspect-ratio: 16 / 10;
+    }
+
+    .single-card-landscape img {
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .single-card-zoom-hint {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(6, 7, 12, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--text-primary);
+      opacity: 0;
+      transform: translateY(-3px);
+      transition: opacity 0.2s ease, transform 0.2s ease, color 0.2s ease;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .single-card:hover .single-card-zoom-hint,
+    .single-card-trigger:focus-visible .single-card-zoom-hint {
+      opacity: 1;
+      transform: translateY(0);
+      color: var(--accent);
     }
   </style>
 </head>
@@ -73,7 +172,7 @@
             Hành trình <span class="text-[#ccff00]">Thiết kế</span>
           </h1>
           <p class="mt-4 text-[#a2aac0] text-base md:text-lg leading-relaxed max-w-2xl">
-            Nơi lưu trữ quá trình phát triển từ những bài tập đồ họa đầu tiên, lookbook phim, catalog tốt nghiệp đến các dự án website hoàn chỉnh. Nhấn vào từng hình ảnh để xem chi tiết thông số.
+            Các dự án đa trang được trình bày theo từng đầu mục chuyên sâu, còn các tác phẩm đơn lẻ được quy tụ thành từng bộ sưu tập đồng bộ giúp xem liền mạch và giữ trọn tỉ lệ gốc.
           </p>
         </div>
 
@@ -81,9 +180,9 @@
         <div class="mt-10 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div class="filter-bar overflow-x-auto" role="tablist" aria-label="Lọc nhóm dự án thiết kế" id="designerTabs">
             <button type="button" class="filter-tab is-active" data-cat="all" role="tab" aria-selected="true">Tất cả</button>
-            <button type="button" class="filter-tab" data-cat="publication" role="tab" aria-selected="false">Ấn phẩm & Phim</button>
-            <button type="button" class="filter-tab" data-cat="poster" role="tab" aria-selected="false">Poster & Banner</button>
-            <button type="button" class="filter-tab" data-cat="background" role="tab" aria-selected="false">Background & Art</button>
+            <button type="button" class="filter-tab" data-cat="publication" role="tab" aria-selected="false">Ấn phẩm &amp; Phim</button>
+            <button type="button" class="filter-tab" data-cat="poster" role="tab" aria-selected="false">Poster &amp; Banner</button>
+            <button type="button" class="filter-tab" data-cat="background" role="tab" aria-selected="false">Background &amp; Art</button>
             <button type="button" class="filter-tab" data-cat="website" role="tab" aria-selected="false">Thiết kế Web</button>
           </div>
 
@@ -95,9 +194,9 @@
           </div>
         </div>
 
-        <div class="mt-5 flex items-center justify-between text-xs text-[#7c859e]">
+        <div class="mt-5 flex flex-wrap items-center justify-between gap-3 text-xs text-[#7c859e]">
           <span id="designerResultCount" class="font-mono-num"></span>
-          <span>Nhấn vào ảnh để mở chế độ phóng to & xem thông số</span>
+          <span>Nhấn vào bất kỳ hình ảnh nào để xem phóng to &amp; thông số kỹ thuật</span>
         </div>
       </div>
     </section>
@@ -112,9 +211,6 @@
           <p class="text-sm text-[#a2aac0] mt-2">Hãy thử từ khóa khác hoặc quay lại danh mục Tất cả.</p>
           <button type="button" id="designerReset" class="btn-secondary mt-5">Xem tất cả dự án</button>
         </div>
-
-        <!-- Pagination -->
-        <nav id="designerPagination" class="mt-12 flex items-center justify-center gap-2 flex-wrap" aria-label="Phân trang dự án"></nav>
       </div>
     </section>
 
@@ -145,16 +241,14 @@
       const listEl = document.getElementById('designerList');
       const emptyEl = document.getElementById('designerEmpty');
       const countEl = document.getElementById('designerResultCount');
-      const paginationEl = document.getElementById('designerPagination');
       const searchInput = document.getElementById('designerSearch');
       const tabs = Array.from(document.querySelectorAll('#designerTabs .filter-tab'));
 
-      const PAGE_SIZE = 6;
       const PREVIEW_LIMIT = 8;
       let activeCat = 'all';
       let query = '';
-      let currentPage = 1;
       const expandedProjects = new Set();
+      let renderedBlocks = [];
 
       function getFiltered() {
         const mapped = projects.map((p) => ({
@@ -164,103 +258,181 @@
         return PortfolioLogic.filterItems(mapped, { category: activeCat, query });
       }
 
+      function renderStandaloneProject(proj, blockIndex) {
+        const isExpanded = expandedProjects.has(proj.id);
+        const visibleImages = isExpanded ? proj.images : proj.images.slice(0, PREVIEW_LIMIT);
+        const hasMore = proj.images.length > PREVIEW_LIMIT;
+
+        const mediaBlock = proj.video
+          ? `
+            <div class="rounded-xl overflow-hidden bg-[#090b12] border border-white/[0.08] max-w-3xl">
+              <video controls preload="metadata" class="w-full max-h-[460px] block">
+                <source src="${proj.video}" type="video/mp4">
+                Trình duyệt của bạn không hỗ trợ phát video.
+              </video>
+            </div>
+          `
+          : `
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              ${visibleImages
+                .map(
+                  (img, idx) => `
+                  <button type="button" class="design-thumb" data-block-index="${blockIndex}" data-img-index="${idx}" aria-label="Xem chi tiết ${SiteUI.escapeHtml(img.title)}">
+                    <img src="${img.src}" loading="lazy" alt="${SiteUI.escapeHtml(img.title)}" referrerpolicy="no-referrer" onerror="window.SiteUI && SiteUI.handleImageFallback(this)">
+                    <div class="design-thumb-overlay">
+                      <span class="text-[11px] font-medium text-[#ccff00]">${SiteUI.escapeHtml(img.software || proj.categoryLabel)}</span>
+                      <span class="font-display text-sm font-bold text-white mt-0.5 line-clamp-2">${SiteUI.escapeHtml(img.title)}</span>
+                    </div>
+                  </button>
+                `
+                )
+                .join('')}
+            </div>
+            ${
+              hasMore
+                ? `<div class="mt-5 flex items-center justify-between gap-4 pt-4 border-t border-white/[0.08]">
+                    <span class="text-xs text-[#7c859e] font-mono-num">Đang hiển thị ${visibleImages.length} / ${proj.images.length} trang</span>
+                    <button type="button" class="btn-secondary py-2 px-4 text-xs" data-toggle-expand="${proj.id}">
+                      ${isExpanded ? 'Thu gọn danh sách' : `Xem toàn bộ ${proj.images.length} hình ảnh`}
+                    </button>
+                  </div>`
+                : ''
+            }
+          `;
+
+        return `
+          <article id="${proj.id}" class="editorial-card p-6 md:p-8" data-reveal>
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+              <div>
+                <div class="editorial-meta text-[#ccff00] mb-1.5">
+                  <span>${SiteUI.escapeHtml(proj.categoryLabel)}</span>
+                  <span class="sep" aria-hidden="true">·</span>
+                  <span class="font-mono-num">${proj.video ? 'Video Animation' : `${proj.images.length} hình ảnh`}</span>
+                </div>
+                <h2 class="font-display text-2xl md:text-3xl font-bold text-white">${SiteUI.escapeHtml(proj.title)}</h2>
+                ${proj.summary ? `<p class="text-sm text-[#a2aac0] mt-2 max-w-3xl leading-relaxed">${SiteUI.escapeHtml(proj.summary)}</p>` : ''}
+              </div>
+              ${
+                proj.link
+                  ? `<a href="${proj.link.href}" class="btn-secondary py-2.5 px-4 text-xs shrink-0">
+                      <span>${SiteUI.escapeHtml(proj.link.label || 'Mở Website')}</span>
+                      <i class="fa-solid fa-arrow-up-right-from-square text-[11px]" aria-hidden="true"></i>
+                    </a>`
+                  : ''
+              }
+            </div>
+            ${mediaBlock}
+          </article>
+        `;
+      }
+
+      function renderCollection(col, blockIndex) {
+        const gridClass =
+          col.layout === 'masonry'
+            ? 'design-masonry'
+            : col.layout === 'website'
+              ? 'grid grid-cols-1 md:grid-cols-2 gap-6'
+              : 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5';
+
+        const isFixedAspect = col.layout === 'landscape' || col.layout === 'website';
+
+        const cardsHtml = col.items
+          .map((entry, idx) => {
+            const img = entry.image;
+            const metaLine = [img.software, img.date].filter((v) => v && v !== 'None' && v !== 'Unknown').join(' · ');
+
+            return `
+              <div class="single-card" id="${entry.id}">
+                <button
+                  type="button"
+                  class="single-card-trigger ${isFixedAspect ? 'single-card-landscape' : ''}"
+                  data-block-index="${blockIndex}"
+                  data-img-index="${idx}"
+                  aria-label="Xem chi tiết ${SiteUI.escapeHtml(entry.projectTitle)}"
+                >
+                  <img
+                    src="${img.src}"
+                    loading="lazy"
+                    alt="${SiteUI.escapeHtml(entry.projectTitle)}"
+                    referrerpolicy="no-referrer"
+                    onerror="window.SiteUI && SiteUI.handleImageFallback(this)"
+                  >
+                  <span class="single-card-zoom-hint" aria-hidden="true">
+                    <i class="fa-solid fa-expand text-xs"></i>
+                  </span>
+                </button>
+
+                <div class="p-4 flex items-center justify-between gap-3 border-t border-white/[0.06] bg-[#0b0e16]">
+                  <div class="min-w-0">
+                    <h3 class="font-display text-sm md:text-[15px] font-bold text-white leading-snug truncate" title="${SiteUI.escapeHtml(entry.projectTitle)}">
+                      ${SiteUI.escapeHtml(entry.projectTitle)}
+                    </h3>
+                    <p class="text-[11px] text-[#7c859e] mt-0.5 truncate font-mono-num">
+                      ${SiteUI.escapeHtml(metaLine || col.categoryLabel)}
+                    </p>
+                  </div>
+                  ${
+                    entry.link
+                      ? `<a href="${entry.link.href}" class="btn-secondary py-1.5 px-3 text-[11px] shrink-0" aria-label="Mở ${SiteUI.escapeHtml(entry.projectTitle)}">
+                          <span>Mở Web</span>
+                          <i class="fa-solid fa-arrow-up-right-from-square text-[10px]" aria-hidden="true"></i>
+                        </a>`
+                      : ''
+                  }
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+
+        return `
+          <section id="${col.id}" class="editorial-card p-6 md:p-8" data-reveal>
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7">
+              <div>
+                <div class="editorial-meta text-[#ccff00] mb-1.5">
+                  <span>${SiteUI.escapeHtml(col.categoryLabel)}</span>
+                  <span class="sep" aria-hidden="true">·</span>
+                  <span class="font-mono-num">${col.items.length} tác phẩm gộp bộ</span>
+                </div>
+                <h2 class="font-display text-2xl md:text-3xl font-bold text-white">${SiteUI.escapeHtml(col.title)}</h2>
+                <p class="text-sm text-[#a2aac0] mt-2 max-w-3xl leading-relaxed">${SiteUI.escapeHtml(col.description)}</p>
+              </div>
+            </div>
+            <div class="${gridClass}">
+              ${cardsHtml}
+            </div>
+          </section>
+        `;
+      }
+
       function render() {
         const filtered = getFiltered();
         const totalImages = filtered.reduce((s, p) => s + p.images.length, 0);
-        countEl.textContent = `${filtered.length} dự án · ${totalImages} hình ảnh`;
+        renderedBlocks = PortfolioLogic.groupDesignerProjects(filtered);
 
-        if (!filtered.length) {
+        const multiCount = renderedBlocks.filter((b) => b.type === 'project').length;
+        const collectionCount = renderedBlocks.filter((b) => b.type === 'collection').length;
+
+        const parts = [`${filtered.length} tác phẩm`, `${totalImages} hình ảnh`];
+        if (multiCount && collectionCount) {
+          parts.push(`${multiCount} dự án dài · ${collectionCount} bộ sưu tập gộp`);
+        }
+        countEl.textContent = parts.join(' · ');
+
+        if (!renderedBlocks.length) {
           listEl.innerHTML = '';
-          paginationEl.innerHTML = '';
           emptyEl.classList.remove('hidden');
           return;
         }
         emptyEl.classList.add('hidden');
 
-        const pageData = PortfolioLogic.paginateItems(filtered, currentPage, PAGE_SIZE);
-        currentPage = pageData.currentPage;
-
-        listEl.innerHTML = pageData.items
-          .map((proj) => {
-            const isExpanded = expandedProjects.has(proj.id);
-            const visibleImages = isExpanded ? proj.images : proj.images.slice(0, PREVIEW_LIMIT);
-            const hasMore = proj.images.length > PREVIEW_LIMIT;
-
-            const mediaBlock = proj.video
-              ? `
-                <div class="rounded-xl overflow-hidden bg-[#090b12] border border-white/[0.08] max-w-3xl">
-                  <video controls preload="metadata" class="w-full max-h-[460px] block">
-                    <source src="${proj.video}" type="video/mp4">
-                    Trình duyệt của bạn không hỗ trợ phát video.
-                  </video>
-                </div>
-              `
-              : `
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                  ${visibleImages
-                    .map(
-                      (img, idx) => `
-                      <button type="button" class="design-thumb" data-proj-id="${proj.id}" data-img-index="${idx}" aria-label="Xem chi tiết ${SiteUI.escapeHtml(img.title)}">
-                        <img src="${img.src}" loading="lazy" alt="${SiteUI.escapeHtml(img.title)}" referrerpolicy="no-referrer" onerror="window.SiteUI && SiteUI.handleImageFallback(this)">
-                        <div class="design-thumb-overlay">
-                          <span class="text-[11px] font-medium text-[#ccff00]">${SiteUI.escapeHtml(img.software || proj.categoryLabel)}</span>
-                          <span class="font-display text-sm font-bold text-white mt-0.5 line-clamp-2">${SiteUI.escapeHtml(img.title)}</span>
-                        </div>
-                      </button>
-                    `
-                    )
-                    .join('')}
-                </div>
-                ${
-                  hasMore
-                    ? `<div class="mt-5 flex items-center justify-between gap-4 pt-4 border-t border-white/[0.08]">
-                        <span class="text-xs text-[#7c859e] font-mono-num">Đang hiển thị ${visibleImages.length} / ${proj.images.length} trang</span>
-                        <button type="button" class="btn-secondary py-2 px-4 text-xs" data-toggle-expand="${proj.id}">
-                          ${isExpanded ? 'Thu gọn danh sách' : `Xem toàn bộ ${proj.images.length} hình ảnh`}
-                        </button>
-                      </div>`
-                    : ''
-                }
-              `;
-
-            return `
-              <article id="${proj.id}" class="editorial-card p-6 md:p-8" data-reveal>
-                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
-                  <div>
-                    <div class="editorial-meta text-[#ccff00] mb-1.5">
-                      <span>${SiteUI.escapeHtml(proj.categoryLabel)}</span>
-                      <span class="sep" aria-hidden="true">·</span>
-                      <span class="font-mono-num">${proj.video ? 'Video Animation' : `${proj.images.length} hình ảnh`}</span>
-                    </div>
-                    <h2 class="font-display text-2xl md:text-3xl font-bold text-white">${SiteUI.escapeHtml(proj.title)}</h2>
-                    ${proj.summary ? `<p class="text-sm text-[#a2aac0] mt-2 max-w-3xl">${SiteUI.escapeHtml(proj.summary)}</p>` : ''}
-                  </div>
-                  ${
-                    proj.link
-                      ? `<a href="${proj.link.href}" class="btn-secondary py-2.5 px-4 text-xs shrink-0">
-                          <span>${SiteUI.escapeHtml(proj.link.label || 'Mở Website')}</span>
-                          <i class="fa-solid fa-arrow-up-right-from-square text-[11px]" aria-hidden="true"></i>
-                        </a>`
-                      : ''
-                  }
-                </div>
-                ${mediaBlock}
-              </article>
-            `;
-          })
+        listEl.innerHTML = renderedBlocks
+          .map((block, idx) =>
+            block.type === 'project'
+              ? renderStandaloneProject(block.project, idx)
+              : renderCollection(block, idx)
+          )
           .join('');
-
-        // Render Pagination
-        if (pageData.totalPages > 1) {
-          let pHtml = `<button type="button" class="filter-tab" data-page="${currentPage - 1}" ${currentPage <= 1 ? 'disabled style="opacity:0.35;cursor:not-allowed"' : ''}>← Trước</button>`;
-          for (let i = 1; i <= pageData.totalPages; i++) {
-            pHtml += `<button type="button" class="filter-tab font-mono-num ${i === currentPage ? 'is-active' : ''}" data-page="${i}">${i}</button>`;
-          }
-          pHtml += `<button type="button" class="filter-tab" data-page="${currentPage + 1}" ${currentPage >= pageData.totalPages ? 'disabled style="opacity:0.35;cursor:not-allowed"' : ''}>Tiếp →</button>`;
-          paginationEl.innerHTML = pHtml;
-        } else {
-          paginationEl.innerHTML = '';
-        }
 
         SiteUI.observeReveals(listEl);
       }
@@ -275,35 +447,43 @@
           return;
         }
 
-        const thumb = e.target.closest('[data-proj-id]');
-        if (!thumb) return;
-        const proj = projects.find((p) => p.id === thumb.dataset.projId);
-        if (!proj) return;
-        const items = proj.images.map((im) => ({
-          src: im.src,
-          title: im.title,
-          tag: proj.categoryLabel,
-          description: im.description,
-          style: im.style,
-          software: im.software,
-          date: im.date,
-          size: im.size,
-        }));
-        SiteUI.openLightbox(items, Number(thumb.dataset.imgIndex));
-      });
+        const trigger = e.target.closest('[data-block-index]');
+        if (!trigger) return;
+        const block = renderedBlocks[Number(trigger.dataset.blockIndex)];
+        if (!block) return;
 
-      paginationEl.addEventListener('click', (e) => {
-        const btn = e.target.closest('[data-page]');
-        if (!btn || btn.disabled) return;
-        currentPage = Number(btn.dataset.page);
-        render();
-        window.scrollTo({ top: 180, behavior: 'smooth' });
+        const startIndex = Number(trigger.dataset.imgIndex) || 0;
+        if (block.type === 'project') {
+          const proj = block.project;
+          const items = proj.images.map((im) => ({
+            src: im.src,
+            title: im.title,
+            tag: proj.categoryLabel,
+            description: im.description,
+            style: im.style,
+            software: im.software,
+            date: im.date,
+            size: im.size,
+          }));
+          SiteUI.openLightbox(items, startIndex);
+        } else {
+          const items = block.items.map((entry) => ({
+            src: entry.image.src,
+            title: entry.projectTitle || entry.image.title,
+            tag: block.categoryLabel,
+            description: entry.image.description,
+            style: entry.image.style,
+            software: entry.image.software,
+            date: entry.image.date,
+            size: entry.image.size,
+          }));
+          SiteUI.openLightbox(items, startIndex);
+        }
       });
 
       tabs.forEach((tab) => {
         tab.addEventListener('click', () => {
           activeCat = tab.dataset.cat;
-          currentPage = 1;
           tabs.forEach((t) => {
             const active = t === tab;
             t.classList.toggle('is-active', active);
@@ -315,14 +495,12 @@
 
       searchInput.addEventListener('input', (e) => {
         query = e.target.value;
-        currentPage = 1;
         render();
       });
 
       document.getElementById('designerReset')?.addEventListener('click', () => {
         activeCat = 'all';
         query = '';
-        currentPage = 1;
         searchInput.value = '';
         tabs.forEach((t) => {
           const active = t.dataset.cat === 'all';
